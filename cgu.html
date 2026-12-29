@@ -2,530 +2,1079 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CGU - ATLAS & DUC CORPORATION | Nexus Core V5.0</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Conditions Générales d'Utilisation | A&amp;D Business Pro — Atlas &amp; Duc Corporation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        /* Thème Ciel-Clair (Light Sky Theme) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
         :root {
-            --bg: #f0f7ff;
+            --bg: #f8fafc;
             --surface: #ffffff;
-            --border: #bae6fd;
-            --gold: #d97706;
-            --accent: #0284c7;
+            --border: #e2e8f0;
+            --dark: #0b1120;
+            --navy: #0f172a;
+            --hydra: #ea580c;
+            --hydra-light: #f97316;
+            --hydra-soft: #fff7ed;
             --text-main: #0f172a;
             --text-dim: #475569;
+            --text-muted: #64748b;
             --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --danger-border: #fecaca;
             --success: #059669;
         }
-        body { background: var(--bg); color: var(--text-main); font-family: 'Inter', -apple-system, sans-serif; padding: 40px 20px; line-height: 1.6; position: relative; }
-        .cgu-box { max-width: 1000px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); padding: 60px; border-radius: 12px; box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08); position: relative; }
-        
-        /* Floating Controls */
-        .floating-controls { position: fixed; top: 20px; right: 20px; display: flex; gap: 15px; z-index: 1000; }
-        .control-btn { background: var(--surface); color: var(--accent); border: 1px solid var(--border); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15); }
-        .control-btn:hover { background: var(--accent); color: var(--surface); transform: scale(1.1); }
-        .control-btn.loading { animation: spin 1s infinite linear; pointer-events: none; opacity: 0.7; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        
-        /* Modal Dictionnaire */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
-        .modal-content { background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto; padding: 30px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
-        .close-modal { position: absolute; top: 15px; right: 20px; color: var(--danger); font-size: 1.5rem; cursor: pointer; }
-        .dict-term { color: var(--gold); font-weight: bold; font-size: 1.1rem; margin-top: 15px; border-bottom: 1px dashed var(--border); padding-bottom: 5px; }
-        .dict-def { color: var(--text-dim); font-size: 0.9rem; margin-top: 5px; margin-bottom: 15px; display: block; text-align: justify; }
 
-        .header-legal { border-bottom: 2px solid var(--gold); padding-bottom: 30px; margin-bottom: 40px; }
-        .header-legal h1 { color: var(--accent); font-size: 2.2rem; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
-        .version-tag { background: #e0f2fe; color: var(--accent); padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-top: 10px; display: inline-block; border: 1px solid var(--border); }
-
-        .clause { margin-bottom: 45px; }
-        .clause-num { color: var(--accent); font-weight: 800; text-transform: uppercase; font-size: 1.1rem; display: block; border-bottom: 2px solid #e0f2fe; margin-bottom: 15px; padding-bottom: 5px; }
-        .sub-article { font-weight: 600; color: var(--text-main); display: block; margin: 20px 0 10px 0; font-size: 1rem; }
-        .clause-text { font-size: 0.95rem; color: var(--text-dim); text-align: justify; display: block; margin-bottom: 15px; }
-        
-        .important-card { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid var(--danger); padding: 20px; border-radius: 6px; margin: 20px 0; }
-        .important-card b { color: var(--danger); text-transform: uppercase; }
-
-        ul { padding-left: 20px; margin-top: 10px; }
-        li { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 10px; text-align: justify; }
-        
-        footer { margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-dim); display: flex; justify-content: space-between; }
-        
-        /* Language display logic */
-        .lang-en { display: none; }
-        
-        @media (max-width: 768px) { 
-            .cgu-box { padding: 30px; margin-top: 60px; } 
-            .header-legal h1 { font-size: 1.5rem; } 
-            .floating-controls { top: 10px; right: 10px; }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            scroll-behavior: smooth;
         }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 36px 18px;
+            line-height: 1.78;
+            font-size: 13px;
+            margin: 0;
+            transition: all 0.25s ease;
+        }
+
+        .action-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        .action-btn {
+            background: var(--dark);
+            color: #ffffff;
+            border: 1px solid rgba(234, 88, 12, 0.45);
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(11, 17, 32, 0.14);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+            font-family: inherit;
+        }
+
+        .action-btn:hover {
+            background: var(--hydra);
+            border-color: var(--hydra);
+            transform: translateY(-1px);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .legal-box {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--hydra);
+            padding: 54px;
+            border-radius: 12px;
+            box-shadow: 0 14px 48px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-legal {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 30px;
+            margin-bottom: 42px;
+            text-align: center;
+        }
+
+        .kicker {
+            font-family: 'Fira Code', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--hydra);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 10px;
+        }
+
+        .header-legal h1 {
+            color: var(--dark);
+            font-size: 27px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 8px 0 12px 0;
+            font-weight: 900;
+        }
+
+        .header-legal h1 span {
+            color: var(--hydra);
+        }
+
+        .header-subtitle {
+            margin: 0 auto;
+            max-width: 820px;
+            color: var(--text-dim);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 26px;
+            text-align: left;
+        }
+
+        .meta-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+
+        .meta-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+        }
+
+        .meta-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-top: 4px;
+        }
+
+        .article {
+            margin-bottom: 32px;
+            background: #ffffff;
+            padding: 28px 30px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--hydra);
+        }
+
+        .art-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .art-num {
+            background: var(--hydra);
+            color: #ffffff;
+            font-family: 'Fira Code', monospace;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            flex-shrink: 0;
+        }
+
+        .art-title {
+            color: var(--dark);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 13.5px;
+            letter-spacing: 0.4px;
+        }
+
+        .art-content {
+            font-size: 13px;
+            color: var(--text-dim);
+            text-align: justify;
+        }
+
+        .art-content p {
+            margin: 0 0 14px 0;
+        }
+
+        .art-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .art-content ul {
+            margin: 10px 0 16px 0;
+            padding-left: 22px;
+        }
+
+        .art-content li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            color: var(--hydra);
+            font-weight: 700;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 11.5px;
+            background: #f1f5f9;
+            color: var(--dark);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .alert-card {
+            background: var(--danger-soft);
+            border: 1px solid var(--danger-border);
+            border-left: 4px solid var(--danger);
+            padding: 15px 18px;
+            border-radius: 7px;
+            margin: 16px 0;
+            font-size: 12.5px;
+            color: #7f1d1d;
+        }
+
+        .alert-card strong {
+            color: var(--danger);
+            text-transform: uppercase;
+            font-size: 11.5px;
+            letter-spacing: 0.4px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 18px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 640px;
+        }
+
+        .data-table th, .data-table td {
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .data-table th:last-child, .data-table td:last-child {
+            border-right: none;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table th {
+            background: var(--dark);
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            font-size: 10.5px;
+        }
+
+        .data-table tr:hover td {
+            background: var(--hydra-soft);
+        }
+
+        .dictionary-section {
+            margin-top: 48px;
+            padding: 30px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--dark);
+            border-radius: 10px;
+        }
+
+        .dict-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .dict-title {
+            color: var(--dark);
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .dict-title i {
+            color: var(--hydra);
+            margin-right: 6px;
+        }
+
+        .dict-search {
+            padding: 10px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 6px;
+            width: 100%;
+            max-width: 300px;
+            font-family: inherit;
+            font-size: 12.5px;
+            transition: all 0.2s ease;
+        }
+
+        .dict-search:focus {
+            outline: none;
+            border-color: var(--hydra);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+        }
+
+        .dict-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-height: 440px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .dict-item {
+            background: var(--surface);
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--hydra);
+            border-radius: 6px;
+        }
+
+        .dict-term {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .dict-def {
+            color: var(--text-dim);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.75;
+        }
+
+        .pdf-avoid-break {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .legal-box { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+            .action-buttons { display: none !important; }
+            .dict-list { max-height: none; overflow: visible; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 18px 10px; }
+            .legal-box { padding: 24px 18px; margin-top: 56px; }
+            .action-buttons { top: 12px; right: 12px; }
+            .action-btn { padding: 8px 11px; font-size: 11px; }
+            .header-legal h1 { font-size: 20px; }
+            .meta-grid { grid-template-columns: repeat(2, 1fr); }
+            .article { padding: 18px 16px; }
+            .dict-search { max-width: 100%; }
+        }
+
+        .en { display: none; }
+        span.en { display: none; }
+        body.lang-en .fr { display: none; }
+        body.lang-en .en { display: block; }
+        body.lang-en span.en, body.lang-en i.en { display: inline; }
     </style>
 </head>
 <body>
 
-    <div class="floating-controls">
-        <button class="control-btn" id="btn-pdf" title="Télécharger en PDF / Export PDF">
-            <i class="fas fa-file-pdf"></i>
+    <div class="action-buttons" data-html2canvas-ignore="true">
+        <button class="action-btn" id="pdf-btn" onclick="exportPDF()" title="Exporter en PDF">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span class="fr">Exporter PDF</span>
+            <span class="en">Export PDF</span>
         </button>
-        <button class="control-btn" id="btn-dict" title="Dictionnaire / Glossary">
-            <i class="fas fa-book"></i>
-        </button>
-        <button class="control-btn" id="btn-lang" title="Changer de langue / Change Language">
-            <i class="fas fa-language"></i>
+        <button class="action-btn" onclick="toggleLanguage()">
+            <i class="fa-solid fa-globe"></i>
+            <span id="lang-label">FR / EN</span>
         </button>
     </div>
 
-    <div class="modal-overlay" id="dictOverlay">
-        <div class="modal-content">
-            <i class="fas fa-times close-modal" id="closeDict"></i>
-            
-            <div class="lang-fr">
-                <h2 style="color: var(--accent); margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Dictionnaire Juridique et Technique</h2>
-                
-                <div class="dict-term">AG-COIN (₳)</div>
-                <div class="dict-def">Unité de compte numérique (Token) exclusive à l'écosystème d'ATLAS & DUC CORPORATION, strictement indexée sur le Franc CFA (1 ₳ = 1 XOF), servant de moyen de transaction principal sur l'ensemble des plateformes ATLAS & DUC.</div>
-                
-                <div class="dict-term">Base 58 (ID)</div>
-                <div class="dict-def">Format d'encodage cryptographique utilisé pour générer les identifiants uniques des utilisateurs sur la blockchain Nexus Core. Il exclut les caractères visuellement ambigus (comme 0, O, I, l) pour éviter les erreurs de transfert.</div>
-                
-                <div class="dict-term">Forfaits HDI</div>
-                <div class="dict-def">High Development Investment. Programmes d'investissement participatif proposés par ATLAS & DUC CORPORATION permettant de financer des projets industriels réels (coton, énergie, agriculture) en échange de rendements fixes sur une période de 180 jours.</div>
-                
-                <div class="dict-term">KYC (Know Your Customer)</div>
-                <div class="dict-def">Procédure réglementaire de vérification d'identité exigée pour prévenir le blanchiment d'argent et le financement d'activités illicites, particulièrement stricte pour les marchands (UEMOA standard).</div>
-                
-                <div class="dict-term">Nexus Core</div>
-                <div class="dict-def">Blockchain propriétaire de couche 1 (Layer 1) développée exclusivement par ATLAS & DUC CORPORATION. Elle utilise un consensus de type Proof-of-Authority (PoA) garantissant des transactions ultra-rapides, sécurisées et indépendantes des réseaux publics.</div>
-                
-                <div class="dict-term">Proof-of-Authority (PoA)</div>
-                <div class="dict-def">Mécanisme de consensus blockchain où les transactions sont validées par un nombre restreint de "nœuds" approuvés et de confiance (les validateurs d'ATLAS & DUC CORPORATION), offrant une consommation énergétique réduite et une sécurité accrue contre les attaques externes.</div>
-            </div>
+    <div class="legal-box" id="pdf-content">
+        <div class="header-legal">
+            <div class="kicker">Atlas &amp; Duc Corporation • Récépissé N° PHUE-3539/2025 • Document Institutionnel v6.0</div>
+            <h1 class="fr">Conditions Générales d’Utilisation <span>A&amp;D Business Pro</span></h1>
+            <h1 class="en">Terms of Use <span>A&amp;D Business Pro</span></h1>
+            <p class="header-subtitle fr">Contrat institutionnel intégral régissant l’accès, l’utilisation, la gouvernance opérationnelle, la sécurité des données, la séparation architecturale (Firebase RTDB, Trading côté serveur, Cloud Mining &amp; Nexus Vault vs. Nexus Wallet Layer-1), les obligations des parties et le règlement des différends — 20 Articles exhaustifs.</p>
+            <p class="header-subtitle en">Comprehensive institutional agreement governing access, use, operational governance, data security, architectural separation (Firebase RTDB, Server-side Trading, Cloud Mining &amp; Nexus Vault vs. Nexus Wallet Layer-1), party obligations, and dispute resolution — 20 Exhaustive Articles.</p>
 
-            <div class="lang-en">
-                <h2 style="color: var(--accent); margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px;">Legal and Technical Dictionary</h2>
-                
-                <div class="dict-term">AG-COIN (₳)</div>
-                <div class="dict-def">Digital unit of account (Token) exclusive to the ATLAS & DUC CORPORATION ecosystem, strictly pegged to the CFA Franc (1 ₳ = 1 XOF), serving as the primary medium of transaction across all ATLAS & DUC platforms.</div>
-                
-                <div class="dict-term">Base 58 (ID)</div>
-                <div class="dict-def">Cryptographic encoding format used to generate unique user identifiers on the Nexus Core blockchain. It excludes visually ambiguous characters (like 0, O, I, l) to prevent transfer errors.</div>
-                
-                <div class="dict-term">HDI Packages</div>
-                <div class="dict-def">High Development Investment. Crowdfunding investment programs offered by ATLAS & DUC CORPORATION to finance real industrial projects (cotton, energy, agriculture) in exchange for fixed returns over a 180-day period.</div>
-                
-                <div class="dict-term">KYC (Know Your Customer)</div>
-                <div class="dict-def">Regulatory identity verification procedure required to prevent money laundering and the financing of illicit activities, particularly strict for merchants (UEMOA standard).</div>
-                
-                <div class="dict-term">Nexus Core</div>
-                <div class="dict-def">Proprietary Layer 1 blockchain developed exclusively by ATLAS & DUC CORPORATION. It uses a Proof-of-Authority (PoA) consensus mechanism ensuring ultra-fast, secure transactions independent of public networks.</div>
-                
-                <div class="dict-term">Proof-of-Authority (PoA)</div>
-                <div class="dict-def">Blockchain consensus mechanism where transactions are validated by a limited number of approved and trusted "nodes" (ATLAS & DUC CORPORATION validators), offering reduced energy consumption and increased security against external attacks.</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="cgu-box" id="pdf-content">
-        <div class="lang-fr">
-            <div class="header-legal">
-                <h1>Conditions Générales d'Utilisation</h1>
-                <p style="margin: 5px 0;">ATLAS & DUC CORPORATION — Système Propriétaire Nexus Core</p>
-                <span class="version-tag">RÉFÉRENCE JURIDIQUE : ATLAS-DUC-NC-2026-V5</span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 1 : Définitions et Champ d'Application Global</span>
-                <span class="clause-text">
-                    Le présent contrat, juridiquement contraignant, définit de manière exhaustive les règles d'utilisation, les droits, et les obligations inhérents à l'écosystème numérique souverain géré par <b>ATLAS & DUC CORPORATION</b>, dûment immatriculée au Burkina Faso. 
-                    <br><br>
-                    <b>1.1. Nexus Core :</b> Désigne la blockchain de couche 1 (Layer 1), une technologie propriétaire développée en interne par ATLAS & DUC CORPORATION, assurant la transparence, l'immuabilité et la traçabilité de l'ensemble des actifs numériques. Contrairement aux blockchains publiques, Nexus Core opère sur une infrastructure fermée et hautement sécurisée, optimisée pour les besoins spécifiques du marché ouest-africain.
-                    <br><br>
-                    <b>1.2. AG-COIN :</b> Unité de compte numérique (Token utilitaire et de paiement) exclusive au réseau, strictement indexée sur le Franc CFA (XOF) avec une parité fixe et garantie de 1 ₳ pour 1 FCFA. L'AG-COIN constitue la pierre angulaire de l'écosystème, facilitant toutes les transactions, des paiements marchands aux investissements industriels.
-                    <br><br>
-                    <b>1.3. Utilisateur :</b> Toute personne physique majeure ou personne morale dûment enregistrée ayant initialisé un identifiant cryptographique Base 58 sur le réseau Nexus Core via les applications officielles d'ATLAS & DUC CORPORATION (notamment ATLAS Business Pro, Momo Pay, ou ImmoDirect). L'acceptation des présentes CGU est la condition <i>sine qua non</i> pour la création et le maintien de cet identifiant. Le champ d'application couvre l'intégralité des services financiers, de divertissement, de crédit et d'utilitaires proposés par l'écosystème ATLAS & DUC.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 2 : Propriété Intellectuelle, Licence et Droits d'Auteur</span>
-                <span class="clause-text">
-                    L'architecture logicielle complexe sous-jacente, les algorithmes de consensus de type Proof-of-Authority (PoA), les interfaces graphiques, les bases de données, le code source des applications mobiles Kotlin/Java, ainsi que les marques déposées "ATLAS & DUC", "AG-COIN" et "Nexus Core" demeurent la propriété exclusive, absolue et inaliénable d'ATLAS & DUC CORPORATION et de son Président Fondateur.
-                    <br><br>
-                    Par les présentes, ATLAS & DUC CORPORATION concède à l'Utilisateur une licence d'utilisation strictement personnelle, non transférable, non exclusive et révocable à tout moment et sans préavis en cas de violation des termes. Cette licence est limitée à la consultation des interfaces et à la gestion des actifs numériques personnels via les canaux officiels approuvés.
-                    <br><br>
-                    <b>Restrictions formelles :</b> Il est rigoureusement interdit de procéder à toute forme de rétro-ingénierie (reverse engineering), de décompilation des fichiers APK, d'extraction automatisée de données (scraping), ou de duplication du code source du "Nexus Engine". Toute tentative d'accéder aux API privées sans autorisation, de cloner les interfaces de Nexus Bet, ATLAS Pay-Station ou ATLAS Audio-Lib fera immédiatement l'objet de poursuites pénales et civiles sévères devant les juridictions compétentes, assorties de demandes de dommages et intérêts pour préjudice commercial et technologique.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 3 : Sécurité Cryptographique, Souveraineté et Responsabilité</span>
-                <div class="important-card">
-                    <b>Avertissement de sécurité majeur :</b> L'écosystème ATLAS & DUC opère sur un modèle strict de souveraineté individuelle numérique. L'utilisateur est désigné comme le Gardien Unique et exclusif de ses clés d'accès, notamment son code PIN de transaction et son ID Base 58. L'absence délibérée de stockage centralisé des clés privées signifie qu'<b>aucune récupération n'est techniquement possible</b> par l'administration d'ATLAS & DUC CORPORATION en cas de perte, d'oubli ou de compromission.
+            <div class="meta-grid">
+                <div class="meta-card">
+                    <div class="meta-label fr">Référence</div>
+                    <div class="meta-label en">Reference</div>
+                    <div class="meta-val">ADC-ABP-CGU-V6</div>
                 </div>
-                <span class="clause-text">
-                    L'Utilisateur reconnaît et accepte que la nature même de la technologie blockchain rend les transactions validées sur le réseau Nexus Core définitives et irréversibles. Une fois qu'une transaction P2P (Peer-to-Peer) ou un paiement marchand est inscrit dans un bloc et confirmé par les nœuds d'autorité, il ne peut être annulé, modifié ou remboursé par ATLAS & DUC CORPORATION.
-                    <br><br>
-                    <b>Exonération de responsabilité :</b> ATLAS & DUC CORPORATION décline formellement toute responsabilité pour la perte, le vol ou la destruction de fonds résultant d'une négligence de l'utilisateur. Cela inclut, sans s'y limiter : le partage volontaire ou involontaire du code PIN, les attaques d'ingénierie sociale (phishing), la compromission physique du smartphone de l'utilisateur, ou l'utilisation de réseaux Wi-Fi publics non sécurisés. L'Utilisateur est seul responsable de la mise en place de mesures de sécurité adéquates sur ses terminaux d'accès.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 4 : Opérations Financières, Stabilité et Frais de Réseau</span>
-                <span class="sub-article">4.1. Parité Strict et Liquidité Garanties</span>
-                <span class="clause-text">
-                    La valeur de l'AG-COIN est inébranlablement fixée à la devise locale. L'AG-COIN est garanti par les réserves solides de l'écosystème ATLAS & DUC, notamment ses partenaires institutionnels et ses réserves internes accumulées via les projets industriels. La stabilité du jeton est maintenue par un mécanisme de collatéralisation stricte, audité périodiquement par les commissaires aux comptes d'ATLAS & DUC CORPORATION, assurant qu'à chaque AG-COIN en circulation correspond une valeur équivalente dans les actifs de l'entreprise.
-                </span>
-                
-                <span class="sub-article">4.2. Frais de Réseau (Gaz) et Finalité des Transactions</span>
-                <span class="clause-text">
-                    Pour garantir la maintenance continue des serveurs, la sécurisation cryptographique et la rémunération des nœuds validateurs du réseau Nexus Core, une commission de protocole fixée à 0.5% est systématiquement prélevée sur toutes les opérations de sortie de l'écosystème (Cash-out vers Mobile Money ou espèces). 
-                    <br><br>
-                    Les transferts internes P2P (entre deux identifiants Base 58) bénéficient de tarifs préférentiels, régis par la grille tarifaire dynamique affichée en temps réel sur le terminal de l'application ATLAS Business Pro. Le réseau s'engage à traiter ces transactions internes avec une finalité quasi-instantanée, sous réserve de la disponibilité normale du réseau internet.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 5 : Lutte contre le Blanchiment d'Argent (AML) et Procédures KYC</span>
-                <span class="clause-text">
-                    Conformément aux réglementations financières internationales rigoureuses et aux directives spécifiques de l'Union Économique et Monétaire Ouest-Africaine (UEMOA) concernant les transactions numériques, ATLAS & DUC CORPORATION applique une politique de tolérance zéro face à la criminalité financière. L'institution se réserve le droit souverain et discrétionnaire de :
-                    <ul>
-                        <li><b>Exigences d'Identification :</b> Imposer une vérification d'identité approfondie (KYC - Know Your Customer) par paliers. Les comptes standards nécessitent une identification de base, tandis que les comptes marchands et les flux transactionnels dépassant les seuils réglementaires exigent la soumission de documents d'identité officiels validés par les autorités compétentes.</li>
-                        <li><b>Gel des Actifs :</b> Suspendre et geler temporairement ou indéfiniment tout ID Nexus Core suspecté, par nos algorithmes de surveillance ou par signalement, de provenance frauduleuse, d'escroquerie, de financement du terrorisme ou d'activités illicites.</li>
-                        <li><b>Coopération Légale :</b> Coopérer pleinement et de manière proactive avec les autorités judiciaires et policières du Burkina Faso. ATLAS & DUC CORPORATION fournira les logs de transaction complets, les historiques d'adresses IP et les données d'identification associées à tout compte faisant l'objet d'une réquisition ou d'une enquête officielle.</li>
-                    </ul>
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 6 : Forfaits HDI (High Development Investment) et Secteur Industriel</span>
-                <span class="clause-text">
-                    L'un des piliers stratégiques d'ATLAS & DUC CORPORATION est la liaison entre l'économie numérique et le développement industriel physique. Les participations aux forfaits HDI représentent un soutien direct, tokenisé via des smart contracts sur Nexus Core, à des projets structurants tels que le tissage de coton, la transformation de plantes médicinales, l'installation de fermes avicoles à haut rendement (15 000 à 25 000 œufs/jour) et la construction de générateurs solaires hybrides.
-                    <br><br>
-                    <b>Structure des Rendements :</b> ATLAS & DUC CORPORATION propose des plans d'investissement structurés offrant des rendements substantiels (pouvant inclure des paliers de 5%, 10%, ou 25% selon les offres en vigueur) sur un cycle d'immobilisation de 180 jours. Ces rendements ne sont pas des intérêts spéculatifs, mais des dividendes calculés sur la performance réelle et la valorisation des projets industriels sous-jacents financés.
-                    <br><br>
-                    <b>Conditions de Retrait :</b> Le capital engagé dans un forfait HDI est verrouillé dans un smart contract pour la durée stipulée afin de garantir le financement continu des industries. Toute demande exceptionnelle de retrait anticipé, si elle est approuvée par le conseil d'administration d'ATLAS & DUC CORPORATION, sera soumise à de lourdes pénalités de débouclage allant jusqu'à 30% du capital initial, afin de protéger l'intégrité financière des projets en cours.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 7 : Divertissements Numériques, Paris et Jeux Responsables</span>
-                <span class="clause-text">
-                    L'écosystème ATLAS & DUC intègre des modules de divertissement sécurisés, incluant des plateformes de paris sportifs (Nexus Bet) et des jeux de casino algorithmiques (machines à sous, jeux "Crash"). Ces modules opèrent exclusivement via des données réelles du marché ou des générateurs de nombres aléatoires (RNG) certifiés, <b>excluant strictement toute forme de simulation trompeuse</b> afin de garantir l'équité absolue ("Provably Fair").
-                    <br><br>
-                    <b>Accès et Restrictions :</b> L'accès à ces services de divertissement financier est strictement interdit aux mineurs (moins de 18 ans). ATLAS & DUC CORPORATION s'engage dans une politique de jeu responsable. L'Utilisateur accepte que les jeux de hasard comportent un risque inhérent de perte en capital. ATLAS & DUC CORPORATION met à disposition des outils d'auto-exclusion et des limites de dépôt. L'entreprise ne saurait être tenue responsable de l'addiction au jeu ou des pertes financières subies volontairement par l'Utilisateur sur ces plateformes. Tout litige lié à un pari est résolu par l'historique immuable inscrit sur la blockchain Nexus Core.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 8 : Services de Micro-Crédit et Financement Écosystémique</span>
-                <span class="clause-text">
-                    Afin de soutenir l'inclusion financière et l'entrepreneuriat au sein de sa communauté, ATLAS & DUC CORPORATION déploie un service de micro-crédit interne. Contrairement aux idées reçues, ce service n'est pas exclusif aux acteurs d'une seule filière (comme les producteurs de coton via SofiCash), mais est accessible à <b>l'ensemble des Utilisateurs qualifiés de l'écosystème ATLAS & DUC</b>.
-                    <br><br>
-                    <b>Octroi et Recouvrement :</b> L'éligibilité au micro-crédit est déterminée par un algorithme propriétaire analysant l'historique des transactions, l'ancienneté du compte Base 58 et les garanties collatérales éventuelles au sein de l'écosystème. Les prêts sont libellés et décaissés en AG-COIN.
-                    <br><br>
-                    En acceptant un micro-crédit, l'Utilisateur consent expressément à ce qu'ATLAS & DUC CORPORATION utilise des smart contracts pour prélever automatiquement les mensualités ou les pénalités de retard directement sur son solde disponible. En cas de défaut de paiement prolongé, ATLAS & DUC CORPORATION se réserve le droit de saisir les actifs investis dans les forfaits HDI de l'Utilisateur défaillant, ou d'engager des procédures de recouvrement contentieux conformément au droit burkinabè.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 9 : Services Utilitaires (ATLAS Pay-Station) et Intermédiation Immobilière</span>
-                <span class="clause-text">
-                    <b>ATLAS Pay-Station :</b> ATLAS & DUC CORPORATION agit en tant qu'agrégateur technologique pour le paiement de factures utilitaires (telles que SONABEL, ONEA, Canal+) via l'AG-COIN. L'Utilisateur reconnaît qu'ATLAS & DUC CORPORATION n'est qu'un intermédiaire de paiement. ATLAS & DUC CORPORATION garantit la transmission de la requête de paiement, mais ne peut être tenue responsable des coupures de service, des erreurs de facturation ou des retards d'activation imputables exclusivement aux prestataires de services tiers.
-                    <br><br>
-                    <b>ImmoDirect :</b> Concernant la plateforme de transaction et de mise en relation immobilière, ATLAS & DUC CORPORATION fournit une infrastructure de paiement sécurisée et de formalisation des accords. Les transactions immobilières via ImmoDirect nécessitent un KYC de niveau maximum. ATLAS & DUC CORPORATION ne garantit ni l'état physique des biens immobiliers, ni l'absence de vices cachés, ces éléments relevant de la responsabilité exclusive du vendeur. Le rôle d'ATLAS & DUC CORPORATION se limite à la sécurisation des fonds (séquestre via smart contract) jusqu'à la validation notariée ou consensuelle de la transaction.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 10 : Politique de Confidentialité et Protection des Données Personnelles</span>
-                <span class="clause-text">
-                    La protection de votre vie privée est une priorité absolue. Dans le cadre de son fonctionnement et de ses obligations légales (notamment le KYC), ATLAS & DUC CORPORATION collecte des données à caractère personnel (noms, numéros de téléphone, pièces d'identité, données biométriques éventuelles et historique de transactions).
-                    <br><br>
-                    Ces données sont stockées sur des serveurs cryptés hautement sécurisés et ne sont en aucun cas vendues, louées ou cédées à des entités commerciales tierces à des fins publicitaires. Elles sont exclusivement utilisées pour la gestion des comptes, l'amélioration des services (comme l'algorithme de micro-crédit) et le respect des obligations légales de la République du Burkina Faso. 
-                    <br><br>
-                    Conformément aux lois sur la protection des données personnelles, l'Utilisateur dispose d'un droit d'accès, de rectification et, dans les limites imposées par la législation financière sur la conservation des archives, d'un droit de suppression de ses données. Ce droit s'exerce par requête écrite adressée au Secrétariat Général d'ATLAS & DUC CORPORATION.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 11 : Force Majeure et Risques Technologiques Majeurs</span>
-                <span class="clause-text">
-                    L'Utilisateur comprend et accepte les risques inhérents à l'utilisation de technologies numériques émergentes. ATLAS & DUC CORPORATION, ses fondateurs, son équipe technique et ses partenaires ne pourront en aucun cas être tenus responsables de l'inexécution de leurs obligations, de pertes financières, ou de dommages indirects résultant de cas de <b>Force Majeure</b>, définis comme tout événement imprévisible, irrésistible et extérieur.
-                    <br><br>
-                    Ces événements incluent, de manière non exhaustive :
-                    <ul>
-                        <li><b>Défaillances Infrastructurelles :</b> Une coupure prolongée, une censure ou une défaillance majeure des réseaux de télécommunication nationaux ou de la dorsale internet mondiale.</li>
-                        <li><b>Cyber-Guerre et Attaques :</b> Des attaques informatiques d'envergure nationale ou internationale, y compris le risque théorique d'une "Attaque des 51%" sur le réseau, bien que la nature fermée et autoritaire du protocole PoA de Nexus Core rende cette éventualité mathématiquement négligeable.</li>
-                        <li><b>Événements Politiques et Législatifs :</b> Des modifications soudaines de la législation fiscale ou réglementaire impactant le statut des actifs numériques au Burkina Faso ou dans la zone UEMOA, des émeutes, guerres, ou catastrophes naturelles détruisant physiquement les centres de données principaux d'ATLAS & DUC CORPORATION.</li>
-                    </ul>
-                    En de telles circonstances, ATLAS & DUC CORPORATION s'engage à déployer ses protocoles de "Disaster Recovery" pour sauvegarder l'état de la blockchain, mais suspend temporairement toute garantie de service continu.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 12 : Droit Applicable, Médiation Interne et Règlement des Litiges</span>
-                <span class="clause-text">
-                    La validité, l'interprétation et l'exécution du présent contrat, ainsi que toute relation juridique découlant de l'utilisation de l'écosystème ATLAS & DUC CORPORATION, sont exclusivement soumises au <b>Droit de la République du Burkina Faso</b>.
-                    <br><br>
-                    <b>Procédure de Médiation Obligatoire :</b> En cas de litige, de différend ou de réclamation lié à l'utilisation du réseau Nexus Core, de l'AG-COIN, ou des services annexes, l'Utilisateur s'engage formellement à rechercher en priorité une solution amiable. Cette démarche s'effectue par la soumission d'un dossier complet au Comité de Médiation Interne d'ATLAS & DUC CORPORATION. Ce comité dispose d'un délai de quarante-cinq (45) jours ouvrables pour proposer une résolution basée sur l'analyse technique des logs de la blockchain.
-                    <br><br>
-                    <b>Juridiction Compétente :</b> Si et seulement si la procédure de médiation interne aboutit à un constat d'échec formellement documenté, le litige sera porté devant les tribunaux compétents. De convention expresse entre les parties, compétence exclusive est attribuée au <b>Tribunal de Commerce de Ouagadougou</b>, nonobstant la pluralité de défendeurs ou l'appel en garantie, même pour les procédures d'urgence ou les procédures conservatoires, en référé ou par requête.
-                </span>
-            </div>
-
-            <footer>
-                <span>ATLAS & DUC CORPORATION — Direction Juridique<br>Président Fondateur : Thierry Joël YOUGMA</span>
-                <span>Émis à Koupéla, le 06 Mars 2026</span>
-            </footer>
-        </div>
-
-        <div class="lang-en">
-            <div class="header-legal">
-                <h1>General Terms of Use</h1>
-                <p style="margin: 5px 0;">ATLAS & DUC CORPORATION — Nexus Core Proprietary System</p>
-                <span class="version-tag">LEGAL REFERENCE: ATLAS-DUC-NC-2026-V5</span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 1: Definitions and Global Scope of Application</span>
-                <span class="clause-text">
-                    This legally binding contract exhaustively defines the rules of use, rights, and obligations inherent to the sovereign digital ecosystem managed by <b>ATLAS & DUC CORPORATION</b>, duly registered in Burkina Faso.
-                    <br><br>
-                    <b>1.1. Nexus Core:</b> Refers to the Layer 1 blockchain, a proprietary technology developed in-house by ATLAS & DUC CORPORATION, ensuring transparency, immutability, and traceability of all digital assets. Unlike public blockchains, Nexus Core operates on a closed and highly secure infrastructure, optimized for the specific needs of the West African market.
-                    <br><br>
-                    <b>1.2. AG-COIN:</b> The digital unit of account (Utility and payment token) exclusive to the network, strictly pegged to the CFA Franc (XOF) with a guaranteed fixed parity of 1 ₳ to 1 FCFA. The AG-COIN is the cornerstone of the ecosystem, facilitating all transactions, from merchant payments to industrial investments.
-                    <br><br>
-                    <b>1.3. User:</b> Any individual of legal age or duly registered legal entity having initialized a cryptographic Base 58 identifier on the Nexus Core network via official ATLAS & DUC CORPORATION applications (notably ATLAS Business Pro, Momo Pay, or ImmoDirect). Acceptance of these TOS is the <i>sine qua non</i> condition for creating and maintaining this identifier. The scope covers all financial, entertainment, credit, and utility services offered by the ATLAS & DUC ecosystem.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 2: Intellectual Property, License, and Copyrights</span>
-                <span class="clause-text">
-                    The complex underlying software architecture, the Proof-of-Authority (PoA) consensus algorithms, graphic interfaces, databases, Kotlin/Java mobile application source code, as well as the "ATLAS & DUC", "AG-COIN", and "Nexus Core" trademarks remain the exclusive, absolute, and inalienable property of ATLAS & DUC CORPORATION and its Founding President.
-                    <br><br>
-                    Hereby, ATLAS & DUC CORPORATION grants the User a strictly personal, non-transferable, non-exclusive license, revocable at any time and without notice in case of terms violation. This license is limited to viewing the interfaces and managing personal digital assets via approved official channels.
-                    <br><br>
-                    <b>Formal Restrictions:</b> It is strictly forbidden to engage in any form of reverse engineering, decompilation of APK files, automated data extraction (scraping), or duplication of the "Nexus Engine" source code. Any attempt to access private APIs without authorization, or to clone the interfaces of Nexus Bet, ATLAS Pay-Station, or ATLAS Audio-Lib will immediately result in severe criminal and civil prosecution before competent jurisdictions, coupled with claims for damages regarding commercial and technological harm.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 3: Cryptographic Security, Sovereignty, and Liability</span>
-                <div class="important-card">
-                    <b>Major Security Warning:</b> The ATLAS & DUC ecosystem operates on a strict model of digital individual sovereignty. The user is designated as the Sole and exclusive Guardian of their access keys, notably their transaction PIN code and Base 58 ID. The deliberate lack of centralized private key storage means that <b>no recovery is technically possible</b> by ATLAS & DUC CORPORATION administration in case of loss, forgetting, or compromise.
+                <div class="meta-card">
+                    <div class="meta-label fr">Récépissé</div>
+                    <div class="meta-label en">Registration</div>
+                    <div class="meta-val">PHUE-3539/2025</div>
                 </div>
-                <span class="clause-text">
-                    The User acknowledges and accepts that the very nature of blockchain technology makes transactions validated on the Nexus Core network final and irreversible. Once a P2P (Peer-to-Peer) transaction or merchant payment is recorded in a block and confirmed by authority nodes, it cannot be canceled, modified, or refunded by ATLAS & DUC CORPORATION.
-                    <br><br>
-                    <b>Disclaimer of Liability:</b> ATLAS & DUC CORPORATION formally declines all liability for the loss, theft, or destruction of funds resulting from user negligence. This includes, but is not limited to: voluntary or involuntary sharing of the PIN code, social engineering attacks (phishing), physical compromise of the user's smartphone, or the use of unsecured public Wi-Fi networks. The User is solely responsible for implementing adequate security measures on their access terminals.
-                </span>
+                <div class="meta-card">
+                    <div class="meta-label fr">Siège Social</div>
+                    <div class="meta-label en">Headquarters</div>
+                    <div class="meta-val">Bobo-Dioulasso S20</div>
+                </div>
+                <div class="meta-card">
+                    <div class="meta-label fr">Droit Applicable</div>
+                    <div class="meta-label en">Governing Law</div>
+                    <div class="meta-val">Burkina Faso • OHADA</div>
+                </div>
             </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 4: Financial Operations, Stability, and Network Fees</span>
-                <span class="sub-article">4.1. Strict Parity and Guaranteed Liquidity</span>
-                <span class="clause-text">
-                    The value of the AG-COIN is unshakeably fixed to the local currency. The AG-COIN is backed by the solid reserves of the ATLAS & DUC ecosystem, notably its institutional partners and internal reserves accumulated via industrial projects. The token's stability is maintained by a strict collateralization mechanism, periodically audited by ATLAS & DUC CORPORATION's statutory auditors, ensuring that every AG-COIN in circulation corresponds to an equivalent value in the company's assets.
-                </span>
-                
-                <span class="sub-article">4.2. Network Fees (Gas) and Transaction Finality</span>
-                <span class="clause-text">
-                    To guarantee the continuous maintenance of servers, cryptographic security, and the remuneration of the Nexus Core network validator nodes, a protocol commission set at 0.5% is systematically deducted from all ecosystem exit operations (Cash-out to Mobile Money or cash).
-                    <br><br>
-                    Internal P2P transfers (between two Base 58 identifiers) benefit from preferential rates, governed by the dynamic fee schedule displayed in real-time on the ATLAS Business Pro application terminal. The network commits to processing these internal transactions with near-instant finality, subject to normal internet network availability.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 5: Anti-Money Laundering (AML) and KYC Procedures</span>
-                <span class="clause-text">
-                    In accordance with rigorous international financial regulations and specific directives of the West African Economic and Monetary Union (WAEMU) regarding digital transactions, ATLAS & DUC CORPORATION applies a zero-tolerance policy towards financial crime. The institution reserves the sovereign and discretionary right to:
-                    <ul>
-                        <li><b>Identification Requirements:</b> Impose thorough identity verification (KYC - Know Your Customer) in tiers. Standard accounts require basic identification, while merchant accounts and transactional flows exceeding regulatory thresholds require the submission of official identity documents validated by competent authorities.</li>
-                        <li><b>Asset Freezing:</b> Temporarily or indefinitely suspend and freeze any Nexus Core ID suspected, by our surveillance algorithms or by reporting, of fraudulent origin, scamming, terrorism financing, or illicit activities.</li>
-                        <li><b>Legal Cooperation:</b> Fully and proactively cooperate with the judicial and police authorities of Burkina Faso. ATLAS & DUC CORPORATION will provide comprehensive transaction logs, IP address histories, and identification data associated with any account subject to official requisition or investigation.</li>
-                    </ul>
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 6: HDI Packages (High Development Investment) and Industrial Sector</span>
-                <span class="clause-text">
-                    One of ATLAS & DUC CORPORATION's strategic pillars is linking the digital economy with physical industrial development. Participations in HDI packages represent direct support, tokenized via smart contracts on Nexus Core, for structuring projects such as cotton weaving, medicinal plant processing, the installation of high-yield poultry farms (15,000 to 25,000 eggs/day), and the construction of hybrid solar generators.
-                    <br><br>
-                    <b>Yield Structure:</b> ATLAS & DUC CORPORATION offers structured investment plans providing substantial returns (which may include tiers of 5%, 10%, or 25% depending on current offers) over a 180-day lock-up cycle. These returns are not speculative interest, but dividends calculated on the actual performance and valuation of the underlying funded industrial projects.
-                    <br><br>
-                    <b>Withdrawal Conditions:</b> The capital committed in an HDI package is locked in a smart contract for the stipulated duration to ensure continuous funding of the industries. Any exceptional request for early withdrawal, if approved by ATLAS & DUC CORPORATION's board of directors, will be subject to heavy unwinding penalties of up to 30% of the initial capital, to protect the financial integrity of ongoing projects.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 7: Digital Entertainment, Betting, and Responsible Gaming</span>
-                <span class="clause-text">
-                    The ATLAS & DUC ecosystem integrates secure entertainment modules, including sports betting platforms (Nexus Bet) and algorithmic casino games (slot machines, "Crash" games). These modules operate exclusively via real market data or certified Random Number Generators (RNG), <b>strictly excluding any form of deceptive simulation</b> to ensure absolute fairness ("Provably Fair").
-                    <br><br>
-                    <b>Access and Restrictions:</b> Access to these financial entertainment services is strictly prohibited to minors (under 18). ATLAS & DUC CORPORATION is committed to a responsible gaming policy. The User accepts that games of chance carry an inherent risk of capital loss. ATLAS & DUC CORPORATION provides self-exclusion tools and deposit limits. The company cannot be held responsible for gambling addiction or financial losses voluntarily incurred by the User on these platforms. Any betting dispute is resolved by the immutable history recorded on the Nexus Core blockchain.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 8: Micro-Credit Services and Ecosystem Financing</span>
-                <span class="clause-text">
-                    To support financial inclusion and entrepreneurship within its community, ATLAS & DUC CORPORATION deploys an internal micro-credit service. Contrary to popular belief, this service is not exclusive to actors of a single sector (such as cotton producers via SofiCash) but is accessible to <b>all qualified Users of the ATLAS & DUC ecosystem</b>.
-                    <br><br>
-                    <b>Granting and Recovery:</b> Micro-credit eligibility is determined by a proprietary algorithm analyzing transaction history, Base 58 account age, and potential collateral guarantees within the ecosystem. Loans are denominated and disbursed in AG-COIN.
-                    <br><br>
-                    By accepting a micro-credit, the User expressly consents to ATLAS & DUC CORPORATION using smart contracts to automatically deduct monthly installments or late penalties directly from their available balance. In the event of prolonged default, ATLAS & DUC CORPORATION reserves the right to seize assets invested in the defaulting User's HDI packages, or to initiate contentious recovery procedures in accordance with Burkinabe law.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 9: Utility Services (ATLAS Pay-Station) and Real Estate Intermediation</span>
-                <span class="clause-text">
-                    <b>ATLAS Pay-Station:</b> ATLAS & DUC CORPORATION acts as a technological aggregator for the payment of utility bills (such as SONABEL, ONEA, Canal+) via the AG-COIN. The User acknowledges that ATLAS & DUC CORPORATION is merely a payment intermediary. ATLAS & DUC CORPORATION guarantees the transmission of the payment request but cannot be held responsible for service cuts, billing errors, or activation delays attributable exclusively to third-party service providers.
-                    <br><br>
-                    <b>ImmoDirect:</b> Regarding the real estate transaction and matchmaking platform, ATLAS & DUC CORPORATION provides secure payment infrastructure and agreement formalization. Real estate transactions via ImmoDirect require maximum-level KYC. ATLAS & DUC CORPORATION guarantees neither the physical condition of the properties nor the absence of hidden defects; these elements fall under the exclusive responsibility of the seller. ATLAS & DUC CORPORATION's role is limited to securing funds (escrow via smart contract) until the notarized or consensual validation of the transaction.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 10: Privacy Policy and Personal Data Protection</span>
-                <span class="clause-text">
-                    The protection of your privacy is a top priority. As part of its operation and legal obligations (notably KYC), ATLAS & DUC CORPORATION collects personal data (names, phone numbers, identity documents, potential biometric data, and transaction history).
-                    <br><br>
-                    This data is stored on highly secure encrypted servers and is under no circumstances sold, rented, or transferred to third-party commercial entities for advertising purposes. They are exclusively used for account management, service improvement (like the micro-credit algorithm), and compliance with the legal obligations of the Republic of Burkina Faso.
-                    <br><br>
-                    In accordance with personal data protection laws, the User has the right to access, rectify, and, within the limits imposed by financial legislation on archive retention, the right to delete their data. This right is exercised by a written request addressed to the General Secretariat of ATLAS & DUC CORPORATION.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 11: Force Majeure and Major Technological Risks</span>
-                <span class="clause-text">
-                    The User understands and accepts the risks inherent in the use of emerging digital technologies. ATLAS & DUC CORPORATION, its founders, technical team, and partners can in no way be held liable for the non-performance of their obligations, financial losses, or indirect damages resulting from cases of <b>Force Majeure</b>, defined as any unforeseeable, irresistible, and external event.
-                    <br><br>
-                    These events include, but are not limited to:
-                    <ul>
-                        <li><b>Infrastructural Failures:</b> A prolonged outage, censorship, or major failure of national telecommunication networks or the global internet backbone.</li>
-                        <li><b>Cyber-Warfare and Attacks:</b> Large-scale national or international cyber attacks, including the theoretical risk of a "51% Attack" on the network, although the closed and authoritative nature of Nexus Core's PoA protocol makes this mathematical possibility negligible.</li>
-                        <li><b>Political and Legislative Events:</b> Sudden changes in tax or regulatory legislation impacting the status of digital assets in Burkina Faso or the WAEMU zone, riots, wars, or natural disasters physically destroying ATLAS & DUC CORPORATION's main data centers.</li>
-                    </ul>
-                    In such circumstances, ATLAS & DUC CORPORATION commits to deploying its "Disaster Recovery" protocols to safeguard the state of the blockchain but temporarily suspends any guarantee of continuous service.
-                </span>
-            </div>
-
-            <div class="clause">
-                <span class="clause-num">Article 12: Applicable Law, Internal Mediation, and Dispute Resolution</span>
-                <span class="clause-text">
-                    The validity, interpretation, and execution of this contract, as well as any legal relationship arising from the use of the ATLAS & DUC CORPORATION ecosystem, are exclusively subject to the <b>Law of the Republic of Burkina Faso</b>.
-                    <br><br>
-                    <b>Mandatory Mediation Procedure:</b> In the event of a dispute, disagreement, or claim related to the use of the Nexus Core network, the AG-COIN, or ancillary services, the User formally commits to prioritizing an amicable solution. This process is carried out by submitting a complete file to the ATLAS & DUC CORPORATION Internal Mediation Committee. This committee has forty-five (45) working days to propose a resolution based on the technical analysis of the blockchain logs.
-                    <br><br>
-                    <b>Competent Jurisdiction:</b> If and only if the internal mediation procedure results in a formally documented failure, the dispute will be brought before the competent courts. By express agreement between the parties, exclusive jurisdiction is attributed to the <b>Commercial Court of Ouagadougou (Tribunal de Commerce de Ouagadougou)</b>, notwithstanding plurality of defendants or introduction of third parties, even for emergency proceedings or protective measures, in summary proceedings or by petition.
-                </span>
-            </div>
-
-            <footer>
-                <span>ATLAS & DUC CORPORATION — Legal Department<br>Founding President: Thierry Joël YOUGMA</span>
-                <span>Issued in Koupéla, March 06, 2026</span>
-            </footer>
         </div>
+
+        <!-- ARTICLE 01 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">01</span>
+                <span class="art-title fr">Objet Contractuel, Force Obligatoire et Acceptation Intégrale des CGU</span>
+                <span class="art-title en">Contractual Purpose, Binding Force, and Full Acceptance of Terms</span>
+            </div>
+            <div class="art-content fr">
+                <p>Les présentes Conditions Générales d’Utilisation (ci-après désignées les <strong>« CGU »</strong> ou le <strong>« Contrat »</strong>) constituent un accord juridique synallagmatique, complet et impératif conclu entre <strong>Atlas &amp; Duc Corporation</strong>, entité régulièrement déclarée au Burkina Faso sous le <strong>Récépissé N° <code>PHUE-3539/2025</code></strong> délivré le 11 juillet 2025, ayant son siège social à <strong>Bobo-Dioulasso, Secteur 20</strong> et son adresse postale administrative au <strong>BP 131 Koupéla, Province du Kouritenga, Burkina Faso</strong> (ci-après l’<strong>« Éditeur »</strong> ou la <strong>« Société »</strong>), et toute personne physique ou morale accédant à, téléchargeant, installant ou utilisant l’application mobile <strong>A&amp;D Business Pro</strong> (ci-après l’<strong>« Utilisateur »</strong>).</p>
+                <p>Les CGU forment un tout indivisible avec la <strong>Politique de Confidentialité Institutionnelle v6.0</strong> et les <strong>Mentions Légales Institutionnelles v6.0</strong> d’A&amp;D Business Pro. Ensemble, ces trois documents définissent l’intégralité des droits, devoirs, garanties, limitations de responsabilité et procédures opérationnelles régissant l’utilisation de la plateforme. En cas d’incompatibilité entre une ancienne version documentaire, une note technique antérieure ou un message informel et les présentes CGU v6.0, ces dernières prévalent de plein droit.</p>
+                <p>L’acte de télécharger l’application depuis un canal de distribution officiel, d’initialiser une session, de générer un identifiant unique (<code>UID</code>), de consulter un tableau de bord ou de transmettre une instruction serveur emporte acceptation expresse, éclairée, entière et sans réserve des présentes dispositions contractuelles. Tout Utilisateur qui refuserait tout ou partie des présentes CGU est tenu de s’abstenir immédiatement d’utiliser l’application et de la désinstaller de son terminal mobile.</p>
+            </div>
+            <div class="art-content en">
+                <p>These Terms of Use (hereinafter the <strong>"Terms"</strong> or the <strong>"Agreement"</strong>) constitute a complete, binding, and enforceable bilateral contract between <strong>Atlas &amp; Duc Corporation</strong>, legally registered in Burkina Faso under <strong>Receipt N° <code>PHUE-3539/2025</code></strong> issued on July 11, 2025, headquartered in <strong>Bobo-Dioulasso, Sector 20</strong>, with administrative postal address at <strong>BP 131 Koupéla, Kouritenga Province, Burkina Faso</strong> (hereinafter the <strong>"Publisher"</strong> or the <strong>"Company"</strong>), and any natural or legal person accessing, downloading, installing, or using the <strong>A&amp;D Business Pro</strong> mobile application (hereinafter the <strong>"User"</strong>).</p>
+                <p>These Terms form an indivisible whole alongside the <strong>Institutional Privacy Policy v6.0</strong> and the <strong>Institutional Legal Notice v6.0</strong> of A&amp;D Business Pro. Together, these three documents establish the complete set of rights, duties, warranties, liability limitations, and operational procedures governing the platform. In the event of any conflict between an earlier document version, prior technical note, or informal message and these Terms v6.0, this document shall prevail.</p>
+                <p>Downloading the application from an official distribution channel, initiating a session, generating a unique identifier (<code>UID</code>), viewing a dashboard, or submitting a server-side instruction constitutes express, informed, full, and unconditional acceptance of these Terms. Any User who disagrees with any provision must immediately refrain from using the application and uninstall it from their mobile device.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 02 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">02</span>
+                <span class="art-title fr">Définitions Contractuelles, Techniques et Interprétation</span>
+                <span class="art-title en">Contractual, Technical Definitions, and Interpretation</span>
+            </div>
+            <div class="art-content fr">
+                <p>Pour une lecture rigoureuse et dépourvue d’ambiguïté du présent Contrat, les termes commençant par une majuscule revêtent la signification exacte précisée ci-dessous, qu’ils soient employés au singulier ou au pluriel :</p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Terme Défini</th>
+                                <th>Définition Institutionnelle et Portée Contractuelle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="highlight">A&amp;D Business Pro</td><td>Application mobile officielle éditée par Atlas &amp; Duc Corporation permettant le pilotage de compte en temps réel, la supervision du trading côté serveur, le suivi du module cloud mining et la gestion des réserves applicatives Nexus Vault, entièrement synchronisée sur Firebase Realtime Database.</td></tr>
+                            <tr><td class="highlight">Firebase RTDB</td><td>Service de base de données cloud NoSQL en temps réel (Google Firebase Realtime Database) assurant la synchronisation continue, la persistance opérationnelle et la cohérence d’état entre l’application mobile et l’infrastructure serveur.</td></tr>
+                            <tr><td class="highlight">UID Applicatif</td><td>Identifiant technique unique attribué au compte Utilisateur permettant de cloisonner, tracer et sécuriser ses enregistrements, soldes applicatifs et journaux d’instructions au sein de la couche serveur.</td></tr>
+                            <tr><td class="highlight">Trading Côté Serveur</td><td>Module applicatif dans lequel l’ensemble des validations, calculs, exécutions et horodatages d’instructions est intégralement orchestré et vérifié sur les serveurs sécurisés d’Atlas &amp; Duc Corporation, et non sur le terminal mobile client.</td></tr>
+                            <tr><td class="highlight">Cloud Mining</td><td>Module de suivi et de supervision affichant les cycles, statuts et métriques calculés exclusivement côté serveur sans exécuter d’algorithme de calcul intensif sur le processeur du smartphone.</td></tr>
+                            <tr><td class="highlight">Nexus Vault</td><td>Espace de coffre-fort applicatif interne géré côté serveur permettant à l’Utilisateur d’organiser, de sécuriser logiquement et de journaliser ses réserves rattachées à son compte A&amp;D Business Pro.</td></tr>
+                            <tr><td class="highlight">Nexus Wallet</td><td>Application distincte, indépendante et autonome opérant comme portefeuille non dépositaire connecté directement à la blockchain Layer-1 propriétaire Nexus Core, soumise à ses propres conditions générales et règles d’usage.</td></tr>
+                            <tr><td class="highlight">Utilisateur</td><td>Toute personne physique majeure (18 ans révolus) ou personne morale valablement constituée utilisant l’application A&amp;D Business Pro à des fins strictement licites et conformes au présent Contrat.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Les intitulés d’articles n’ont pour objet que de faciliter la lecture et la référence ; ils ne sauraient restreindre, modifier ou altérer la portée juridique des clauses qu’ils introduisent.</p>
+            </div>
+            <div class="art-content en">
+                <p>For a rigorous and unambiguous reading of this Agreement, capitalized terms bear the exact meanings specified below, whether used in the singular or plural form:</p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Defined Term</th>
+                                <th>Institutional Definition and Contractual Scope</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="highlight">A&amp;D Business Pro</td><td>Official mobile application published by Atlas &amp; Duc Corporation enabling real-time account dashboards, server-side trading supervision, cloud mining module tracking, and Nexus Vault reserve management, fully synchronized on Firebase Realtime Database.</td></tr>
+                            <tr><td class="highlight">Firebase RTDB</td><td>Real-time NoSQL cloud database service (Google Firebase Realtime Database) ensuring continuous synchronization, operational persistence, and state consistency between the mobile app and server infrastructure.</td></tr>
+                            <tr><td class="highlight">Application UID</td><td>Unique technical identifier assigned to the User account to isolate, trace, and secure records, application balances, and instruction logs within the server layer.</td></tr>
+                            <tr><td class="highlight">Server-Side Trading</td><td>Application module in which all instruction validations, computations, executions, and timestamps are orchestrated and verified strictly on Atlas &amp; Duc Corporation’s secure servers rather than on the client mobile device.</td></tr>
+                            <tr><td class="highlight">Cloud Mining</td><td>Tracking and monitoring module displaying server-computed cycles, statuses, and metrics without running intensive computation workloads on the smartphone processor.</td></tr>
+                            <tr><td class="highlight">Nexus Vault</td><td>Internal server-managed in-app vault workspace enabling Users to organize, logically isolate, and log reserves linked to their A&amp;D Business Pro account.</td></tr>
+                            <tr><td class="highlight">Nexus Wallet</td><td>Separate, independent, standalone application operating as a non-custodial wallet directly connected to the proprietary Nexus Core Layer-1 blockchain, governed by its own terms and rules.</td></tr>
+                            <tr><td class="highlight">User</td><td>Any adult individual (aged 18 or older) or validly constituted legal entity using A&amp;D Business Pro strictly for lawful purposes compliant with this Agreement.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Article headings are provided solely for convenience and reference; they shall not limit, modify, or alter the legal scope of the clauses they introduce.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 03 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">03</span>
+                <span class="art-title fr">Conditions d’Éligibilité, Capacité Juridique et Déclarations de l’Utilisateur</span>
+                <span class="art-title en">Eligibility, Legal Capacity, and User Representations</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’accès à <strong>A&amp;D Business Pro</strong> et l’utilisation de l’ensemble de ses fonctionnalités sont strictement réservés aux personnes physiques ayant atteint la majorité légale d’au moins <strong>dix-huit (18) ans révolus</strong> et jouissant de la pleine capacité juridique de conclure un contrat contraignant au regard des lois de leur pays de résidence. Les mineurs non émancipés ainsi que les personnes frappées d’une incapacité légale de contracter ne sont pas autorisés à ouvrir un compte ni à utiliser la plateforme.</p>
+                <p>Lorsque l’application est utilisée au nom d’une société, d’une association ou de toute autre personne morale, la personne physique procédant à l’inscription déclare et garantit expressément être investie de tous les pouvoirs, mandats et autorisations requis pour engager valablement ladite entité juridique au titre des présentes CGU.</p>
+                <p>En outre, l’Utilisateur déclare et garantit de manière continue que : (a) il n’est soumis à aucune mesure d’interdiction judiciaire, administrative ou réglementaire restreignant son accès à des services numériques ou de gestion de compte ; (b) son utilisation d’A&amp;D Business Pro respectera scrupuleusement les lois et règlements applicables au Burkina Faso ainsi que dans sa juridiction de résidence ; et (c) l’ensemble des informations éventuellement communiquées dans le cadre du support technique ou d’une vérification légitime sera exact, sincère et actualisé.</p>
+            </div>
+            <div class="art-content en">
+                <p>Access to <strong>A&amp;D Business Pro</strong> and use of all its features are strictly reserved for natural persons who have reached the legal age of at least <strong>eighteen (18) years</strong> and possess full legal capacity to enter into a binding contract under the laws of their country of residence. Unemancipated minors and individuals under legal incapacity are not permitted to open an account or use the platform.</p>
+                <p>Where the application is used on behalf of a company, association, or other legal entity, the natural person registering expressly represents and warrants that they hold all required powers, mandates, and authorizations to validly bind that legal entity under these Terms.</p>
+                <p>Furthermore, the User continuously represents and warrants that: (a) they are not subject to any judicial, administrative, or regulatory prohibition restricting access to digital or account-management services; (b) their use of A&amp;D Business Pro will strictly comply with laws and regulations applicable in Burkina Faso and their jurisdiction of residence; and (c) any information provided during technical support or lawful verification will be accurate, truthful, and up to date.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 04 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">04</span>
+                <span class="art-title fr">Création de Compte, Identifiant UID et Onboarding Sans KYC Bloquant</span>
+                <span class="art-title en">Account Creation, UID Identifier, and Onboarding Without Blocking KYC</span>
+            </div>
+            <div class="art-content fr">
+                <p>Afin de garantir une expérience d’accès fluide, rapide et respectueuse du principe de minimisation des données, l’ouverture d’un compte standard au sein d’<strong>A&amp;D Business Pro</strong> repose sur un parcours d’<strong>onboarding allégé sans KYC bloquant au démarrage</strong>. Concrètement, aucune pièce d’identité officielle, aucun justificatif de domicile ni aucune donnée biométrique intrusive n’est exigé pour créer un tableau de bord standard et découvrir les fonctionnalités courantes de l’application.</p>
+                <p>À l’issue de l’initialisation du compte, un identifiant technique unique (<code>UID</code>) est attribué à la session afin de permettre le cloisonnement strict des données dans <strong>Firebase Realtime Database</strong>, la persistance des paramètres personnels et la journalisation sécurisée des opérations déclenchées par l’Utilisateur. Cet identifiant est personnel, incessible et ne peut être ni vendu, ni loué, ni cédé à un tiers.</p>
+                <p>Toutefois, cette politique d’onboarding fluide ne saurait limiter la faculté d’Atlas &amp; Duc Corporation de mettre en œuvre des contrôles proportionnés et ciblés dans des situations exceptionnelles : détection automatisée d’activités anormales ou potentiellement frauduleuses, soupçon fondé d’usurpation de compte, litige contesté nécessitant l’authentification formelle du titulaire légitime, ou exécution d’une réquisition émanant d’une autorité judiciaire ou administrative compétente. Le refus injustifié de coopérer à une demande légitime de sécurisation pourra entraîner la restriction temporaire des fonctionnalités concernées jusqu’à résolution.</p>
+            </div>
+            <div class="art-content en">
+                <p>To deliver a smooth, fast onboarding experience aligned with the principle of data minimization, opening a standard account in <strong>A&amp;D Business Pro</strong> relies on a <strong>streamlined onboarding flow without blocking KYC at launch</strong>. Specifically, no official ID document, proof of address, or intrusive biometric data is required to create a standard dashboard and access core application features.</p>
+                <p>Upon account initialization, a unique technical identifier (<code>UID</code>) is assigned to the session to enforce strict data isolation in <strong>Firebase Realtime Database</strong>, persist personal settings, and securely log operations triggered by the User. This identifier is personal, non-transferable, and may not be sold, leased, or assigned to any third party.</p>
+                <p>However, this frictionless onboarding policy does not restrict Atlas &amp; Duc Corporation’s right to perform proportionate, targeted checks in exceptional situations: automated detection of abnormal or potentially fraudulent activity, grounded suspicion of account hijacking, contested disputes requiring formal verification of the rightful holder, or compliance with an official order from a competent judicial or administrative authority. Unjustified refusal to cooperate with a legitimate security check may result in temporary restriction of affected features until resolved.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 05 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">05</span>
+                <span class="art-title fr">Séparation Contractuelle, Technique et Juridique avec Nexus Wallet (Layer-1)</span>
+                <span class="art-title en">Contractual, Technical, and Legal Separation from Nexus Wallet (Layer-1)</span>
+            </div>
+            <div class="art-content fr">
+                <p>Il est expressément convenu et porté à la connaissance de l’Utilisateur qu’<strong>A&amp;D Business Pro</strong> et <strong>Nexus Wallet</strong> constituent deux produits logiciels distincts, répondant à des architectures techniques, des finalités fonctionnelles et des régimes juridiques rigoureusement séparés au sein de l’écosystème d’Atlas &amp; Duc Corporation.</p>
+                <p><strong>A&amp;D Business Pro</strong> fonctionne exclusivement sur sa couche applicative et serveur adossée à <strong>Firebase Realtime Database</strong>. Il ne se connecte pas directement à une blockchain publique ni à un nœud validateur Layer-1 pour le stockage des clés privées utilisateur. Par conséquent, les soldes applicatifs, états de compte, ordres de trading côté serveur, métriques cloud mining et réserves Nexus Vault affichés dans A&amp;D Business Pro relèvent exclusivement de la logique serveur interne de l’application et ne constituent en aucun cas un portefeuille cryptographique non dépositaire on-chain.</p>
+                <p>Inversement, la gestion de clés privées, de phrases mnémoniques de récupération et de transactions directement inscrites sur la blockchain Layer-1 propriétaire Nexus Core relève exclusivement de l’application distincte <strong>Nexus Wallet</strong>. L’Utilisateur reconnaît que toute confusion entre ces deux environnements ne saurait engager la responsabilité d’Atlas &amp; Duc Corporation, et s’engage à consulter les conditions propres à chaque application avant toute opération.</p>
+            </div>
+            <div class="art-content en">
+                <p>It is expressly agreed and disclosed to the User that <strong>A&amp;D Business Pro</strong> and <strong>Nexus Wallet</strong> are two distinct software products serving strictly separate technical architectures, functional purposes, and legal regimes within the Atlas &amp; Duc Corporation ecosystem.</p>
+                <p><strong>A&amp;D Business Pro</strong> operates strictly on its application and server layer backed by <strong>Firebase Realtime Database</strong>. It does not directly connect to a public blockchain or Layer-1 validator node for storing user private keys. Consequently, application balances, account states, server-side trading orders, cloud mining metrics, and Nexus Vault reserves displayed in A&amp;D Business Pro belong solely to the internal server logic of the app and never constitute an on-chain non-custodial crypto wallet.</p>
+                <p>Conversely, managing private keys, recovery seed phrases, and transactions written directly to the proprietary Nexus Core Layer-1 blockchain falls solely under the separate <strong>Nexus Wallet</strong> application. The User acknowledges that any confusion between these two environments shall not trigger liability for Atlas &amp; Duc Corporation and agrees to review each application’s dedicated terms before performing operations.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 06 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">06</span>
+                <span class="art-title fr">Fonctionnement, Exécution et Risques du Module de Trading Côté Serveur</span>
+                <span class="art-title en">Operation, Execution, and Risks of the Server-Side Trading Module</span>
+            </div>
+            <div class="art-content fr">
+                <p>Le module de <strong>trading géré côté serveur</strong> intégré à <strong>A&amp;D Business Pro</strong> est conçu selon une architecture centralisée sécurisée : l’interface mobile agit comme terminal de consultation et de transmission d’instructions, tandis que le contrôle de cohérence, la validation logique, l’exécution des paramètres et l’enregistrement définitif sont opérés intégralement sur les serveurs sécurisés d’Atlas &amp; Duc Corporation.</p>
+                <p>Toute instruction soumise depuis une session dûment authentifiée est présumée, de manière réfragable mais opérante immédiatement, avoir été initiée et approuvée par l’Utilisateur titulaire du compte. Dès lors qu’une instruction reçoit un accusé de confirmation serveur et un horodatage définitif dans le journal applicatif, elle devient ferme et ne peut être révoquée unilatéralement par l’Utilisateur en dehors des mécanismes expressément prévus par l’interface.</p>
+                <p>Les tableaux de bord, graphiques, historiques, variations et métriques affichés au sein du module sont fournis exclusivement à titre informatif et technique. Ils ne constituent ni une offre publique, ni une sollicitation financière, ni un conseil juridique, fiscal ou d’investissement personnalisé. L’Utilisateur assume l’entière responsabilité de ses choix opérationnels, de son analyse des conditions affichées et de sa gestion des risques.</p>
+            </div>
+            <div class="art-content en">
+                <p>The <strong>server-side trading</strong> module integrated into <strong>A&amp;D Business Pro</strong> is built on a secure centralized architecture: the mobile interface acts as a viewing and instruction-submission terminal, while consistency checks, logic validation, parameter execution, and final logging are performed exclusively on Atlas &amp; Duc Corporation’s secure servers.</p>
+                <p>Any instruction submitted from a properly authenticated session is presumed to have been initiated and approved by the account holder. Once an instruction receives a server confirmation receipt and a final timestamp in the application log, it becomes binding and cannot be unilaterally revoked outside mechanisms explicitly provided by the interface.</p>
+                <p>Dashboards, charts, histories, variations, and metrics displayed inside the module are supplied solely for informational and technical purposes. They never constitute a public offering, financial solicitation, or personalized legal, tax, or investment advice. Users bear sole responsibility for their operational decisions, review of displayed conditions, and risk management.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 07 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">07</span>
+                <span class="art-title fr">Fonctionnement, Supervision et Maintenance du Module Cloud Mining</span>
+                <span class="art-title en">Operation, Monitoring, and Maintenance of the Cloud Mining Module</span>
+            </div>
+            <div class="art-content fr">
+                <p>Le module <strong>Cloud Mining</strong> d’<strong>A&amp;D Business Pro</strong> offre à l’Utilisateur une interface claire et unifiée lui permettant de suivre en temps réel des cycles opérationnels, des statuts de session et des métriques calculées exclusivement côté serveur. Contrairement aux logiciels de minage local, A&amp;D Business Pro ne déclenche aucun processus de calcul intensif en arrière-plan sur le processeur (CPU/GPU) du smartphone de l’Utilisateur, préservant ainsi la batterie, la température matérielle et les performances courantes du terminal.</p>
+                <p>L’ensemble des paramètres de fonctionnement, intervalles de mise à jour des compteurs et indicateurs affichés dans le module Cloud Mining sont administrés par les serveurs d’Atlas &amp; Duc Corporation. La Société se réserve le droit d’interrompre temporairement l’affichage ou l’actualisation des cycles à des fins de maintenance préventive, d’optimisation serveur, de correction d’anomalies logicielles ou de renforcement de la cybersécurité, sans que ces opérations techniques n’ouvrent droit à indemnisation.</p>
+            </div>
+            <div class="art-content en">
+                <p>The <strong>Cloud Mining</strong> module in <strong>A&amp;D Business Pro</strong> provides Users with a clear, unified interface to monitor operational cycles, session statuses, and metrics computed strictly on the server side. Unlike local mining software, A&amp;D Business Pro runs no intensive background compute workload on the User’s smartphone CPU/GPU, thereby preserving battery health, thermal stability, and everyday device performance.</p>
+                <p>All operating parameters, counter refresh intervals, and indicators displayed in the Cloud Mining module are administered by Atlas &amp; Duc Corporation’s servers. The Company reserves the right to temporarily pause cycle display or updates for preventive maintenance, server optimization, bug fixes, or cybersecurity hardening, without entitling Users to compensation.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 08 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">08</span>
+                <span class="art-title fr">Gouvernance, Organisation et Sécurité du Coffre-Fort Nexus Vault</span>
+                <span class="art-title en">Governance, Organization, and Security of the Nexus Vault</span>
+            </div>
+            <div class="art-content fr">
+                <p><strong>Nexus Vault</strong> constitue un espace de coffre-fort applicatif interne géré côté serveur au sein d’<strong>A&amp;D Business Pro</strong>, spécialement conçu pour permettre aux Utilisateurs d’organiser, de segmenter logiquement et de tracer avec précision les réserves rattachées à leur profil <code>UID</code>. Toute opération d’allocation interne, d’ajustement ou de transfert interne initiée dans Nexus Vault fait l’objet d’un contrôle de cohérence serveur, d’un horodatage strict et d’une écriture immuable dans le journal d’audit applicatif.</p>
+                <p>Avant de confirmer toute instruction au sein de Nexus Vault, l’Utilisateur est tenu de vérifier avec la plus grande attention l’exactitude des montants, des paramètres sélectionnés et des libellés affichés à l’écran. En cas de doute sur un mouvement enregistré ou d’écart constaté dans son historique, l’Utilisateur dispose d’un canal direct d’assistance auprès de l’administration à l’adresse <span class="highlight">administration@agi-nexus-core.click</span> afin de solliciter une vérification documentée des journaux serveur.</p>
+            </div>
+            <div class="art-content en">
+                <p><strong>Nexus Vault</strong> is an internal server-managed in-app vault workspace inside <strong>A&amp;D Business Pro</strong>, designed to let Users organize, logically segment, and accurately trace reserves tied to their <code>UID</code> profile. Every internal allocation, adjustment, or internal transfer initiated within Nexus Vault undergoes server consistency checks, strict timestamping, and entry into the application audit log.</p>
+                <p>Before confirming any instruction inside Nexus Vault, the User must carefully verify the accuracy of amounts, selected parameters, and on-screen labels. If any doubt arises regarding a recorded movement or history discrepancy, the User may reach out to administration at <span class="highlight">administration@agi-nexus-core.click</span> to request a documented review of server logs.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 09 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">09</span>
+                <span class="art-title fr">Synchronisation Temps Réel via Firebase Realtime Database et Valeur Probante</span>
+                <span class="art-title en">Real-Time Synchronization via Firebase RTDB and Evidentiary Value</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’affichage dynamique des soldes applicatifs, états de session, paramètres de tableau de bord et historiques dans <strong>A&amp;D Business Pro</strong> repose sur une synchronisation bidirectionnelle en temps réel assurée par <strong>Firebase Realtime Database</strong>. Cette architecture permet une réactualisation rapide et fiable des données dès lors que le terminal mobile dispose d’une connexion Internet active et stable.</p>
+                <p>En cas de latence temporaire des réseaux mobiles, d’interruption brutale de connexion, de mode hors ligne prolongé ou de cache local obsolète sur le smartphone, les données affichées temporairement sur l’écran client peuvent présenter un décalage momentané. Les parties conviennent expressément que, dans toutes les hypothèses de divergence, les <strong>enregistrements horodatés conservés côté serveur et dans Firebase Realtime Database font exclusivement foi</strong> et constituent la preuve technique de référence entre l’Utilisateur et Atlas &amp; Duc Corporation.</p>
+            </div>
+            <div class="art-content en">
+                <p>Dynamic display of application balances, session states, dashboard settings, and histories inside <strong>A&amp;D Business Pro</strong> relies on bidirectional real-time synchronization powered by <strong>Firebase Realtime Database</strong>. This architecture ensures rapid, reliable data refreshes whenever the mobile device maintains an active, stable internet connection.</p>
+                <p>In the event of temporary mobile network latency, sudden connectivity loss, prolonged offline state, or stale local caching on the smartphone, values temporarily displayed on the client screen may lag behind. The parties expressly agree that, in any discrepancy, <strong>timestamped records stored server-side and in Firebase Realtime Database exclusively prevail</strong> and serve as the authoritative technical evidence between the User and Atlas &amp; Duc Corporation.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 10 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">10</span>
+                <span class="art-title fr">Sécurité du Compte, Chiffrement des Flux et Responsabilité des Identifiants</span>
+                <span class="art-title en">Account Security, Encrypted Transport, and Credential Responsibility</span>
+            </div>
+            <div class="art-content fr">
+                <div class="alert-card">
+                    <strong>Avertissement de sécurité impératif :</strong> Ne partagez jamais vos identifiants de connexion, mots de passe, codes de validation ou jetons de session avec un tiers. Les collaborateurs et dirigeants d’Atlas &amp; Duc Corporation ne vous demanderont jamais vos identifiants confidentiels par téléphone, SMS, WhatsApp, email ou réseau social.
+                </div>
+                <p>Atlas &amp; Duc Corporation déploie des mesures techniques de sécurité conformes aux standards professionnels, notamment le chiffrement systématique de tous les échanges réseau en transit via <strong>HTTPS / TLS</strong> entre le terminal mobile Android, les serveurs applicatifs et Firebase. Des règles strictes de contrôle d’accès cloisonnent les données de chaque compte autour de son identifiant <code>UID</code>.</p>
+                <p>De son côté, l’Utilisateur demeure seul et entier responsable de la sécurisation physique et logicielle de son appareil Android : activation d’un verrouillage d’écran fort ou biométrique, installation des mises à jour système du fabricant, téléchargement d’A&amp;D Business Pro uniquement depuis les sources officielles et abstention de toute utilisation sur un appareil compromis (rooté ou infecté). En cas de perte, de vol, de tentative d’hameçonnage (phishing) ou de soupçon d’accès non autorisé, l’Utilisateur doit immédiatement notifier <span class="highlight">administration@agi-nexus-core.click</span> afin de déclencher les mesures conservatoires adaptées.</p>
+            </div>
+            <div class="art-content en">
+                <div class="alert-card">
+                    <strong>Mandatory Security Warning:</strong> Never share your login credentials, passwords, validation codes, or session tokens with any third party. Staff and officers of Atlas &amp; Duc Corporation will never ask for confidential credentials by phone, SMS, WhatsApp, email, or social media.
+                </div>
+                <p>Atlas &amp; Duc Corporation deploys professional-grade technical safeguards, including mandatory encryption of all network traffic in transit via <strong>HTTPS / TLS</strong> between the Android mobile device, application servers, and Firebase. Strict access-control rules isolate each account’s data around its <code>UID</code> identifier.</p>
+                <p>For their part, Users remain solely responsible for the physical and software security of their Android device: enabling strong screen lock or biometrics, applying OS security updates, downloading A&amp;D Business Pro strictly from official sources, and avoiding compromised (rooted or malware-infected) devices. Upon loss, theft, phishing attempt, or suspected unauthorized access, Users must immediately notify <span class="highlight">administration@agi-nexus-core.click</span> to initiate protective measures.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 11 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">11</span>
+                <span class="art-title fr">Comportements Prohibés, Lutte Anti-Fraude et Tolérance Zéro</span>
+                <span class="art-title en">Prohibited Conduct, Anti-Fraud, and Zero Tolerance</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation applique une politique de <strong>tolérance zéro</strong> à l’égard de tout comportement portant atteinte à la loi, à la sécurité de son infrastructure ou aux intérêts légitimes des autres Utilisateurs. Il est formellement et strictement interdit de :</p>
+                <ul>
+                    <li>Utiliser <strong>A&amp;D Business Pro</strong> à des fins illicites, frauduleuses, d’escroquerie, de dissimulation d’origine de fonds ou de blanchiment de capitaux ;</li>
+                    <li>Tenter de contourner, sonder ou neutraliser les mécanismes d’authentification, de cloisonnement <code>UID</code> ou de sécurité des serveurs et de Firebase RTDB ;</li>
+                    <li>Mener des attaques par déni de service distribué (DDoS), injecter du code malveillant, exploiter volontairement une anomalie logicielle ou automatiser abusivement des requêtes API (scraping/botting) ;</li>
+                    <li>Procéder à toute rétro-ingénierie, décompilation, désassemblage, modification non autorisée ou redistribution du fichier APK ou du code source d’A&amp;D Business Pro ;</li>
+                    <li>Usurper l’identité d’Atlas &amp; Duc Corporation, de ses représentants légaux, de son équipe technique ou de tout autre Utilisateur ;</li>
+                    <li>Créer ou exploiter de façon abusive des comptes multiples destinés à manipuler, fausser ou perturber le fonctionnement normal des modules serveur.</li>
+                </ul>
+                <p>Tout manquement constaté autorise la Société à prendre immédiatement toute mesure technique conservatoire et à transmettre, si la loi l’exige, les éléments techniques aux autorités compétentes.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation enforces a <strong>zero-tolerance policy</strong> toward conduct that violates the law, endangers infrastructure security, or harms the legitimate interests of other Users. It is strictly prohibited to:</p>
+                <ul>
+                    <li>Use <strong>A&amp;D Business Pro</strong> for unlawful, fraudulent, scam, illicit-origin concealment, or money-laundering activities;</li>
+                    <li>Attempt to bypass, probe, or disable authentication, <code>UID</code> isolation, server security, or Firebase RTDB protections;</li>
+                    <li>Launch distributed denial-of-service (DDoS) attacks, inject malicious code, knowingly exploit software bugs, or abusively automate API calls (scraping/botting);</li>
+                    <li>Reverse engineer, decompile, disassemble, modify without authorization, or redistribute the APK file or source code of A&amp;D Business Pro;</li>
+                    <li>Impersonate Atlas &amp; Duc Corporation, its legal representatives, technical staff, or any other User;</li>
+                    <li>Create or abusively operate multiple accounts designed to manipulate, distort, or disrupt normal server-module operations.</li>
+                </ul>
+                <p>Any confirmed breach authorizes the Company to take immediate protective technical action and, where legally required, escalate relevant technical logs to competent authorities.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 12 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">12</span>
+                <span class="art-title fr">Restriction, Suspension, Résiliation et Suppression de Compte</span>
+                <span class="art-title en">Account Restriction, Suspension, Termination, and Deletion</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation se réserve le droit motivé de restreindre l’accès à certaines fonctionnalités, de suspendre temporairement ou de résilier définitivement tout compte Utilisateur dans les hypothèses suivantes : violation grave ou répétée des présentes CGU, détection d’une menace active de sécurité ou de fraude, utilisation détournée des modules serveur, absence de réponse à une demande légitime de vérification sécuritaire, ou injonction émanant d’une juridiction ou autorité administrative compétente.</p>
+                <p>Réciproquement, tout Utilisateur est libre de cesser d’utiliser <strong>A&amp;D Business Pro</strong> à tout moment et de solliciter la clôture définitive de son compte ainsi que la suppression des données personnelles non soumises à une obligation légale impérative de conservation. Cette demande s’effectue par simple écrit électronique adressé à <span class="highlight">administration@agi-nexus-core.click</span> en précisant l’identifiant <code>UID</code> concerné afin d’éviter toute suppression accidentelle ou frauduleuse par un tiers.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation reserves the reasoned right to restrict specific features, temporarily suspend, or permanently terminate any User account in the following cases: serious or repeated breach of these Terms, detection of active security or fraud threats, misuse of server modules, failure to respond to a legitimate security verification request, or binding order from a competent court or authority.</p>
+                <p>Conversely, any User is free to stop using <strong>A&amp;D Business Pro</strong> at any time and request permanent account closure together with deletion of personal data not subject to mandatory legal retention. Requests may be sent via email to <span class="highlight">administration@agi-nexus-core.click</span> specifying the relevant <code>UID</code> to prevent accidental or unauthorized deletion.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 13 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">13</span>
+                <span class="art-title fr">Propriété Intellectuelle, Licence d’Utilisation et Protection des Marques</span>
+                <span class="art-title en">Intellectual Property, License Grant, and Trademark Protection</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’intégralité des actifs immatériels composant ou accompagnant <strong>A&amp;D Business Pro</strong> — incluant sans limitation le code source et compilé, l’architecture serveur, les scripts, bases de données, structures JSON/RTDB, algorithmes, maquettes UX/UI, graphismes, icônes, logos, textes juridiques, documentation et signes distinctifs (notamment <em>Atlas &amp; Duc Corporation</em>, <em>A&amp;D Business Pro</em> et <em>Nexus Vault</em>) — est et demeure la propriété exclusive, pleine et entière d’<strong>Atlas &amp; Duc Corporation</strong>.</p>
+                <p>Sous réserve du respect constant des présentes CGU, l’Éditeur concède à l’Utilisateur une licence personnelle, mondiale, non exclusive, non cessible, non sous-licenciable et révocable lui permettant uniquement de télécharger, installer et exécuter l’application sur un terminal Android compatible lui appartenant ou placé sous son contrôle légitime. Aucune stipulation des présentes ne saurait être interprétée comme opérant un transfert de droit de propriété intellectuelle au profit de l’Utilisateur.</p>
+            </div>
+            <div class="art-content en">
+                <p>All intangible assets comprising or accompanying <strong>A&amp;D Business Pro</strong> — including without limitation source and compiled code, server architecture, scripts, databases, JSON/RTDB schemas, algorithms, UX/UI layouts, graphics, icons, logos, legal texts, documentation, and distinctive marks (notably <em>Atlas &amp; Duc Corporation</em>, <em>A&amp;D Business Pro</em>, and <em>Nexus Vault</em>) — are and remain the sole, exclusive property of <strong>Atlas &amp; Duc Corporation</strong>.</p>
+                <p>Subject to continuous compliance with these Terms, the Publisher grants the User a personal, worldwide, non-exclusive, non-transferable, non-sublicensable, and revocable license solely to download, install, and run the application on a compatible Android device owned or lawfully controlled by the User. Nothing herein shall be construed as transferring any intellectual property ownership rights to the User.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 14 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">14</span>
+                <span class="art-title fr">Protection des Données Personnelles et Conformité Loi N° 001-2021/AN (CIL)</span>
+                <span class="art-title en">Personal Data Protection and Compliance with Law N° 001-2021/AN (CIL)</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation attache une importance primordiale au respect de la vie privée et à la gouvernance responsable des données. Tout traitement de données à caractère personnel effectué dans le cadre d’<strong>A&amp;D Business Pro</strong> (notamment l’identifiant <code>UID</code>, les métadonnées techniques de sécurité, les journaux opérationnels serveur et les éventuels échanges avec le support) est régi de manière détaillée par la <strong>Politique de Confidentialité Institutionnelle v6.0</strong>.</p>
+                <p>Ces traitements s’inscrivent en stricte conformité avec la <strong>Loi N° 001-2021/AN</strong> portant protection des personnes à l’égard du traitement des données à caractère personnel au Burkina Faso, sous le contrôle de la <strong>Commission de l’Informatique et des Libertés (CIL)</strong>. L’Utilisateur bénéficie des droits légaux d’accès, de rectification, d’opposition et d’effacement dans les conditions prévues par la loi et détaillées dans ladite Politique de Confidentialité.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation places paramount importance on privacy and responsible data governance. All personal data processing conducted within <strong>A&amp;D Business Pro</strong> (including the <code>UID</code> identifier, technical security metadata, server operational logs, and support communications) is governed in detail by the <strong>Institutional Privacy Policy v6.0</strong>.</p>
+                <p>Such processing complies strictly with Burkina Faso <strong>Law N° 001-2021/AN</strong> on personal data protection under the oversight of the <strong>Commission de l’Informatique et des Libertés (CIL)</strong>. Users retain statutory rights of access, rectification, objection, and erasure under conditions established by law and detailed in the Privacy Policy.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 15 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">15</span>
+                <span class="art-title fr">Disponibilité, Maintenance, Mises à Jour et Évolutions Applicatives</span>
+                <span class="art-title en">Availability, Maintenance, Updates, and Application Evolutions</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation met en œuvre des moyens techniques et organisationnels raisonnables afin d’assurer une accessibilité continue et performante d’<strong>A&amp;D Business Pro</strong>. Toutefois, l’application est fournie en l’état (<em>« as is »</em>) selon sa disponibilité opérationnelle, sans garantie absolue d’absence totale de bug, de latence ou d’interruption temporaire.</p>
+                <p>L’Éditeur peut publier périodiquement des mises à jour correctives, des correctifs de sécurité critiques ou des évolutions fonctionnelles via les canaux officiels (notamment Google Play). L’Utilisateur s’engage à installer rapidement les versions récentes afin de préserver la compatibilité avec la couche serveur et le niveau optimal de protection. Certaines anciennes versions de l’application pourront être dépréciées pour des impératifs de cybersécurité.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation employs reasonable technical and organizational measures to maintain continuous, reliable availability of <strong>A&amp;D Business Pro</strong>. However, the application is provided <em>"as is"</em> and <em>"as available,"</em> without any absolute warranty of zero bugs, zero latency, or uninterrupted uptime.</p>
+                <p>The Publisher may periodically release bug fixes, critical security patches, or feature upgrades through official channels (including Google Play). Users agree to install updated versions promptly to preserve server compatibility and optimal security. Older application versions may be deprecated when required for cybersecurity reasons.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 16 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">16</span>
+                <span class="art-title fr">Limitation de Responsabilité et Exclusions de Garantie</span>
+                <span class="art-title en">Limitation of Liability and Warranty Disclaimers</span>
+            </div>
+            <div class="art-content fr">
+                <p>Dans toute la mesure autorisée par la législation applicable, Atlas &amp; Duc Corporation, ses dirigeants, fondateurs, collaborateurs et partenaires techniques ne pourront en aucun cas être tenus responsables des dommages indirects, accessoires, spéciaux, consécutifs ou immatériels, tels que notamment : pertes de bénéfices, manques à gagner, pertes d’exploitation, altérations de données causées par un tiers ou préjudices réputationnels.</p>
+                <p>La responsabilité de l’Éditeur est expressément exclue lorsque le dommage trouve sa cause directe ou indirecte dans : (a) une négligence ou une faute de l’Utilisateur (divulgation d’identifiants, appareil non sécurisé, erreur de saisie) ; (b) une interruption ou défaillance imputable aux opérateurs de télécommunications, aux fournisseurs d’accès Internet ou à des plateformes cloud tierces ; (c) l’utilisation d’une version non officielle ou modifiée de l’APK ; ou (d) une mauvaise interprétation des informations purement indicatives affichées dans l’interface.</p>
+            </div>
+            <div class="art-content en">
+                <p>To the maximum extent permitted by applicable law, Atlas &amp; Duc Corporation, its officers, founders, staff, and technical partners shall in no event be liable for indirect, incidental, special, consequential, or intangible damages, including lost profits, lost revenue, business interruption, third-party data alteration, or reputational harm.</p>
+                <p>The Publisher’s liability is expressly excluded where damage arises directly or indirectly from: (a) User negligence or fault (shared credentials, unsecured device, input error); (b) outages or failures attributable to telecom carriers, internet service providers, or third-party cloud vendors; (c) use of an unofficial or tampered APK version; or (d) misinterpretation of purely informational indicators displayed in the interface.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 17 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">17</span>
+                <span class="art-title fr">Obligations Fiscales, Réglementaires et Déclaratives de l’Utilisateur</span>
+                <span class="art-title en">User Tax, Regulatory, and Reporting Obligations</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation n’agit ni en qualité de conseiller fiscal, ni en qualité de mandataire déclaratif, ni en qualité d’agent de retenue à la source pour le compte des Utilisateurs. Il incombe exclusivement à chaque Utilisateur de s’informer auprès des autorités ou conseils compétents de son pays de résidence afin de déterminer, déclarer et acquitter l’ensemble des impôts, taxes, droits ou cotisations éventuellement applicables aux opérations réalisées via <strong>A&amp;D Business Pro</strong>.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation acts neither as a tax advisor nor as a reporting agent nor as a withholding agent on behalf of Users. Each User bears sole responsibility for consulting competent authorities or advisors in their country of residence to determine, report, and pay any taxes, duties, or levies that may apply to activities carried out through <strong>A&amp;D Business Pro</strong>.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 18 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">18</span>
+                <span class="art-title fr">Force Majeure et Événements Extérieurs Imprévisibles</span>
+                <span class="art-title en">Force Majeure and Unforeseeable External Events</span>
+            </div>
+            <div class="art-content fr">
+                <p>Aucune des parties ne pourra être tenue pour responsable d’un retard, d’un dysfonctionnement ou d’une inexécution totale ou partielle de ses obligations lorsqu’un tel événement résulte d’un cas de <strong>force majeure</strong> au sens de la loi et de la jurisprudence applicables — à savoir un événement imprévisible, irrésistible et extérieur échappant au contrôle raisonnable de la partie empêchée.</p>
+                <p>Sont notamment réputés constituer des cas de force majeure : les catastrophes naturelles majeures, incendies, inondations, pannes généralisées des réseaux électriques ou de la dorsale Internet mondiale, ruptures de câbles sous-marins, cyberattaques d’ampleur exceptionnelle, actes de guerre, troubles civils graves, pandémies paralysantes, ainsi que toute mesure gouvernementale ou réglementaire soudaine rendant légalement ou techniquement impossible la fourniture temporaire du service.</p>
+            </div>
+            <div class="art-content en">
+                <p>Neither party shall be liable for any delay, malfunction, or total or partial non-performance of its obligations caused by a <strong>force majeure</strong> event as defined by applicable law and case law — namely an unforeseeable, irresistible, external event beyond the reasonable control of the affected party.</p>
+                <p>Events recognized as force majeure include major natural disasters, fires, floods, widespread power or global internet backbone outages, subsea cable cuts, extraordinary cyberattacks, acts of war, severe civil unrest, paralyzing pandemics, and sudden governmental or regulatory orders rendering temporary service delivery legally or technically impossible.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 19 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">19</span>
+                <span class="art-title fr">Modifications des CGU, Non-Renonciation et Divisibilité des Clauses</span>
+                <span class="art-title en">Amendments to Terms, No Waiver, and Severability</span>
+            </div>
+            <div class="art-content fr">
+                <p>Afin de suivre les évolutions techniques, fonctionnelles, sécuritaires et réglementaires d’<strong>A&amp;D Business Pro</strong>, Atlas &amp; Duc Corporation se réserve le droit de modifier ou d’actualiser les présentes CGU à tout moment. Toute version révisée est publiée sur les canaux officiels avec mention claire de son numéro de version et entre en vigueur dès sa mise en ligne. La poursuite de l’utilisation de l’application vaut acceptation des nouvelles stipulations.</p>
+                <p>Le fait pour Atlas &amp; Duc Corporation de ne pas se prévaloir à un moment donné d’un manquement de l’Utilisateur à l’une quelconque des obligations des présentes CGU ne saurait être interprété comme une renonciation définitive à ladite obligation. Enfin, si l’une quelconque des clauses du présent Contrat était déclarée nulle, illégale ou inapplicable par une juridiction compétente, les autres stipulations demeureraient pleinement valables et conserveraient leur entière portée juridique.</p>
+            </div>
+            <div class="art-content en">
+                <p>To reflect technical, functional, security, and regulatory developments in <strong>A&amp;D Business Pro</strong>, Atlas &amp; Duc Corporation reserves the right to amend or update these Terms at any time. Every revised version is published through official channels with a clear version number and takes effect upon posting. Continued use of the application constitutes acceptance of the updated Terms.</p>
+                <p>Failure by Atlas &amp; Duc Corporation to enforce any breach of these Terms at any given time shall not be construed as a permanent waiver of that obligation. Finally, if any provision of this Agreement is held invalid, unlawful, or unenforceable by a competent court, all remaining provisions shall stay valid and retain full legal force.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 20 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">20</span>
+                <span class="art-title fr">Droit Applicable, Langue de Référence, Médiation Préalable et Juridiction Compétente</span>
+                <span class="art-title en">Governing Law, Prevailing Language, Prior Mediation, and Jurisdiction</span>
+            </div>
+            <div class="art-content fr">
+                <p>Les présentes Conditions Générales d’Utilisation, ainsi que l’ensemble des relations contractuelles et extracontractuelles découlant de l’utilisation d’<strong>A&amp;D Business Pro</strong>, sont exclusivement régies et interprétées conformément au <strong>droit en vigueur au Burkina Faso</strong>, complété par les dispositions impératives et pertinentes des Actes uniformes de l’<strong>OHADA</strong> (Organisation pour l’Harmonisation en Afrique du Droit des Affaires).</p>
+                <p>Pour le confort de lecture d’un public international, ce document est proposé en versions française et anglaise. En cas de divergence d’interprétation, de contradiction terminologique ou d’ambiguïté entre les deux versions, <strong>la version française prévaut exclusivement</strong> et fait seule foi.</p>
+                <p>En cas de différend, de réclamation ou de contestation relatif à la validité, l’interprétation ou l’exécution des présentes CGU, les parties s’engagent expressément à rechercher prioritairement une <strong>résolution amiable pendant une durée minimale de quarante-cinq (45) jours ouvrables</strong>, par notification écrite détaillée adressée au bureau administratif d’Atlas &amp; Duc Corporation à l’adresse : <span class="highlight">administration@agi-nexus-core.click</span>. Ce n’est qu’à défaut d’accord amiable formalisé à l’expiration de ce délai que le litige sera porté devant les juridictions compétentes du Burkina Faso.</p>
+            </div>
+            <div class="art-content en">
+                <p>These Terms of Use, together with all contractual and non-contractual relationships arising from the use of <strong>A&amp;D Business Pro</strong>, are exclusively governed by and construed in accordance with the <strong>laws in force in Burkina Faso</strong>, supplemented by relevant mandatory provisions of the <strong>OHADA</strong> Uniform Acts (Organization for the Harmonization of Business Law in Africa).</p>
+                <p>For international accessibility, this document is provided in both French and English versions. In the event of any discrepancy in interpretation, terminological conflict, or ambiguity between the two versions, <strong>the French version exclusively prevails</strong> and is solely authoritative.</p>
+                <p>In the event of any dispute, claim, or controversy relating to the validity, interpretation, or enforcement of these Terms, the parties expressly commit to first pursuing an <strong>amicable resolution for at least forty-five (45) business days</strong> by sending a detailed written notice to Atlas &amp; Duc Corporation’s administrative office at: <span class="highlight">administration@agi-nexus-core.click</span>. Only if no amicable settlement is reached upon expiration of this period shall the dispute be referred to the competent courts of Burkina Faso.</p>
+            </div>
+        </div>
+
+        <!-- GLOSSAIRE -->
+        <div class="dictionary-section pdf-avoid-break">
+            <div class="dict-header">
+                <div class="dict-title fr"><i class="fa-solid fa-book-open"></i> Glossaire Contractuel &amp; Technique</div>
+                <div class="dict-title en"><i class="fa-solid fa-book-open"></i> Contractual &amp; Technical Glossary</div>
+                <input type="text" id="dict-search" class="dict-search fr" placeholder="Rechercher un terme..." onkeyup="filterDictionary()">
+                <input type="text" id="dict-search-en" class="dict-search en" placeholder="Search for a term..." onkeyup="filterDictionaryEn()">
+            </div>
+            <div class="dict-list" id="dict-list"></div>
+        </div>
+
+        <footer class="pdf-avoid-break">
+            <span class="fr">© 2026 <strong>Atlas &amp; Duc Corporation</strong> (Récépissé N° PHUE-3539/2025) — Bobo-Dioulasso &amp; Koupéla, Burkina Faso.<br>A&amp;D Business Pro • Conditions Générales d’Utilisation v6.0 • Contact : administration@agi-nexus-core.click</span>
+            <span class="en">© 2026 <strong>Atlas &amp; Duc Corporation</strong> (Receipt N° PHUE-3539/2025) — Bobo-Dioulasso &amp; Koupéla, Burkina Faso.<br>A&amp;D Business Pro • Terms of Use v6.0 • Contact: administration@agi-nexus-core.click</span>
+        </footer>
     </div>
 
     <script>
-        // Gestion du changement de langue
-        const btnLang = document.getElementById('btn-lang');
-        const elementsFr = document.querySelectorAll('.lang-fr');
-        const elementsEn = document.querySelectorAll('.lang-en');
+        'use strict';
+
         let currentLang = 'fr';
 
-        btnLang.addEventListener('click', () => {
-            if (currentLang === 'fr') {
-                elementsFr.forEach(el => el.style.display = 'none');
-                elementsEn.forEach(el => el.style.display = 'block');
-                currentLang = 'en';
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            if (currentLang === 'en') {
+                document.body.classList.add('lang-en');
+                document.getElementById('lang-label').innerText = 'EN / FR';
+                document.documentElement.lang = 'en';
             } else {
-                elementsFr.forEach(el => el.style.display = 'block');
-                elementsEn.forEach(el => el.style.display = 'none');
-                currentLang = 'fr';
+                document.body.classList.remove('lang-en');
+                document.getElementById('lang-label').innerText = 'FR / EN';
+                document.documentElement.lang = 'fr';
             }
-        });
+            renderDictionary();
+        }
 
-        // Gestion du modal dictionnaire
-        const btnDict = document.getElementById('btn-dict');
-        const dictOverlay = document.getElementById('dictOverlay');
-        const closeDict = document.getElementById('closeDict');
+        function exportPDF() {
+            const btn = document.getElementById('pdf-btn');
+            const originalHTML = btn.innerHTML;
 
-        btnDict.addEventListener('click', () => {
-            dictOverlay.style.display = 'flex';
-        });
+            btn.innerHTML = currentLang === 'fr'
+                ? '<i class="fa-solid fa-spinner fa-spin"></i> Génération...'
+                : '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+            btn.disabled = true;
 
-        closeDict.addEventListener('click', () => {
-            dictOverlay.style.display = 'none';
-        });
-
-        // Fermer le modal si on clique en dehors
-        window.addEventListener('click', (e) => {
-            if (e.target === dictOverlay) {
-                dictOverlay.style.display = 'none';
-            }
-        });
-
-        // NOUVEAU: Intégration de la fonction d'exportation PDF avec le pont Android (NexusBridge)
-        const btnPdf = document.getElementById('btn-pdf');
-
-        btnPdf.addEventListener('click', () => {
-            // Indication de chargement sur le bouton
-            btnPdf.innerHTML = '<i class="fas fa-spinner"></i>';
-            btnPdf.classList.add('loading');
+            document.getElementById('dict-search').style.display = 'none';
+            document.getElementById('dict-search-en').style.display = 'none';
 
             const element = document.getElementById('pdf-content');
-            const fileName = `CGU_Atlas_Duc_Corp_${currentLang === 'fr' ? 'FR' : 'EN'}_${Date.now()}.pdf`;
+            const fileName = currentLang === 'fr'
+                ? 'AD_Business_Pro_CGU_v6.pdf'
+                : 'AD_Business_Pro_Terms_of_Use_v6.pdf';
 
             const opt = {
-                margin:       10,
-                filename:     fileName,
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true, logging: false },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                margin: [18, 14, 22, 14],
+                filename: fileName,
+                image: { type: 'jpeg', quality: 0.98 },
+                enableLinks: true,
+                html2canvas: { scale: 2.2, useCORS: true, logging: false, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+                pagebreak: { mode: ['css', 'legacy'], avoid: ['.pdf-avoid-break'] }
             };
 
-            // Vérifier si l'application Android est connectée via NexusBridge
-            if (typeof NexusBridge !== 'undefined' && typeof NexusBridge.downloadDocument === 'function') {
-                // Génération en Base64 et transmission à Android (MainActivity.kt -> downloadDocument)
-                html2pdf().set(opt).from(element).outputPdf('datauristring').then((pdfDataUri) => {
-                    NexusBridge.downloadDocument(pdfDataUri, fileName, 'application/pdf');
-                    btnPdf.innerHTML = '<i class="fas fa-file-pdf"></i>';
-                    btnPdf.classList.remove('loading');
-                }).catch((error) => {
-                    console.error("Erreur de génération PDF Android:", error);
-                    btnPdf.innerHTML = '<i class="fas fa-file-pdf"></i>';
-                    btnPdf.classList.remove('loading');
+            html2pdf().set(opt).from(element).toPdf().get('pdf').then(function (pdf) {
+                pdf.setProperties({
+                    title: currentLang === 'fr' ? 'Conditions Générales d\'Utilisation - A&D Business Pro' : 'Terms of Use - A&D Business Pro',
+                    author: 'Atlas & Duc Corporation',
+                    subject: 'CGU Institutionnelles - 20 Articles'
                 });
-            } else {
-                // Secours web classique si ouvert dans un navigateur standard Chrome/Safari
-                html2pdf().set(opt).from(element).save().then(() => {
-                    btnPdf.innerHTML = '<i class="fas fa-file-pdf"></i>';
-                    btnPdf.classList.remove('loading');
-                }).catch((error) => {
-                    console.error("Erreur de sauvegarde PDF Navigateur:", error);
-                    btnPdf.innerHTML = '<i class="fas fa-file-pdf"></i>';
-                    btnPdf.classList.remove('loading');
-                });
-            }
-        });
+                const totalPages = pdf.internal.getNumberOfPages();
+                for (let i = 1; i <= totalPages; i++) {
+                    pdf.setPage(i);
+                    pdf.setFontSize(8.5);
+                    pdf.setTextColor(120);
+                    const text = `Atlas & Duc Corporation — A&D Business Pro | Page ${i} / ${totalPages}`;
+                    pdf.text(text, pdf.internal.pageSize.getWidth() / 2, pdf.internal.pageSize.getHeight() - 10, { align: 'center' });
+                }
+                return pdf.output('datauristring');
+            }).then((pdfDataUri) => {
+                if (typeof NexusBridge !== 'undefined' && typeof NexusBridge.downloadDocument === 'function') {
+                    const base64Clean = pdfDataUri.indexOf(',') !== -1 ? pdfDataUri.split(',')[1] : pdfDataUri;
+                    NexusBridge.downloadDocument(base64Clean, fileName, 'application/pdf');
+                } else {
+                    const link = document.createElement('a');
+                    link.href = pdfDataUri;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+                restorePDFUI(btn, originalHTML);
+            }).catch(() => {
+                alert(currentLang === 'fr'
+                    ? 'Une erreur est survenue lors de la génération du PDF.'
+                    : 'An error occurred while generating the PDF.');
+                restorePDFUI(btn, originalHTML);
+            });
+        }
 
-        // Callback déclenché par Kotlin (MainActivity.kt -> onDocumentDownloaded) pour confirmer le téléchargement
-        window.onDocumentDownloaded = function(success, message) {
-            if (success) {
-                alert("Document PDF enregistré dans vos téléchargements : " + message);
-            } else {
-                alert("Erreur lors de la création du PDF : " + message);
+        function restorePDFUI(btn, originalHTML) {
+            btn.innerHTML = originalHTML;
+            btn.disabled = false;
+            document.getElementById('dict-search').style.display = '';
+            document.getElementById('dict-search-en').style.display = '';
+        }
+
+        const dictionaryData = [
+            {
+                termFr: "A&D Business Pro",
+                termEn: "A&D Business Pro",
+                defFr: "Application mobile éditée par Atlas & Duc Corporation, opérant sur Firebase Realtime Database avec trading côté serveur, cloud mining et Nexus Vault.",
+                defEn: "Mobile application published by Atlas & Duc Corporation, running on Firebase Realtime Database with server-side trading, cloud mining, and Nexus Vault."
+            },
+            {
+                termFr: "Firebase Realtime Database",
+                termEn: "Firebase Realtime Database",
+                defFr: "Base de données cloud temps réel assurant la synchronisation instantanée des soldes applicatifs, états de compte et historiques.",
+                defEn: "Real-time cloud database ensuring instant synchronization of application balances, account states, and histories."
+            },
+            {
+                termFr: "Nexus Vault",
+                termEn: "Nexus Vault",
+                defFr: "Coffre-fort applicatif interne géré côté serveur pour organiser et journaliser les réserves rattachées à un compte utilisateur.",
+                defEn: "Internal server-managed vault workspace used to organize and log reserves tied to a user account."
+            },
+            {
+                termFr: "Nexus Wallet",
+                termEn: "Nexus Wallet",
+                defFr: "Portefeuille non dépositaire autonome connecté directement à la blockchain Layer-1 propriétaire Nexus Core, distinct d’A&D Business Pro.",
+                defEn: "Standalone non-custodial wallet connected directly to the proprietary Nexus Core Layer-1 blockchain, distinct from A&D Business Pro."
+            },
+            {
+                termFr: "Trading Côté Serveur",
+                termEn: "Server-Side Trading",
+                defFr: "Architecture où la validation, l’exécution et la journalisation des instructions de trading sont traitées sur les serveurs d’Atlas & Duc Corporation.",
+                defEn: "Architecture where validation, execution, and logging of trading instructions are processed on Atlas & Duc Corporation’s servers."
+            },
+            {
+                termFr: "Cloud Mining",
+                termEn: "Cloud Mining",
+                defFr: "Module permettant de superviser les cycles et métriques calculés côté serveur sans solliciter le processeur du smartphone.",
+                defEn: "Module allowing monitoring of server-computed cycles and metrics without heavy CPU load on the smartphone."
+            },
+            {
+                termFr: "UID Applicatif",
+                termEn: "Application UID",
+                defFr: "Identifiant unique permettant de cloisonner, sécuriser et journaliser les données d’un compte utilisateur sur la couche serveur.",
+                defEn: "Unique identifier used to isolate, secure, and log a user account’s records on the server layer."
+            },
+            {
+                termFr: "OHADA",
+                termEn: "OHADA",
+                defFr: "Organisation pour l’Harmonisation en Afrique du Droit des Affaires, cadre juridique régional complétant le droit du Burkina Faso.",
+                defEn: "Organization for the Harmonization of Business Law in Africa, regional legal framework complementing Burkina Faso law."
+            },
+            {
+                termFr: "Loi N° 001-2021/AN & CIL",
+                termEn: "Law N° 001-2021/AN & CIL",
+                defFr: "Cadre légal burkinabè de protection des données personnelles placé sous le contrôle de la Commission de l’Informatique et des Libertés (CIL).",
+                defEn: "Burkina Faso personal data protection framework overseen by the Commission de l’Informatique et des Libertés (CIL)."
             }
-        };
+        ];
+
+        function renderDictionary(filterText = "") {
+            const listContainer = document.getElementById('dict-list');
+            listContainer.innerHTML = '';
+            const lowerFilter = filterText.toLowerCase();
+
+            dictionaryData.forEach(item => {
+                const term = currentLang === 'fr' ? item.termFr : item.termEn;
+                const def = currentLang === 'fr' ? item.defFr : item.defEn;
+
+                if (term.toLowerCase().includes(lowerFilter) || def.toLowerCase().includes(lowerFilter)) {
+                    const dictItem = document.createElement('div');
+                    dictItem.className = 'dict-item';
+                    dictItem.innerHTML = `<div class="dict-term">${term}</div><div class="dict-def">${def}</div>`;
+                    listContainer.appendChild(dictItem);
+                }
+            });
+        }
+
+        function filterDictionary() {
+            renderDictionary(document.getElementById('dict-search').value);
+        }
+
+        function filterDictionaryEn() {
+            renderDictionary(document.getElementById('dict-search-en').value);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDictionary();
+        });
     </script>
 </body>
 </html>
