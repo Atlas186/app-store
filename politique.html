@@ -3,165 +3,393 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Politique de Confidentialité - Nexus Core v5.0</title>
+    <title>Politique de Confidentialité Institutionnelle | A&amp;D Business Pro — Atlas &amp; Duc Corporation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        /* Réinitialisation et Anti-débordement */
         *, *::before, *::after {
             box-sizing: border-box;
         }
 
-        /* Thème Ciel-Clair Premium */
         :root {
-            --bg: #f8fafc;         /* Fond de page : gris-bleu très clair et élégant */
-            --surface: #ffffff;    /* Fond des conteneurs : blanc pur */
-            --border: #e2e8f0;     /* Bordures : gris très léger */
-            --gold: #b45309;       /* Or assombri et sophistiqué */
-            --accent: #0284c7;     /* Bleu accentué professionnel (sky-600) */
-            --text-main: #1e293b;  /* Texte principal : ardoise profond */
-            --text-dim: #64748b;   /* Texte secondaire : gris ardoise moyen */
-            --success: #059669;    /* Vert succès */
-            --warning: #d97706;    /* Orange avertissement */
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --dark: #0b1120;
+            --navy: #0f172a;
+            --hydra: #ea580c;
+            --hydra-light: #f97316;
+            --hydra-soft: #fff7ed;
+            --text-main: #0f172a;
+            --text-dim: #475569;
+            --text-muted: #64748b;
+            --success: #059669;
         }
-        
+
         html, body {
             overflow-x: hidden;
             width: 100%;
+            scroll-behavior: smooth;
         }
 
-        body { 
-            background: var(--bg); 
-            color: var(--text-main); 
-            font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            padding: 40px 20px; 
-            line-height: 1.7; 
-            font-size: 13px; /* Taille réduite pour un rendu premium */
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 36px 18px;
+            line-height: 1.75;
+            font-size: 13px;
             margin: 0;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
-        /* Conteneur des boutons d'action (Langue et PDF) */
         .action-buttons {
             position: fixed;
-            top: 25px;
-            right: 25px;
+            top: 20px;
+            right: 20px;
             display: flex;
-            gap: 12px;
+            gap: 10px;
             z-index: 9999;
         }
 
         .action-btn {
-            background: var(--surface);
-            color: var(--accent);
-            border: 1px solid var(--border);
-            padding: 10px 16px;
-            border-radius: 6px;
+            background: var(--dark);
+            color: #ffffff;
+            border: 1px solid rgba(234, 88, 12, 0.45);
+            padding: 9px 15px;
+            border-radius: 7px;
             cursor: pointer;
             font-size: 12px;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(11, 17, 32, 0.14);
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
             gap: 8px;
             letter-spacing: 0.3px;
+            font-family: inherit;
         }
 
         .action-btn:hover {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.15);
+            background: var(--hydra);
+            border-color: var(--hydra);
+            transform: translateY(-1px);
         }
 
         .action-btn:disabled {
-            opacity: 0.7;
+            opacity: 0.65;
             cursor: not-allowed;
+            transform: none;
+        }
+
+        .privacy-box {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--hydra);
+            padding: 52px;
+            border-radius: 12px;
+            box-shadow: 0 14px 48px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-privacy {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .kicker {
+            font-family: 'Fira Code', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--hydra);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 10px;
+        }
+
+        .header-privacy h1 {
+            color: var(--dark);
+            font-size: 27px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 8px 0 12px 0;
+            font-weight: 900;
+        }
+
+        .header-privacy h1 span {
+            color: var(--hydra);
+        }
+
+        .header-subtitle {
+            margin: 0 auto;
+            max-width: 780px;
+            color: var(--text-dim);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 26px;
+            text-align: left;
+        }
+
+        .meta-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+
+        .meta-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+        }
+
+        .meta-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-top: 4px;
+        }
+
+        .article {
+            margin-bottom: 30px;
+            background: #ffffff;
+            padding: 26px 28px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--hydra);
+        }
+
+        .art-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .art-num {
+            background: var(--hydra);
+            color: #ffffff;
+            font-family: 'Fira Code', monospace;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            flex-shrink: 0;
+        }
+
+        .art-title {
+            color: var(--dark);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 13.5px;
+            letter-spacing: 0.4px;
+        }
+
+        .art-content {
+            font-size: 13px;
+            color: var(--text-dim);
+            text-align: justify;
+        }
+
+        .art-content p {
+            margin: 0 0 14px 0;
+        }
+
+        .art-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--hydra);
+            font-weight: 700;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 11.5px;
             background: #f1f5f9;
-            color: #94a3b8;
-            border-color: #e2e8f0;
-            box-shadow: none;
+            color: var(--dark);
+            padding: 1px 5px;
+            border-radius: 4px;
         }
 
-        .privacy-box { 
-            max-width: 850px; 
-            margin: 0 auto; 
-            background: var(--surface); 
-            border: 1px solid var(--border); 
-            padding: 50px; 
-            border-radius: 12px; 
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04); 
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 18px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
         }
-        
-        .header-privacy { border-bottom: 1px solid var(--border); padding-bottom: 30px; margin-bottom: 40px; text-align: center; }
-        .header-privacy h1 { color: var(--accent); font-size: 22px; text-transform: uppercase; letter-spacing: 1.5px; margin: 15px 0; font-weight: 800; }
-        .shield-icon { font-size: 38px; color: var(--gold); margin-bottom: 15px; display: inline-block; }
-        
-        .article { margin-bottom: 45px; background: rgba(2, 132, 199, 0.02); padding: 25px; border-radius: 8px; border-left: 4px solid var(--accent); }
-        .art-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
-        .art-num { background: var(--accent); color: #ffffff; font-weight: 800; padding: 4px 12px; border-radius: 4px; font-size: 13px; }
-        .art-title { color: var(--gold); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; }
-        
-        .art-content { font-size: 13px; color: var(--text-dim); text-align: justify; padding-left: 0; }
-        .art-content p { margin-bottom: 18px; }
-        .art-content p:last-child { margin-bottom: 0; }
-        .highlight { color: var(--accent); font-weight: 600; }
-        
-        .table-responsive { width: 100%; overflow-x: auto; margin: 25px 0; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
-        .data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 600px; }
-        .data-table th, .data-table td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 16px; text-align: left; vertical-align: top; }
-        .data-table th:last-child, .data-table td:last-child { border-right: none; }
-        .data-table tr:last-child td { border-bottom: none; }
-        .data-table th { background: #f8fafc; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-        .data-table tr:hover td { background: rgba(2, 132, 199, 0.02); }
 
-        .tag { display: inline-block; background: rgba(5, 150, 105, 0.08); color: var(--success); padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-bottom: 15px; border: 1px solid rgba(5, 150, 105, 0.2); letter-spacing: 0.5px; }
-        
-        .dictionary-section { margin-top: 60px; padding: 35px; background: #f0f9ff; border: 1px dashed #bae6fd; border-radius: 12px; }
-        .dict-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
-        .dict-title { color: var(--accent); font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-        .dict-search { padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); color: var(--text-main); border-radius: 6px; width: 100%; max-width: 320px; font-family: inherit; font-size: 13px; transition: all 0.2s ease; }
-        .dict-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1); }
-        .dict-list { display: grid; grid-template-columns: 1fr; gap: 15px; max-height: 400px; overflow-y: auto; padding-right: 15px; }
-        .dict-item { background: var(--surface); padding: 18px; border-left: 3px solid var(--gold); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);}
-        .dict-term { color: var(--text-main); font-weight: 700; font-size: 13px; margin-bottom: 6px; text-transform: uppercase; }
-        .dict-def { color: var(--text-dim); font-size: 12px; line-height: 1.6; }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 660px;
+        }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .data-table th, .data-table td {
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
 
-        footer { margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--border); font-size: 11px; color: #94a3b8; text-align: center; letter-spacing: 0.5px; }
-        
-        /* Optimisations spécifiques pour l'exportation PDF & Impression */
+        .data-table th:last-child, .data-table td:last-child {
+            border-right: none;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table th {
+            background: var(--dark);
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            font-size: 10.5px;
+        }
+
+        .data-table tr:hover td {
+            background: var(--hydra-soft);
+        }
+
+        .dictionary-section {
+            margin-top: 48px;
+            padding: 30px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--dark);
+            border-radius: 10px;
+        }
+
+        .dict-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .dict-title {
+            color: var(--dark);
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .dict-title i {
+            color: var(--hydra);
+            margin-right: 6px;
+        }
+
+        .dict-search {
+            padding: 10px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 6px;
+            width: 100%;
+            max-width: 300px;
+            font-family: inherit;
+            font-size: 12.5px;
+            transition: all 0.2s ease;
+        }
+
+        .dict-search:focus {
+            outline: none;
+            border-color: var(--hydra);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+        }
+
+        .dict-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-height: 440px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .dict-item {
+            background: var(--surface);
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--hydra);
+            border-radius: 6px;
+        }
+
+        .dict-term {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .dict-def {
+            color: var(--text-dim);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.75;
+        }
+
+        .pdf-avoid-break {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
         @media print {
             body { background: #ffffff; padding: 0; }
-            .privacy-box { box-shadow: none; border: none; padding: 0; max-width: 100%; margin: 0; }
+            .privacy-box { box-shadow: none; border: none; padding: 0; max-width: 100%; }
             .action-buttons { display: none !important; }
-            .article { page-break-inside: avoid; margin-bottom: 30px; padding: 15px; }
-            .data-table tr { page-break-inside: avoid; }
-            .dictionary-section { page-break-inside: avoid; background: none; border: 1px solid #ccc; }
-            h1, h2, h3 { page-break-after: avoid; }
             .dict-list { max-height: none; overflow: visible; }
         }
-        
-        .pdf-avoid-break { page-break-inside: avoid !important; }
 
-        @media (max-width: 768px) { 
-            body { padding: 20px 10px; }
-            .privacy-box { padding: 25px; margin-top: 60px; } 
-            .action-buttons { top: 15px; right: 15px; }
-            .action-btn { padding: 8px 12px; font-size: 11px; }
-            .header-privacy h1 { font-size: 18px; }
-            .art-title { font-size: 13px; }
+        @media (max-width: 768px) {
+            body { padding: 18px 10px; }
+            .privacy-box { padding: 24px 18px; margin-top: 56px; }
+            .action-buttons { top: 12px; right: 12px; }
+            .action-btn { padding: 8px 11px; font-size: 11px; }
+            .header-privacy h1 { font-size: 20px; }
+            .meta-grid { grid-template-columns: repeat(2, 1fr); }
+            .article { padding: 18px 16px; }
             .dict-search { max-width: 100%; }
         }
 
-        /* GESTION DES LANGUES CSS */
         .en { display: none; }
-        span.en { display: none; } 
+        span.en { display: none; }
         body.lang-en .fr { display: none; }
         body.lang-en .en { display: block; }
         body.lang-en span.en, body.lang-en i.en { display: inline; }
@@ -171,535 +399,659 @@
 
     <div class="action-buttons" data-html2canvas-ignore="true">
         <button class="action-btn" id="pdf-btn" onclick="exportPDF()" title="Exporter en PDF">
-            <i class="fa-solid fa-file-pdf"></i> 
+            <i class="fa-solid fa-file-pdf"></i>
             <span class="fr">Exporter PDF</span>
             <span class="en">Export PDF</span>
         </button>
         <button class="action-btn" onclick="toggleLanguage()">
-            <i class="fa-solid fa-language"></i> <span id="lang-label">FR / EN</span>
+            <i class="fa-solid fa-globe"></i>
+            <span id="lang-label">FR / EN</span>
         </button>
     </div>
 
     <div class="privacy-box" id="pdf-content">
         <div class="header-privacy">
-            <i class="fa-solid fa-shield-halved shield-icon"></i>
-            <h1 class="fr">Politique de Confidentialité</h1>
-            <h1 class="en">Privacy Policy</h1>
-            
-            <p class="fr" style="margin: 5px 0; color: var(--text-dim);">Protection des Données & Souveraineté Numérique - Atlas & Duc Corporation</p>
-            <p class="en" style="margin: 5px 0; color: var(--text-dim);">Data Protection & Digital Sovereignty - Atlas & Duc Corporation</p>
-            
-            <div class="tag fr">CONFORME LOI N°001-2021/AN (BURKINA FASO)</div>
-            <div class="tag en">COMPLIANT WITH LAW N°001-2021/AN (BURKINA FASO)</div>
+            <div class="kicker">Atlas &amp; Duc Corporation • Récépissé N° PHUE-3539/2025 • Document Institutionnel v6.0</div>
+            <h1 class="fr">Politique de Confidentialité <span>A&amp;D Business Pro</span></h1>
+            <h1 class="en">Privacy Policy <span>A&amp;D Business Pro</span></h1>
+            <p class="header-subtitle fr">Charte institutionnelle complète de gouvernance des données à caractère personnel, de synchronisation temps réel Firebase Realtime Database et d’encadrement des modules serveur (Trading côté serveur, Cloud Mining &amp; Nexus Vault) — 20 Articles.</p>
+            <p class="header-subtitle en">Comprehensive institutional charter for personal data governance, Firebase Realtime Database synchronization, and server-side module oversight (Server-side Trading, Cloud Mining &amp; Nexus Vault) — 20 Articles.</p>
+
+            <div class="meta-grid">
+                <div class="meta-card">
+                    <div class="meta-label fr">Architecture</div>
+                    <div class="meta-label en">Architecture</div>
+                    <div class="meta-val">Firebase RTDB</div>
+                </div>
+                <div class="meta-card">
+                    <div class="meta-label fr">Modules Serveur</div>
+                    <div class="meta-label en">Server Modules</div>
+                    <div class="meta-val">Trading • Mining • Vault</div>
+                </div>
+                <div class="meta-card">
+                    <div class="meta-label fr">Onboarding</div>
+                    <div class="meta-label en">Onboarding</div>
+                    <div class="meta-val fr">Sans KYC bloquant</div>
+                    <div class="meta-val en">No blocking KYC</div>
+                </div>
+                <div class="meta-card">
+                    <div class="meta-label fr">Cadre Légal</div>
+                    <div class="meta-label en">Legal Framework</div>
+                    <div class="meta-val">Loi 001-2021/AN • CIL</div>
+                </div>
+            </div>
         </div>
 
+        <!-- ARTICLE 01 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">01</span>
-                <span class="art-title fr">Engagement de Confidentialité et Architecture</span>
-                <span class="art-title en">Privacy Commitment and Architecture</span>
+                <span class="art-title fr">Identité Corporative, Objet et Périmètre d’Application</span>
+                <span class="art-title en">Corporate Identity, Purpose, and Scope of Application</span>
             </div>
             <div class="art-content fr">
-                <p>Atlas & Duc Corporation place la protection de la vie privée au cœur absolu de son architecture de nouvelle génération, <b>Nexus Core</b>. Conscient des enjeux critiques liés à la souveraineté des données dans le cyberespace moderne, nous avons conçu l'intégralité de nos systèmes en appliquant rigoureusement le principe du "Privacy by Design" et "Privacy by Default". Cela signifie que la protection de vos données n'est pas une simple surcouche ajoutée a posteriori, mais bien une composante intégrée nativement dans chaque protocole, chaque ligne de code de nos smart contracts, et chaque nœud de validation de notre infrastructure blockchain. Dès l'instant où un utilisateur interagit avec l'écosystème Nexus, des mécanismes de pseudonymisation avancés sont déclenchés, isolant les informations d'identification personnelle (PII) des données transactionnelles enregistrées sur le registre immuable.</p>
-                <p>Notre engagement dépasse la simple conformité légale ; il s'agit d'un impératif moral et technologique. Nous utilisons des preuves à divulgation nulle de connaissance (Zero-Knowledge Proofs - zk-SNARKs) qui permettent de valider l'authenticité d'une transaction ou l'éligibilité d'un utilisateur sans jamais révéler les données sous-jacentes au réseau public ou aux validateurs. De plus, Atlas & Duc Corporation s'engage à mener des audits de sécurité trimestriels par des firmes indépendantes spécialisées en cybersécurité et cryptographie, dont les rapports (expurgés des vulnérabilités critiques en cours de correction) sont mis à la disposition de la communauté via le terminal Nexus. En acceptant cette politique, vous intégrez un réseau où votre souveraineté numérique est techniquement garantie et mathématiquement prouvée par des algorithmes de hachage de pointe, vous assurant un contrôle total et exclusif sur vos actifs et votre empreinte numérique.</p>
+                <p>La présente Politique de Confidentialité Institutionnelle établit le cadre juridique, organisationnel et technique régissant la collecte, le traitement, la synchronisation, la conservation et la protection des données à caractère personnel au sein de l’application mobile <strong>A&amp;D Business Pro</strong>. Cette plateforme est conçue, développée, éditée et opérée sous la responsabilité exclusive d’<strong>Atlas &amp; Duc Corporation</strong> (Récépissé N° PHUE-3539/2025 délivré le 11 juillet 2025, siège social sis à Bobo-Dioulasso, Secteur 20, adresse postale BP 131 Koupéla, province du Kouritenga, Burkina Faso), représentée par son Président Fondateur et Directeur Général, Monsieur Yougma Thierry Joël.</p>
+                <p>Le présent document s’applique à l’ensemble des utilisateurs, opérateurs, comptes individuels et profils professionnels accédant aux services numériques d’<strong>A&amp;D Business Pro</strong> sur terminal Android, ainsi qu’aux interfaces de programmation (API) et passerelles de synchronisation associées. En installant, en configurant ou en utilisant l’application, l’utilisateur reconnaît avoir pris pleinement connaissance des dispositions exposées ci-après et adhère aux principes de transparence, de minimisation des données et de souveraineté numérique défendus par Atlas &amp; Duc Corporation.</p>
             </div>
             <div class="art-content en">
-                <p>Atlas & Duc Corporation places privacy protection at the absolute core of its next-generation architecture, <b>Nexus Core</b>. Recognizing the critical stakes related to data sovereignty in modern cyberspace, we have designed all our systems by rigorously applying the principles of "Privacy by Design" and "Privacy by Default". This means that data protection is not merely a superficial layer added as an afterthought, but a component natively integrated into every protocol, every line of code in our smart contracts, and every validation node in our blockchain infrastructure. From the moment a user interacts with the Nexus ecosystem, advanced pseudonymization mechanisms are triggered, isolating Personally Identifiable Information (PII) from the transactional data recorded on the immutable ledger.</p>
-                <p>Our commitment goes beyond simple legal compliance; it is a moral and technological imperative. We utilize Zero-Knowledge Proofs (zk-SNARKs) which allow us to validate the authenticity of a transaction or a user's eligibility without ever revealing the underlying data to the public network or the validators. Furthermore, Atlas & Duc Corporation is committed to conducting quarterly security audits by independent firms specializing in cybersecurity and cryptography, the reports of which (redacted of any critical vulnerabilities actively being patched) are made available to the community via the Nexus terminal. By accepting this policy, you are joining a network where your digital sovereignty is technically guaranteed and mathematically proven by state-of-the-art hashing algorithms, ensuring you have total and exclusive control over your assets and digital footprint.</p>
+                <p>This Institutional Privacy Policy establishes the legal, organizational, and technical framework governing the collection, processing, synchronization, retention, and protection of personal data within the <strong>A&amp;D Business Pro</strong> mobile application. This platform is designed, engineered, published, and operated under the exclusive responsibility of <strong>Atlas &amp; Duc Corporation</strong> (Receipt N° PHUE-3539/2025 issued July 11, 2025, headquartered in Bobo-Dioulasso, Sector 20, postal address BP 131 Koupéla, Kouritenga Province, Burkina Faso), represented by its President Founder and CEO, Mr. Yougma Thierry Joël.</p>
+                <p>This policy applies to all users, operators, individual accounts, and professional profiles accessing <strong>A&amp;D Business Pro</strong> digital services on Android devices, as well as associated application programming interfaces (APIs) and synchronization gateways. By installing, configuring, or using the application, the user acknowledges having fully read the provisions set forth herein and adheres to the principles of transparency, data minimization, and digital sovereignty upheld by Atlas &amp; Duc Corporation.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 02 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">02</span>
-                <span class="art-title fr">Responsable du Traitement et DPO</span>
-                <span class="art-title en">Data Controller and DPO</span>
+                <span class="art-title fr">Responsable du Traitement, Gouvernance et DPO</span>
+                <span class="art-title en">Data Controller, Governance, and DPO</span>
             </div>
             <div class="art-content fr">
-                <p>Le responsable légal et opérationnel du traitement des données personnelles au sein de notre écosystème est le département exclusif de Cyber-Sécurité et de Conformité d'<b>Atlas & Duc Corporation</b>. Notre siège social, centre névralgique de nos opérations, est situé à Koupéla, Province du Kouritenga, 131 Koupéla, Burkina Faso, sous la juridiction directe des lois nationales relatives à la protection des données à caractère personnel, notamment sous le contrôle de la Commission de l'Informatique et des Libertés (CIL). En tant que responsable du traitement, Atlas & Duc Corporation détermine avec une précision chirurgicale les finalités et les moyens par lesquels vos données sont collectées, traitées, stockées et éventuellement détruites, garantissant que chaque étape du cycle de vie de la donnée respecte les normes d'éthique les plus strictes.</p>
-                <p>Pour assurer une transparence totale et un point de contact direct pour nos utilisateurs, nous avons nommé un Délégué à la Protection des Données (DPO - Data Protection Officer) de très haut niveau, indépendant dans ses fonctions de contrôle interne. Le DPO est chargé de veiller à la stricte application de la présente politique, d'auditer les processus internes d'ingénierie, et de servir de liaison principale avec les autorités de régulation étatiques. Si vous avez la moindre question, préoccupation, ou si vous souhaitez exercer vos droits légaux concernant vos informations personnelles, vous pouvez contacter notre DPO via le canal de communication chiffré de bout en bout à l'adresse suivante : <span class="highlight">dpo@atlas-groupe.bf</span>. Le DPO s'engage à accuser réception de toute requête dans un délai maximum de 48 heures ouvrées et à fournir une réponse complète, détaillée et conforme aux exigences légales sous 30 jours, un délai qui peut être étendu de 60 jours supplémentaires pour les requêtes d'une complexité technique avérée, notamment celles impliquant l'analyse de blocs historiques sur le réseau Nexus.</p>
+                <p>Au sens de la <strong>Loi N° 001-2021/AN du 30 mars 2021</strong> portant protection des personnes à l’égard du traitement des données à caractère personnel au Burkina Faso, le Responsable du Traitement est <strong>Atlas &amp; Duc Corporation</strong>, agissant par l’intermédiaire de sa Direction Technique, Juridique et de la Conformité. Les activités de traitement sont conduites sous le regard et le contrôle légal de la <strong>Commission de l’Informatique et des Libertés (CIL)</strong>.</p>
+                <p>Pour garantir l’effectivité des droits des utilisateurs et la supervision permanente des systèmes, Atlas &amp; Duc Corporation a désigné un point de contact dédié à la gouvernance des données et à la conformité réglementaire, joignable officiellement à l’adresse : <span class="highlight">administration@agi-nexus-core.click</span>. Toute requête écrite portant sur l’accès, la rectification, l’effacement ou la portabilité des données fait l’objet d’un enregistrement interne, d’un accusé de réception dans un délai raisonnable et d’une réponse motivée dans les délais prescrits par la législation nationale en vigueur.</p>
             </div>
             <div class="art-content en">
-                <p>The legal and operational entity responsible for the processing of personal data within our ecosystem is the exclusive Cyber-Security and Compliance department of <b>Atlas & Duc Corporation</b>. Our corporate headquarters, the nerve center of our operations, is located in Koupéla, Kouritenga Province, 131 Koupéla, Burkina Faso, operating strictly under the direct jurisdiction of national laws regarding the protection of personal data, and notably under the supervision of the Commission de l'Informatique et des Libertés (CIL). As the data controller, Atlas & Duc Corporation determines with surgical precision the purposes and means by which your data is collected, processed, stored, and eventually destroyed, guaranteeing that every stage of the data lifecycle adheres to the highest ethical standards.</p>
-                <p>To ensure total transparency and provide a direct point of contact for our users, we have appointed an elite-level Data Protection Officer (DPO), who operates independently in their internal oversight functions. The DPO is tasked with ensuring the strict enforcement of this policy, auditing internal engineering processes, and acting as the primary liaison with state regulatory authorities. Should you have any questions, concerns, or wish to exercise your legal rights regarding your personal information, you may contact our DPO via our end-to-end encrypted communication channel at the following address: <span class="highlight">dpo@atlas-groupe.bf</span>. The DPO is committed to acknowledging receipt of any inquiry within a maximum of 48 business hours and providing a complete, detailed, and legally compliant response within 30 days. This timeframe may be extended by an additional 60 days for requests of proven technical complexity, particularly those requiring the forensic analysis of historical blocks on the Nexus network.</p>
+                <p>Under <strong>Law N° 001-2021/AN of March 30, 2021</strong> governing personal data protection in Burkina Faso, the Data Controller is <strong>Atlas &amp; Duc Corporation</strong>, acting through its Technical, Legal, and Compliance Department. Data processing activities are conducted under the statutory oversight of the <strong>Commission de l’Informatique et des Libertés (CIL)</strong>.</p>
+                <p>To guarantee the effectiveness of user rights and continuous oversight of systems, Atlas &amp; Duc Corporation has designated a dedicated data governance and compliance contact point, reachable officially at: <span class="highlight">administration@agi-nexus-core.click</span>. Every written request regarding access, rectification, erasure, or portability is logged internally, acknowledged within a reasonable timeframe, and answered substantively in accordance with applicable statutory deadlines.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 03 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">03</span>
-                <span class="art-title fr">Catégories Exhaustives de Données Collectées</span>
-                <span class="art-title en">Exhaustive Categories of Collected Data</span>
+                <span class="art-title fr">Principes Directeurs : Privacy by Design et Minimisation</span>
+                <span class="art-title en">Guiding Principles: Privacy by Design and Minimization</span>
             </div>
             <div class="art-content fr">
-                <p>La doctrine d'Atlas & Duc Corporation est la minimisation absolue des données. Nous ne collectons, ne traitons et ne conservons que les informations strictement indispensables, adéquates et pertinentes pour assurer le fonctionnement fluide, la sécurité inébranlable et l'intégrité globale de l'écosystème Nexus Core. Chaque point de donnée collecté fait l'objet d'une justification documentée dans notre registre des activités de traitement. Il est crucial de comprendre que notre infrastructure décentralisée limite intrinsèquement notre capacité et notre volonté d'accumuler des profils utilisateurs extensifs. Le tableau ci-dessous détaille avec une transparence granulaire les catégories exactes d'informations que notre système est susceptible de traiter lors de votre interaction avec nos terminaux, nos nœuds réseau ou nos applications décentralisées (dApps).</p>
-                
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Catégorie de Donnée</th>
-                                <th>Nature Technique des Éléments Collectés</th>
-                                <th>Finalité Principale du Traitement</th>
-                                <th>Durée de Conservation</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Identité Numérique Nexus</td>
-                                <td>Adresse de portefeuille Base 58, Clés publiques dérivées, Email haché (SHA-256), Alias réseau.</td>
-                                <td>Création de session, authentification décentralisée, routage des actifs numériques.</td>
-                                <td>Jusqu'à la suppression du compte hors-chaîne.</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Métadonnées Blockchain</td>
-                                <td>Soldes cryptographiques AG-COIN, Hash des transactions (TxID), Horodatage des blocs, Frais de Gas, Logs d'exécution des Smart Contracts.</td>
-                                <td>Maintien du consensus Proof-of-Authority (PoA), traçabilité immuable des transferts de valeur, exécution des protocoles.</td>
-                                <td>Permanente (Immuabilité inhérente au registre distribué).</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Données Techniques et Télémétrie</td>
-                                <td>Adresses IP (obfusquées après 24h), User-Agent, Empreinte matérielle du terminal (Device Fingerprinting), Version de l'OS, Version du build Nexus.</td>
-                                <td>Détection d'anomalies, prévention des attaques DDoS et Sybil, maintien de la stabilité des nœuds, gestion des sessions actives.</td>
-                                <td>12 mois glissants (Logs de sécurité).</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Biométrie et Sécurité Avancée</td>
-                                <td>Hash cryptographique de l'empreinte digitale ou faciale locale (Aucune image biométrique brute n'est transmise).</td>
-                                <td>Authentification multi-facteurs (MFA) d'urgence, signature de transactions à haut risque, déverrouillage de stockage à froid.</td>
-                                <td>Exclusivement stockée localement sur le matériel de l'utilisateur.</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Conformité et Lutte Anti-Fraude (KYC)</td>
-                                <td>Pièces d'identité numérisées, Preuves de domicile, Analyse comportementale des flux de fonds (exigé uniquement pour les passerelles Fiat).</td>
-                                <td>Respect des obligations légales LBC/FT (Lutte contre le Blanchiment de Capitaux et le Financement du Terrorisme).</td>
-                                <td>5 ans après la cessation de la relation d'affaires.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p>En interagissant avec l'architecture Nexus, l'utilisateur consent techniquement à l'enregistrement des "Métadonnées Blockchain". Ces données, par la nature même de la technologie des registres distribués (DLT), sont répliquées sur de multiples nœuds validateurs afin d'assurer la résilience du réseau. Cependant, nous déployons des algorithmes de mixage et des adresses furtives (stealth addresses) optionnelles pour maximiser l'anonymat des flux lorsque la réglementation locale le permet, garantissant que vos transactions ne puissent pas être trivialement reliées à votre identité physique par des sociétés d'analyse de chaîne tierces.</p>
+                <p>L’architecture d’<strong>A&amp;D Business Pro</strong> repose nativement sur les principes de <strong>Privacy by Design</strong> (protection de la vie privée dès la conception) et de <strong>Privacy by Default</strong> (protection par défaut). Aucune donnée superflue n’est demandée, indexée ou stockée dans le seul but de constituer des profils comportementaux ou commerciaux. Chaque attribut enregistré dans <strong>Firebase Realtime Database</strong> répond à une nécessité technique démontrable : authentification, isolation de session, cohérence des soldes applicatifs ou exécution sécurisée des ordres côté serveur.</p>
+                <p>De même, Atlas &amp; Duc Corporation s’interdit de procéder à des traitements détournés de leur finalité initiale. Toute évolution fonctionnelle majeure impliquant de nouvelles catégories de données donne lieu à une revue préalable d’impact sur la vie privée et à une mise à jour transparente du présent document.</p>
             </div>
             <div class="art-content en">
-                <p>The doctrine of Atlas & Duc Corporation is absolute data minimization. We only collect, process, and retain information that is strictly indispensable, adequate, and relevant to ensure the seamless operation, unshakeable security, and global integrity of the Nexus Core ecosystem. Every data point collected is subject to documented justification in our record of processing activities. It is crucial to understand that our decentralized infrastructure intrinsically limits our capacity and desire to accumulate extensive user profiles. The table below details with granular transparency the exact categories of information our system may process during your interaction with our terminals, network nodes, or decentralized applications (dApps).</p>
-                
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Data Category</th>
-                                <th>Technical Nature of Collected Elements</th>
-                                <th>Primary Purpose of Processing</th>
-                                <th>Retention Period</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Nexus Digital Identity</td>
-                                <td>Base 58 Wallet Address, Derived public keys, Hashed email (SHA-256), Network Alias.</td>
-                                <td>Session creation, decentralized authentication, digital asset routing.</td>
-                                <td>Until off-chain account deletion.</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Blockchain Metadata</td>
-                                <td>AG-COIN cryptographic balances, Transaction Hashes (TxID), Block timestamps, Gas fees, Smart Contract execution logs.</td>
-                                <td>Maintenance of Proof-of-Authority (PoA) consensus, immutable traceability of value transfers, protocol execution.</td>
-                                <td>Permanent (Inherent immutability of the distributed ledger).</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Technical & Telemetry Data</td>
-                                <td>IP Addresses (obfuscated after 24h), User-Agent, Device Fingerprinting, OS Version, Nexus Build Version.</td>
-                                <td>Anomaly detection, prevention of DDoS and Sybil attacks, node stability maintenance, active session management.</td>
-                                <td>Rolling 12 months (Security logs).</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Biometrics & Advanced Security</td>
-                                <td>Cryptographic hash of local fingerprint or facial scan (No raw biometric image is transmitted).</td>
-                                <td>Emergency Multi-Factor Authentication (MFA), high-risk transaction signing, cold storage unlocking.</td>
-                                <td>Exclusively stored locally on the user's hardware.</td>
-                            </tr>
-                            <tr class="pdf-avoid-break">
-                                <td class="highlight">Compliance & Anti-Fraud (KYC)</td>
-                                <td>Digitized ID documents, Proof of address, Behavioral analysis of fund flows (required only for Fiat gateways).</td>
-                                <td>Adherence to legal AML/CFT obligations (Anti-Money Laundering and Combating the Financing of Terrorism).</td>
-                                <td>5 years after the termination of the business relationship.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p>By interacting with the Nexus architecture, the user technically consents to the recording of "Blockchain Metadata". These data, by the very nature of Distributed Ledger Technology (DLT), are replicated across multiple validator nodes to ensure network resilience. However, we deploy mixing algorithms and optional stealth addresses to maximize the anonymity of flows when local regulations permit, ensuring that your transactions cannot be trivially linked to your physical identity by third-party chain analysis firms.</p>
+                <p>The architecture of <strong>A&amp;D Business Pro</strong> is natively built upon <strong>Privacy by Design</strong> and <strong>Privacy by Default</strong>. No superfluous data is requested, indexed, or stored solely to build behavioral or commercial profiles. Every attribute stored in <strong>Firebase Realtime Database</strong> serves a demonstrable technical necessity: authentication, session isolation, application balance consistency, or secure server-side execution.</p>
+                <p>Likewise, Atlas &amp; Duc Corporation refrains from repurposing data beyond its original lawful scope. Any major functional evolution introducing new data categories triggers a prior privacy impact review and a transparent update of this policy.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 04 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">04</span>
-                <span class="art-title fr">Bases Légales du Traitement des Données</span>
-                <span class="art-title en">Legal Basis for Data Processing</span>
+                <span class="art-title fr">Catégories Exhaustives de Données Collectées et Traitées</span>
+                <span class="art-title en">Exhaustive Categories of Collected and Processed Data</span>
             </div>
             <div class="art-content fr">
-                <p>La légalité de nos opérations de traitement des données repose sur des fondations juridiques solides, soigneusement alignées avec les exigences réglementaires internationales et les spécificités de la loi N°001-2021/AN du Burkina Faso. Premièrement, le traitement est indispensable à l'<span class="highlight">exécution contractuelle</span>. En créant un portefeuille Nexus et en utilisant les services AG-COIN, vous acceptez nos Conditions Générales d'Utilisation. Pour fournir ces services cryptographiques, valider vos transactions, et maintenir la synchronisation de votre terminal avec le réseau principal, le traitement de vos clés publiques et de vos métadonnées de transaction est techniquement inévitable et contractuellement requis. Sans ce traitement de base, la fourniture du service serait matériellement impossible.</p>
-                <p>Deuxièmement, nous nous appuyons sur notre <span class="highlight">intérêt légitime</span> impérieux. Cet intérêt légitime concerne spécifiquement la sécurité globale de l'infrastructure réseau. Il englobe la surveillance proactive pour la détection d'intrusions, la prévention des fraudes massives, la défense contre les attaques par déni de service distribué (DDoS), et la protection des actifs des utilisateurs contre les acteurs malveillants. Nous avons procédé à une mise en balance rigoureuse de ces intérêts légitimes face à vos droits fondamentaux, concluant que les garanties techniques que nous appliquons (comme l'obfuscation et le chiffrement) protègent adéquatement votre vie privée tout en nous permettant de sécuriser le réseau. Enfin, dans certains contextes spécifiques tels que la conversion de monnaie fiduciaire en crypto-actifs, le traitement est dicté par le respect d'une <span class="highlight">obligation légale</span> stricte, notamment les directives internationales du GAFI (Groupe d'Action Financière) relatives à la lutte contre le blanchiment d'argent, nécessitant la collecte de données d'identification formelles.</p>
+                <p>Le tableau institutionnel ci-dessous recense de manière exhaustive les catégories de données susceptibles d’être traitées lors de l’utilisation d’<strong>A&amp;D Business Pro</strong>, leur origine technique, leur finalité précise et leur durée de conservation indicative :</p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Catégorie</th>
+                                <th>Éléments Techniques</th>
+                                <th>Finalité Opérationnelle</th>
+                                <th>Conservation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Identifiants de Compte</td>
+                                <td>Identifiant unique de synchronisation (<code>UID</code>), adresse e-mail ou identifiant de connexion, horodatage d’inscription.</td>
+                                <td>Authentification, isolation logique des espaces utilisateurs et gestion des sessions actives.</td>
+                                <td>Durée d’activité du compte.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Synchronisation Firebase RTDB</td>
+                                <td>Soldes applicatifs, états de compte, préférences d’affichage et historiques synchronisés en temps réel.</td>
+                                <td>Mise à jour instantanée des tableaux de bord mobiles et continuité multi-sessions.</td>
+                                <td>Durée de vie du compte + archivage légal si requis.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Trading Côté Serveur</td>
+                                <td>Paramètres d’ordres, montants engagés, statuts d’exécution, horodatages serveur et journaux de validation.</td>
+                                <td>Exécution cohérente côté serveur, prévention des doublons et traçabilité comptable.</td>
+                                <td>Conservation tant que le compte est actif.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Cloud Mining</td>
+                                <td>Statuts des cycles actifs, puissance ou unités allouées, rendements applicatifs et horodatages.</td>
+                                <td>Supervision temps réel et restitution fidèle des métriques dans l’interface mobile.</td>
+                                <td>Durée d’activité du compte.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Nexus Vault</td>
+                                <td>Allocations internes, paramètres de réserve, verrous logiques et historiques de transferts internes.</td>
+                                <td>Structuration et protection applicative des réserves internes gérées côté serveur.</td>
+                                <td>Durée d’activité du compte.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Télémétrie &amp; Sécurité</td>
+                                <td>Jeton de notification (FCM si activé), version de l’application Android, journaux d’erreurs techniques.</td>
+                                <td>Alertes de sécurité, diagnostic de stabilité et prévention des usages abusifs.</td>
+                                <td>12 mois glissants.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
             <div class="art-content en">
-                <p>The legality of our data processing operations is built upon solid legal foundations, carefully aligned with international regulatory requirements and the specificities of Law N°001-2021/AN of Burkina Faso. Firstly, processing is indispensable for <span class="highlight">contractual execution</span>. By creating a Nexus wallet and utilizing AG-COIN services, you accept our General Terms of Use. To provide these cryptographic services, validate your transactions, and maintain the synchronization of your terminal with the mainnet, the processing of your public keys and transaction metadata is technically inevitable and contractually required. Without this foundational processing, the provision of the service would be materially impossible.</p>
-                <p>Secondly, we rely on our compelling <span class="highlight">legitimate interest</span>. This legitimate interest specifically pertains to the global security of the network infrastructure. It encompasses proactive monitoring for intrusion detection, prevention of massive fraud, defense against Distributed Denial of Service (DDoS) attacks, and the protection of user assets from malicious actors. We have conducted a rigorous balancing test of these legitimate interests against your fundamental rights, concluding that the technical safeguards we apply (such as obfuscation and encryption) adequately protect your privacy while allowing us to secure the network. Finally, in specific contexts such as the conversion of fiat currency into crypto-assets, processing is dictated by compliance with a strict <span class="highlight">legal obligation</span>, notably the international directives of the FATF (Financial Action Task Force) concerning anti-money laundering, which necessitate the collection of formal identification data.</p>
+                <p>The institutional table below exhaustively lists the categories of data that may be processed when using <strong>A&amp;D Business Pro</strong>, their technical nature, specific purpose, and standard retention period:</p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Technical Elements</th>
+                                <th>Operational Purpose</th>
+                                <th>Retention</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Account Identifiers</td>
+                                <td>Unique sync identifier (<code>UID</code>), email or login identifier, registration timestamp.</td>
+                                <td>Authentication, logical workspace isolation, and active session management.</td>
+                                <td>Active account lifecycle.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Firebase RTDB Sync</td>
+                                <td>Application balances, account states, display preferences, and real-time synced histories.</td>
+                                <td>Instant update of mobile dashboards and multi-session continuity.</td>
+                                <td>Active account + legal archive if required.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Server-Side Trading</td>
+                                <td>Order parameters, committed amounts, execution statuses, server timestamps, validation logs.</td>
+                                <td>Consistent server-side execution, duplicate prevention, and accounting traceability.</td>
+                                <td>Retained while account remains active.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Cloud Mining</td>
+                                <td>Active cycle statuses, allocated power/units, application yields, and timestamps.</td>
+                                <td>Real-time supervision and accurate metric rendering inside the mobile UI.</td>
+                                <td>Active account lifecycle.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Nexus Vault</td>
+                                <td>Internal allocations, reserve parameters, logical locks, and internal transfer logs.</td>
+                                <td>Structuring and application-level protection of server-managed internal reserves.</td>
+                                <td>Active account lifecycle.</td>
+                            </tr>
+                            <tr class="pdf-avoid-break">
+                                <td class="highlight">Telemetry &amp; Security</td>
+                                <td>Push token (FCM if enabled), Android app version, technical error logs.</td>
+                                <td>Security alerts, stability diagnostics, and abuse prevention.</td>
+                                <td>Rolling 12 months.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
+        <!-- ARTICLE 05 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">05</span>
-                <span class="art-title fr">Stockage, Localisation et Souveraineté Numérique</span>
-                <span class="art-title en">Storage, Localization, and Digital Sovereignty</span>
+                <span class="art-title fr">Bases Légales et Licéité des Traitements</span>
+                <span class="art-title en">Legal Bases and Lawfulness of Processing</span>
             </div>
             <div class="art-content fr">
-                <p>Dans un monde où les données sont souvent exploitées comme une marchandise par des conglomérats technologiques étrangers, Atlas & Duc Corporation a pris la décision stratégique radicale d'internaliser l'intégralité de son infrastructure de stockage. Contrairement aux services financiers traditionnels ou aux applications Web3 de commodité qui s'appuient sur des serveurs cloud tiers vulnérables (AWS, Google Cloud, Azure), les bases de données relationnelles hors-chaîne (off-chain) contenant les informations sensibles des utilisateurs sont stockées exclusivement sur des serveurs privés, de type "Bare Metal", entièrement conçus, déployés et gérés par les ingénieurs de l'écosystème Nexus. Ces centres de données, classifiés Tier IV, bénéficient d'une sécurité physique de niveau militaire, incluant des contrôles d'accès biométriques stricts, des systèmes de détection d'intrusion périmétrique, et des alimentations électriques redondantes pour garantir une disponibilité de 99.999%.</p>
-                <p>La question de la souveraineté numérique est primordiale pour notre groupe. Nous garantissons solennellement qu'absolument aucune donnée personnelle, historique de navigation, ou métadonnée financière n'est transmise, vendue, louée ou échangée avec des courtiers de données (data brokers), des agences de notation de crédit tierces ou des régies publicitaires mondiales. Conformément à notre charte fondatrice, les serveurs hébergeant les données critiques des citoyens et résidents de notre zone d'opération principale sont localisés physiquement sur le territoire du Burkina Faso. Dans le cas où l'expansion du réseau Nexus nécessiterait le déploiement de nœuds serveurs dans d'autres juridictions pour des raisons de latence ou de tolérance aux pannes, ces déploiements se feront uniquement dans des zones géographiques offrant un niveau de protection des données jugé strictement équivalent ou supérieur aux standards rigoureux d'Atlas & Duc Corporation, encadrés par des Clauses Contractuelles Types (CCT) inflexibles interdisant tout accès par des entités gouvernementales étrangères non autorisées.</p>
+                <p>Chaque opération de traitement conduite dans <strong>A&amp;D Business Pro</strong> repose sur une base juridique dûment identifiée conformément à la Loi N° 001-2021/AN : (i) l’<strong>exécution contractuelle</strong>, indispensable pour fournir l’accès au tableau de bord, synchroniser les soldes applicatifs, exécuter le trading côté serveur et gérer Nexus Vault ; (ii) l’<strong>intérêt légitime</strong> d’Atlas &amp; Duc Corporation visant à assurer l’intégrité des serveurs, prévenir la fraude interne et garantir la disponibilité du service ; (iii) le <strong>consentement explicite</strong> pour des fonctionnalités optionnelles telles que les notifications push ; et (iv) le respect d’<strong>obligations légales</strong> lorsqu’une autorité administrative ou judiciaire compétente l’exige valablement.</p>
+                <p>L’utilisateur est informé que le retrait du consentement concernant des services optionnels n’affecte pas la licéité des traitements antérieurement effectués ni le bon fonctionnement du cœur applicatif.</p>
             </div>
             <div class="art-content en">
-                <p>In a world where data is often exploited as a commodity by foreign technological conglomerates, Atlas & Duc Corporation has made the radical strategic decision to internalize its entire storage infrastructure. Unlike traditional financial services or convenience Web3 applications that rely on vulnerable third-party cloud servers (AWS, Google Cloud, Azure), the off-chain relational databases containing sensitive user information are stored exclusively on private, "Bare Metal" servers, entirely designed, deployed, and managed by the engineers of the Nexus ecosystem. These Tier IV classified data centers benefit from military-grade physical security, including strict biometric access controls, perimeter intrusion detection systems, and redundant power supplies to guarantee 99.999% availability.</p>
-                <p>The issue of digital sovereignty is paramount for our group. We solemnly guarantee that absolutely no personal data, browsing history, or financial metadata is transmitted, sold, rented, or exchanged with data brokers, third-party credit rating agencies, or global advertising networks. In accordance with our founding charter, the servers hosting the critical data of citizens and residents of our primary operational zone are physically located within the territory of Burkina Faso. In the event that the expansion of the Nexus network requires the deployment of server nodes in other jurisdictions for reasons of latency or fault tolerance, these deployments will only occur in geographical zones offering a level of data protection deemed strictly equivalent or superior to Atlas & Duc Corporation's rigorous standards, framed by inflexible Standard Contractual Clauses (SCC) prohibiting any access by unauthorized foreign governmental entities.</p>
+                <p>Every processing operation carried out in <strong>A&amp;D Business Pro</strong> rests on a clearly identified legal basis under Law N° 001-2021/AN: (i) <strong>contractual performance</strong>, required to deliver dashboard access, sync application balances, execute server-side trading, and manage Nexus Vault; (ii) the <strong>legitimate interest</strong> of Atlas &amp; Duc Corporation in preserving server integrity, preventing abuse, and ensuring uptime; (iii) <strong>explicit consent</strong> for optional features such as push notifications; and (iv) compliance with <strong>legal obligations</strong> when validly required by competent authorities.</p>
+                <p>Users are informed that withdrawing consent for optional features does not affect the lawfulness of prior processing or the core functioning of the application.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 06 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">06</span>
-                <span class="art-title fr">Sécurité de l'Infrastructure et Chiffrement Militaire</span>
-                <span class="art-title en">Infrastructure Security and Military Encryption</span>
+                <span class="art-title fr">Architecture Firebase Realtime Database et Isolation des Données</span>
+                <span class="art-title en">Firebase Realtime Database Architecture and Data Isolation</span>
             </div>
             <div class="art-content fr">
-                <p>La forteresse numérique de Nexus Core est protégée par une architecture de sécurité multicouche, conçue pour résister aux menaces cybernétiques les plus sophistiquées, y compris les attaques potentielles par des ordinateurs quantiques dans un avenir proche. Pour toutes les données au repos (stockées sur nos serveurs de base de données), nous appliquons le standard de chiffrement symétrique de qualité militaire <span class="highlight">AES-256-GCM</span> (Advanced Encryption Standard avec Galois/Counter Mode). Ce standard est réputé inviolable par les moyens de calcul conventionnels actuels et garantit non seulement la confidentialité mais aussi l'intégrité des données chiffrées contre toute tentative de falsification. La gestion des clés cryptographiques d'entreprise est isolée de manière drastique au sein de Modules de Sécurité Matérielle (HSM) certifiés FIPS 140-2 Niveau 3, empêchant toute extraction des clés, même en cas de compromission physique du serveur hôte.</p>
-                <p>Pour les données en transit, c'est-à-dire toutes les communications entre votre terminal utilisateur, nos API d'accès, et les nœuds du réseau blockchain, nous imposons l'utilisation exclusive du protocole <span class="highlight">TLS 1.3</span> configuré avec des suites de chiffrement exigeant la confidentialité persistante (Perfect Forward Secrecy - PFS). Cela signifie que même si une clé privée à long terme venait à être compromise dans le futur, les communications passées resteraient indéchiffrables. Au niveau administratif, les accès des ingénieurs d'Atlas & Duc Corporation aux systèmes critiques sont régis par les principes de "Moindre Privilège" et de "Séparation des Tâches". Chaque connexion nécessite une authentification multi-facteurs (MFA) matérielle (clés FIDO2 U2F), est canalisée via des bastions réseau sécurisés (Jump Hosts), et génère une piste d'audit (Audit Log) permanente, immuable et surveillée en temps réel par des algorithmes d'intelligence artificielle détectant les comportements anormaux.</p>
+                <p><strong>A&amp;D Business Pro</strong> s’appuie sur <strong>Firebase Realtime Database</strong> en tant que couche de persistance et de synchronisation temps réel. Chaque utilisateur dispose d’un nœud logique cloisonné, strictement indexé par son identifiant unique <code>UID</code>. Des règles de sécurité serveur vérifient systématiquement que les requêtes en lecture et en écriture émanent exclusivement de la session authentifiée autorisée ou des processus serveurs internes dûment accrédités.</p>
+                <p>Cette séparation logique empêche tout utilisateur de consulter, d’altérer ou d’inférer les soldes, les paramètres de cloud mining ou les mouvements Nexus Vault appartenant à un autre compte. Les synchronisations s’opèrent de manière asynchrone et chiffrée afin de maintenir une cohérence immédiate même sur des connexions mobiles à latence variable.</p>
             </div>
             <div class="art-content en">
-                <p>The digital fortress of Nexus Core is protected by a multi-layered security architecture, designed to withstand the most sophisticated cybernetic threats, including potential attacks by quantum computers in the near future. For all data at rest (stored on our database servers), we apply the military-grade symmetric encryption standard <span class="highlight">AES-256-GCM</span> (Advanced Encryption Standard with Galois/Counter Mode). This standard is reputed to be unbreakable by current conventional computational means and guarantees not only the confidentiality but also the integrity of the encrypted data against any tampering attempts. Corporate cryptographic key management is drastically isolated within Hardware Security Modules (HSM) certified to FIPS 140-2 Level 3, preventing any key extraction, even in the event of a physical compromise of the host server.</p>
-                <p>For data in transit, meaning all communications between your user terminal, our access APIs, and the blockchain network nodes, we mandate the exclusive use of the <span class="highlight">TLS 1.3</span> protocol configured with cipher suites requiring Perfect Forward Secrecy (PFS). This means that even if a long-term private key were compromised in the future, past communications would remain undecipherable. At the administrative level, Atlas & Duc Corporation engineers' access to critical systems is governed by the principles of "Least Privilege" and "Separation of Duties". Every login requires hardware-based Multi-Factor Authentication (MFA) (FIDO2 U2F keys), is channeled through secure network bastions (Jump Hosts), and generates a permanent, immutable Audit Log monitored in real-time by artificial intelligence algorithms detecting anomalous behavior.</p>
+                <p><strong>A&amp;D Business Pro</strong> leverages <strong>Firebase Realtime Database</strong> as its persistence and real-time synchronization layer. Each user is assigned a logically isolated node strictly keyed by their unique <code>UID</code>. Server security rules verify that read and write operations originate solely from the authorized authenticated session or accredited internal server processes.</p>
+                <p>This logical segregation prevents any user from reading, altering, or inferring balances, cloud mining settings, or Nexus Vault movements belonging to another account. Synchronization runs asynchronously over encrypted channels to maintain immediate consistency even on variable-latency mobile networks.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 07 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">07</span>
-                <span class="art-title fr">Droits Fondamentaux de l'Utilisateur</span>
-                <span class="art-title en">Fundamental User Rights</span>
+                <span class="art-title fr">Séparation Architecturale Stricte avec Nexus Wallet (Layer-1)</span>
+                <span class="art-title en">Strict Architectural Separation from Nexus Wallet (Layer-1)</span>
             </div>
             <div class="art-content fr">
-                <p>Atlas & Duc Corporation reconnaît et consacre la souveraineté de l'individu sur ses données personnelles. Conformément aux réglementations locales les plus strictes et en s'inspirant des meilleurs standards internationaux (tels que le RGPD), vous disposez d'un arsenal complet de droits opposables. Vous avez le <b>Droit d'Accès</b> absolu : vous pouvez exiger, via une simple requête signée cryptographiquement depuis votre terminal, une copie exhaustive, dans un format structuré et lisible par machine (JSON ou CSV), de toutes les données hors-chaîne que nous détenons à votre sujet. Vous possédez également le <b>Droit de Rectification</b>, vous permettant d'exiger la correction immédiate de toute information de profil inexacte, incomplète ou obsolète, garantissant ainsi l'intégrité de votre dossier d'identité numérique au sein de notre base de données centralisée d'appoint.</p>
-                <p>Cependant, le domaine des registres distribués introduit des nuances techniques importantes concernant le <b>Droit à l'Effacement</b> ("Droit à l'oubli"). Vous pouvez exiger la suppression totale et irréversible de vos données personnelles stockées hors-chaîne sur les serveurs d'Atlas & Duc Corporation. Nous exécuterons cette demande en utilisant des protocoles d'effacement de données conformes aux normes militaires (comme le standard DoD 5220.22-M), détruisant les clés de déchiffrement associé à votre profil. Néanmoins, il est impératif de comprendre que l'historique des transactions, les adresses de portefeuille publiques et les interactions de contrats intelligents gravés sur la blockchain <i>Nexus Core</i> sont mathématiquement <b>immuables</b> par nature. Ils ne peuvent être ni altérés, ni supprimés, ni censurés par quiconque, y compris par Atlas & Duc Corporation. Dans ce cas, le "droit à l'oubli" se matérialise par la rupture définitive du lien hors-chaîne entre votre identité réelle (effacée) et l'adresse pseudonyme sur la blockchain, rendant l'historique public orphelin et anonyme. Enfin, vous bénéficiez du <b>Droit à la Portabilité</b>, vous autorisant à exporter vos clés privées (que vous êtes le seul à détenir de manière non-dépositaire) et vos métadonnées pour les utiliser avec un logiciel tiers compatible, et du <b>Droit d'Opposition</b> au traitement à des fins de profilage non-essentiel, bien que, comme mentionné précédemment, Atlas & Duc Corporation ne pratique aucun profilage publicitaire.</p>
+                <p>Atlas &amp; Duc Corporation maintient une frontière technique et juridique rigoureuse entre ses différentes applications. <strong>A&amp;D Business Pro</strong> est une plateforme applicative et serveur connectée à Firebase Realtime Database, tandis que <strong>Nexus Wallet</strong> est un portefeuille non dépositaire autonome directement connecté à la blockchain Layer-1 propriétaire Nexus Core.</p>
+                <p>En conséquence, les clés privées et phrases de récupération cryptographiques propres à un portefeuille non dépositaire Layer-1 ne sont ni collectées, ni stockées, ni requises par <strong>A&amp;D Business Pro</strong>. L’utilisateur comprend et accepte que les soldes, ordres de trading côté serveur et coffres-forts Nexus Vault affichés dans A&amp;D Business Pro relèvent exclusivement de sa couche serveur dédiée.</p>
             </div>
             <div class="art-content en">
-                <p>Atlas & Duc Corporation recognizes and enshrines the sovereignty of the individual over their personal data. In accordance with the strictest local regulations and inspired by the best international standards (such as the GDPR), you possess a comprehensive arsenal of enforceable rights. You have the absolute <b>Right of Access</b>: you may demand, via a simple cryptographically signed request from your terminal, an exhaustive copy, in a structured and machine-readable format (JSON or CSV), of all off-chain data we hold concerning you. You also possess the <b>Right to Rectification</b>, allowing you to demand the immediate correction of any inaccurate, incomplete, or obsolete profile information, thereby ensuring the integrity of your digital identity file within our auxiliary centralized database.</p>
-                <p>However, the domain of distributed ledgers introduces significant technical nuances regarding the <b>Right to Erasure</b> ("Right to be Forgotten"). You may demand the total and irreversible deletion of your personal data stored off-chain on Atlas & Duc Corporation servers. We will execute this request using data wiping protocols compliant with military standards (such as the DoD 5220.22-M standard), destroying the decryption keys associated with your profile. Nevertheless, it is imperative to understand that transaction histories, public wallet addresses, and smart contract interactions etched onto the <i>Nexus Core</i> blockchain are mathematically <b>immutable</b> by nature. They can neither be altered, deleted, nor censored by anyone, including Atlas & Duc Corporation. In this case, the "right to be forgotten" materializes through the definitive severing of the off-chain link between your real identity (which is deleted) and the pseudonymous address on the blockchain, rendering the public history orphaned and anonymous. Finally, you benefit from the <b>Right to Data Portability</b>, authorizing you to export your private keys (which you solely hold in a non-custodial manner) and your metadata to use with compatible third-party software, and the <b>Right to Object</b> to processing for non-essential profiling purposes, although, as previously mentioned, Atlas & Duc Corporation does not engage in any advertising profiling.</p>
+                <p>Atlas &amp; Duc Corporation enforces a strict technical and legal boundary between its applications. <strong>A&amp;D Business Pro</strong> is an application and server platform connected to Firebase Realtime Database, whereas <strong>Nexus Wallet</strong> is a standalone non-custodial wallet directly connected to the proprietary Nexus Core Layer-1 blockchain.</p>
+                <p>Accordingly, private keys and cryptographic recovery phrases belonging to a standalone Layer-1 non-custodial wallet are neither collected, stored, nor required by <strong>A&amp;D Business Pro</strong>. Users understand and agree that balances, server-side trading orders, and Nexus Vault reserves displayed in A&amp;D Business Pro belong exclusively to its dedicated server layer.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 08 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">08</span>
-                <span class="art-title fr">Gestion Stricte des Cookies et Traceurs</span>
-                <span class="art-title en">Strict Management of Cookies and Trackers</span>
+                <span class="art-title fr">Gouvernance des Données de Trading Côté Serveur</span>
+                <span class="art-title en">Governance of Server-Side Trading Data</span>
             </div>
             <div class="art-content fr">
-                <p>Le paradigme d'Internet actuel est gangrené par la surveillance pernicieuse et le pistage continu des internautes à travers des constellations de cookies tiers. Atlas & Duc Corporation rejette catégoriquement ce modèle économique intrusif. L'interface web et le terminal client lourd du Nexus Core ont été ingéniés avec une politique "zéro traceur externe". Nous n'incorporons aucun cookie analytique tiers (comme Google Analytics), aucun pixel de suivi de réseaux sociaux (comme les pixels Meta ou X), ni aucun outil de retargeting publicitaire. Votre navigation au sein de notre écosystème est une affaire privée qui ne regarde que vous. Le code source de notre interface est régulièrement audité pour s'assurer qu'aucune dépendance logicielle n'introduise secrètement des mécanismes de télémétrie dissimulés.</p>
-                <p>Les seuls "cookies" ou technologies de stockage local (tels que le LocalStorage HTML5 ou IndexedDB) que le terminal Nexus est autorisé à déployer sur votre appareil sont ceux d'une nécessité technique absolue. Ces marqueurs techniques éphémères servent uniquement à deux finalités critiques : le maintien de la sécurité de votre session cryptographique active (via des tokens JWT à très courte durée de vie) et la sauvegarde de vos préférences locales d'interface (comme le choix de la langue de cette présente politique ou le thème d'affichage de votre tableau de bord). Ces jetons de session sont conçus pour s'auto-détruire immédiatement dès que vous cliquez sur "Déconnexion" ou automatiquement après 15 minutes d'inactivité détectée, nécessitant alors une nouvelle signature cryptographique de votre part pour ré-authentifier l'accès à vos actifs. En aucun cas ces données techniques locales ne quittent l'enceinte de votre terminal matériel personnel.</p>
+                <p>Toutes les instructions de trading initiées depuis <strong>A&amp;D Business Pro</strong> sont transmises de manière sécurisée vers nos serveurs centraux pour validation, contrôle d’intégrité et exécution. Le traitement côté serveur permet d’éliminer les risques liés aux manipulations côté client, d’horodater de manière fiable chaque ordre et de maintenir un journal d’audit cohérent.</p>
+                <p>Les données traitées dans ce cadre comprennent exclusivement les paramètres techniques nécessaires à la bonne exécution de l’ordre (sens, montant, actif concerné, horodatage et statut). Aucune décision automatisée portant atteinte aux droits fondamentaux de l’utilisateur n’est prise en dehors des règles opérationnelles transparentes du module.</p>
             </div>
             <div class="art-content en">
-                <p>The current Internet paradigm is plagued by the pernicious surveillance and continuous tracking of users across constellations of third-party cookies. Atlas & Duc Corporation categorically rejects this intrusive economic model. The web interface and the heavy client terminal of Nexus Core have been engineered with a "zero external tracker" policy. We incorporate no third-party analytic cookies (such as Google Analytics), no social media tracking pixels (such as Meta or X pixels), nor any advertising retargeting tools. Your navigation within our ecosystem is a private matter concerning only you. The source code of our interface is regularly audited to ensure that no software dependency secretly introduces concealed telemetry mechanisms.</p>
-                <p>The only "cookies" or local storage technologies (such as HTML5 LocalStorage or IndexedDB) that the Nexus terminal is authorized to deploy on your device are those of absolute technical necessity. These ephemeral technical markers serve only two critical purposes: maintaining the security of your active cryptographic session (via very short-lived JWT tokens) and saving your local interface preferences (such as the language choice for this very policy or the display theme of your dashboard). These session tokens are designed to self-destruct immediately upon clicking "Logout" or automatically after 15 minutes of detected inactivity, subsequently requiring a new cryptographic signature from you to re-authenticate access to your assets. Under no circumstances do these local technical data leave the confines of your personal hardware terminal.</p>
+                <p>All trading instructions initiated from <strong>A&amp;D Business Pro</strong> are securely transmitted to our central servers for validation, integrity verification, and execution. Server-side processing mitigates client-side tampering risks, reliably timestamps every order, and maintains a consistent audit trail.</p>
+                <p>Data processed in this context is strictly limited to technical parameters required to fulfill the order (direction, amount, target asset, timestamp, and status). No automated decision adversely affecting users’ fundamental rights is made outside the transparent operational rules of the module.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 09 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">09</span>
-                <span class="art-title fr">Cadre de Coopération avec les Autorités Judiciaires</span>
-                <span class="art-title en">Framework for Cooperation with Judicial Authorities</span>
+                <span class="art-title fr">Données de Supervision du Module Cloud Mining</span>
+                <span class="art-title en">Cloud Mining Module Monitoring Data</span>
             </div>
             <div class="art-content fr">
-                <p>Bien que la protection de la vie privée soit le pilier de notre conception technologique, Atlas & Duc Corporation est une entité juridique responsable, opérant dans les limites de l'État de droit. Nous ne tolérons pas et ne facilitons pas l'utilisation du réseau Nexus Core pour des activités criminelles telles que le financement du terrorisme, l'extorsion, le blanchiment de capitaux à grande échelle, ou la diffusion de contenus pénalement répréhensibles. Dans ce contexte, Atlas & Duc Corporation a mis en place un protocole d'escalade juridique strict pour traiter les requêtes provenant des autorités régaliennes et judiciaires. Nous coopérons avec les forces de l'ordre exclusivement dans le cadre de procédures judiciaires formelles, telles qu'un mandat de perquisition dûment signé par un juge compétent, une commission rogatoire, ou une requête contraignante émise par la CENTIF (Cellule Nationale de Traitement des Informations Financières) du Burkina Faso ou son équivalent reconnu via des traités d'entraide judiciaire internationale (MLAT).</p>
-                <p>Lors de la réception d'une telle requête légale, notre équipe juridique interne procède systématiquement à un examen rigoureux pour vérifier sa validité, sa portée et son caractère proportionné. Si la demande est trop large, vague ou semble violer les droits constitutionnels de l'utilisateur, Atlas & Duc Corporation s'engage à la contester formellement devant les tribunaux compétents pour en limiter la portée. Dans le cas où nous serions légalement contraints de fournir des informations, les données divulguées se limiteront strictement aux métadonnées hors-chaîne (adresses IP de connexion récentes, informations KYC si une passerelle fiat a été utilisée) dont nous disposons. Il est vital de réitérer que la nature décentralisée et chiffrée de la blockchain Nexus empêche techniquement Atlas & Duc Corporation de geler, de saisir ou d'accéder aux fonds (AG-COIN) d'un utilisateur, car nous ne possédons ni les clés privées ni de mécanismes de "backdoor" intégrés au protocole pour altérer le registre distribué. Nous ne pouvons fournir que des analyses de traçabilité des flux publics, informations par ailleurs accessibles à tout observateur du registre ouvert.</p>
+                <p>Le module <strong>Cloud Mining</strong> intégré à <strong>A&amp;D Business Pro</strong> permet aux utilisateurs de suivre l’évolution de leurs cycles actifs, les rendements calculés côté serveur et les statistiques de performance depuis leur tableau de bord mobile. Les données associées sont synchronisées en temps réel afin de garantir une lecture fiable sans solliciter excessivement les ressources matérielles du smartphone de l’utilisateur.</p>
+                <p>L’application n’effectue aucun minage cryptographique clandestin sur le processeur du téléphone de l’utilisateur et ne détourne pas les capacités énergétiques du terminal. Seules les métriques issues de l’infrastructure serveur sont restituées dans l’interface.</p>
             </div>
             <div class="art-content en">
-                <p>Although the protection of privacy is the pillar of our technological design, Atlas & Duc Corporation is a responsible legal entity, operating within the bounds of the rule of law. We do not tolerate nor facilitate the use of the Nexus Core network for criminal activities such as terrorism financing, extortion, large-scale money laundering, or the distribution of criminally reprehensible content. In this context, Atlas & Duc Corporation has established a strict legal escalation protocol to process requests originating from sovereign and judicial authorities. We cooperate with law enforcement exclusively within the framework of formal judicial procedures, such as a search warrant duly signed by a competent judge, a rogatory commission, or a binding request issued by the CENTIF (National Financial Information Processing Unit) of Burkina Faso or its recognized equivalent via Mutual Legal Assistance Treaties (MLAT).</p>
-                <p>Upon receiving such a legal request, our internal legal team systematically conducts a rigorous review to verify its validity, scope, and proportionality. If the request is overly broad, vague, or appears to violate the user's constitutional rights, Atlas & Duc Corporation is committed to formally challenging it in competent courts to narrow its scope. In the event that we are legally compelled to provide information, the disclosed data will be strictly limited to the off-chain metadata (recent connection IP addresses, KYC information if a fiat gateway was used) that we possess. It is vital to reiterate that the decentralized and encrypted nature of the Nexus blockchain technically prevents Atlas & Duc Corporation from freezing, seizing, or accessing a user's funds (AG-COIN), as we possess neither the private keys nor any protocol-integrated "backdoor" mechanisms to alter the distributed ledger. We can only provide traceability analysis of public flows, information that is otherwise accessible to any observer of the open ledger.</p>
+                <p>The <strong>Cloud Mining</strong> module embedded in <strong>A&amp;D Business Pro</strong> enables users to monitor active cycles, server-computed yields, and performance statistics directly from their mobile dashboard. Related data is synced in real time to ensure accurate visibility without overtaxing the user’s smartphone hardware.</p>
+                <p>The application performs no covert cryptographic mining on the user’s device CPU and does not drain battery resources for background hashing. Only server-side infrastructure metrics are rendered inside the interface.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 10 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">10</span>
-                <span class="art-title fr">Mise à Jour, Versionnage et Notification</span>
-                <span class="art-title en">Updates, Versioning, and Notification</span>
+                <span class="art-title fr">Protection et Traçabilité du Module Nexus Vault</span>
+                <span class="art-title en">Protection and Traceability of the Nexus Vault Module</span>
             </div>
             <div class="art-content fr">
-                <p>Le paysage technologique de la blockchain, ainsi que les cadres législatifs mondiaux relatifs à la vie privée, sont en constante et rapide évolution. Par conséquent, Atlas & Duc Corporation se réserve le droit inaliénable de réviser, d'amender ou de mettre à jour substantiellement la présente Politique de Confidentialité afin de s'adapter aux nouvelles jurisprudences, aux exigences de conformité des régulateurs émergents, ou pour refléter l'implémentation de nouvelles fonctionnalités cryptographiques au sein des futures itérations du Nexus Engine (Build 5.x et au-delà). Cependant, la transparence envers notre communauté d'utilisateurs reste une priorité absolue. Nous n'appliquerons jamais de modifications réduisant vos droits de manière unilatérale ou rétroactive sans préavis explicite.</p>
-                <p>Toute mise à jour majeure fera l'objet d'un processus de notification rigoureux. Les utilisateurs seront informés au minimum 30 jours à l'avance de l'entrée en vigueur de la nouvelle politique via une notification système obligatoire s'affichant en superposition (overlay) sur le terminal client Nexus Core lors de la connexion, ainsi que par un message diffusé sur notre canal de communication principal décentralisé. Pour garantir l'intégrité du document, chaque version de la politique de confidentialité est hachée cryptographiquement (SHA-256) et le condensat résultant est ancré dans un bloc de la blockchain Nexus, créant une preuve temporelle indéniable de la version exacte en vigueur à un moment donné. Si un utilisateur est en désaccord avec les modifications proposées, il dispose de ce délai de 30 jours pour exercer son droit de retrait, transférer ses actifs vers un portefeuille externe hors du réseau Nexus, et demander la suppression de ses données hors-chaîne. L'utilisation continue des services de l'écosystème Nexus après la date d'entrée en vigueur de la politique mise à jour constituera une acceptation formelle et techniquement contraignante des nouvelles conditions stipulées.</p>
+                <p><strong>Nexus Vault</strong> constitue l’espace de coffre-fort applicatif dédié à la structuration et au suivi des réserves internes au sein d’<strong>A&amp;D Business Pro</strong>. Les allocations, paramètres de verrouillage logique et journaux de transferts internes sont enregistrés côté serveur avec contrôle strict des droits d’accès liés à l’<code>UID</code> du titulaire du compte.</p>
+                <p>Chaque modification d’état au sein de Nexus Vault génère une trace horodatée permettant à l’utilisateur de consulter l’historique de ses opérations et à Atlas &amp; Duc Corporation de prévenir les requêtes dupliquées ou incohérences d’écriture.</p>
             </div>
             <div class="art-content en">
-                <p>The technological landscape of blockchain, as well as global legislative frameworks concerning privacy, are in constant and rapid evolution. Consequently, Atlas & Duc Corporation reserves the inalienable right to revise, amend, or substantially update this Privacy Policy to adapt to new case laws, the compliance requirements of emerging regulators, or to reflect the implementation of new cryptographic features within future iterations of the Nexus Engine (Build 5.x and beyond). However, transparency toward our user community remains an absolute priority. We will never apply modifications that diminish your rights unilaterally or retroactively without explicit prior notice.</p>
-                <p>Any major update will be subject to a rigorous notification process. Users will be informed at least 30 days prior to the effective date of the new policy via a mandatory system notification displayed as an overlay on the Nexus Core client terminal upon login, as well as via a message broadcast on our main decentralized communication channel. To guarantee document integrity, each version of the privacy policy is cryptographically hashed (SHA-256) and the resulting digest is anchored into a block on the Nexus blockchain, creating an undeniable timestamped proof of the exact version in effect at any given moment. If a user disagrees with the proposed modifications, they have this 30-day window to exercise their right of withdrawal, transfer their assets to an external wallet off the Nexus network, and request the deletion of their off-chain data. Continued use of the Nexus ecosystem services after the effective date of the updated policy will constitute a formal and technically binding acceptance of the newly stipulated conditions.</p>
+                <p><strong>Nexus Vault</strong> serves as the dedicated in-app vault workspace for structuring and tracking internal reserves within <strong>A&amp;D Business Pro</strong>. Allocations, logical lock settings, and internal transfer logs are stored server-side under strict access controls bound to the account holder’s <code>UID</code>.</p>
+                <p>Every state change inside Nexus Vault generates a timestamped log enabling users to review their history and allowing Atlas &amp; Duc Corporation to prevent duplicate requests or write inconsistencies.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 11 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">11</span>
-                <span class="art-title fr">Transferts Internationaux et Sous-traitance</span>
-                <span class="art-title en">International Transfers and Subcontracting</span>
+                <span class="art-title fr">Politique d’Onboarding Sans KYC Bloquant au Démarrage</span>
+                <span class="art-title en">Onboarding Policy Without Blocking KYC at Launch</span>
             </div>
             <div class="art-content fr">
-                <p>La nature fondamentalement transfrontalière et distribuée de l'architecture blockchain implique par définition un réseau sans frontières. Les nœuds validateurs exécutant le protocole de consensus du Nexus Core peuvent être géographiquement répartis à travers le globe pour garantir la robustesse du réseau contre les pannes régionales, la censure étatique localisée ou les catastrophes naturelles majeures. De ce fait, lorsque vous initiez une transaction sur le réseau, les métadonnées cryptographiques inhérentes à cette opération sont propagées et répliquées internationalement. Cependant, Atlas & Duc Corporation fait une distinction catégorique et absolue entre la propagation des données publiques chiffrées sur le registre distribué et le transfert de vos données d'identification personnelle sensibles (données hors-chaîne).</p>
-                <p>Pour l'hébergement, la maintenance de nos API critiques et le support utilisateur niveau 3, Atlas & Duc Corporation limite strictement le recours à des sous-traitants externes. Dans les rares éventualités où un partenaire technique externe (par exemple, un fournisseur de services d'atténuation DDoS ou une firme d'audit de sécurité des contrats intelligents) nécessite un accès limité à certaines de nos infrastructures de périphérie, cet accès est conditionné par la signature d'accords de traitement de données (DPA) draconiens. Ces partenaires sont rigoureusement évalués sur leurs normes de sécurité (certification ISO/IEC 27001 minimum exigée). Si le sous-traitant opère en dehors de l'espace juridique du Burkina Faso ou de régions offrant un niveau de protection reconnu adéquat, Atlas & Duc Corporation imposera contractuellement la mise en place de Clauses Contractuelles Types (CCT) inflexibles, associées à des mesures techniques supplémentaires, telles que l'anonymisation irréversible des jeux de données de test, garantissant ainsi qu'aucun transfert international ne puisse affaiblir ou compromettre le bouclier de confidentialité que nous vous garantissons.</p>
+                <p>Conformément à sa stratégie d’accessibilité numérique, <strong>A&amp;D Business Pro</strong> met en œuvre un parcours d’<strong>onboarding allégé sans étape KYC bloquante</strong> lors de l’ouverture de compte standard. Aucune copie de pièce d’identité officielle, de justificatif de domicile ou de donnée biométrique brute n’est collectée pour accéder aux fonctionnalités courantes de tableau de bord, de suivi cloud mining ou de Nexus Vault.</p>
+                <p>Atlas &amp; Duc Corporation se réserve toutefois la faculté d’exiger des vérifications complémentaires proportionnées en cas de détection d’activité manifestement frauduleuse, de litige contesté ou d’obligation légale impérative imposée par une juridiction compétente.</p>
             </div>
             <div class="art-content en">
-                <p>The fundamentally cross-border and distributed nature of blockchain architecture implies by definition a borderless network. The validator nodes executing the consensus protocol of the Nexus Core may be geographically distributed across the globe to guarantee network robustness against regional outages, localized state censorship, or major natural disasters. As a result, when you initiate a transaction on the network, the cryptographic metadata inherent to this operation is propagated and replicated internationally. However, Atlas & Duc Corporation makes a categorical and absolute distinction between the propagation of encrypted public data on the distributed ledger and the transfer of your sensitive personally identifiable information (off-chain data).</p>
-                <p>For hosting, maintenance of our critical APIs, and Level 3 user support, Atlas & Duc Corporation strictly limits the use of external subcontractors. In the rare events where an external technical partner (e.g., a DDoS mitigation service provider or a smart contract security audit firm) requires limited access to certain edge infrastructures, this access is conditioned upon the signing of draconian Data Processing Agreements (DPA). These partners are rigorously evaluated on their security standards (minimum ISO/IEC 27001 certification required). If the subcontractor operates outside the legal space of Burkina Faso or regions offering a recognized adequate level of protection, Atlas & Duc Corporation will contractually impose the implementation of inflexible Standard Contractual Clauses (SCC), coupled with supplementary technical measures, such as the irreversible anonymization of test data sets, thereby guaranteeing that no international transfer can weaken or compromise the privacy shield we guarantee you.</p>
+                <p>Consistent with its digital accessibility strategy, <strong>A&amp;D Business Pro</strong> provides a <strong>streamlined onboarding flow with no blocking KYC step</strong> during standard account setup. No official ID copy, proof of address, or raw biometric data is collected to access routine dashboard, cloud mining monitoring, or Nexus Vault features.</p>
+                <p>Atlas &amp; Duc Corporation reserves the right to request proportionate additional verification only in the event of manifestly fraudulent activity, contested disputes, or mandatory legal obligations imposed by a competent authority.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 12 -->
         <div class="article pdf-avoid-break">
             <div class="art-header">
                 <span class="art-num">12</span>
-                <span class="art-title fr">Juridiction Compétente et Résolution des Litiges</span>
-                <span class="art-title en">Competent Jurisdiction and Dispute Resolution</span>
+                <span class="art-title fr">Sécurité des Communications, Chiffrement et Journalisation</span>
+                <span class="art-title en">Communication Security, Encryption, and Logging</span>
             </div>
             <div class="art-content fr">
-                <p>La présente Politique de Confidentialité, ainsi que l'ensemble des opérations de traitement de données, d'ingénierie logicielle et de gestion des infrastructures menées par Atlas & Duc Corporation, sont régies, interprétées et appliquées exclusivement conformément au droit matériel et processuel en vigueur au Burkina Faso, sans donner effet aux principes de conflits de lois de toute autre juridiction. L'utilisateur reconnaît et accepte expressément que la localisation centrale des opérations décisionnelles d'Atlas & Duc Corporation et de la supervision de la conformité dicte cette juridiction applicable. En cas de réclamation, de contestation, ou de litige découlant de, ou lié à la collecte, au traitement, ou à la présumée violation de la confidentialité de vos données dans le cadre de l'utilisation du terminal Nexus Core, les parties s'engagent en premier lieu à tenter de résoudre le différend de manière amiable et de bonne foi à travers des négociations confidentielles facilitées par notre Délégué à la Protection des Données (DPO) pendant une période minimale de 45 jours après notification formelle du litige.</p>
-                <p>Si la phase de médiation préalable et obligatoire n'aboutit pas à une résolution mutuellement satisfaisante, l'utilisateur accepte que tout litige résiduel soit soumis à la compétence exclusive et définitive des juridictions étatiques compétentes de la Cour d'Appel de Koupéla, Burkina Faso. Dans la mesure maximale permise par la loi applicable, l'utilisateur renonce explicitement à tout droit de participer à un recours collectif (Class Action), à une action représentative ou à une procédure d'arbitrage de groupe à l'encontre d'Atlas & Duc Corporation concernant des problématiques liées à la confidentialité. Par ailleurs, Atlas & Duc Corporation décline toute responsabilité juridique découlant de la perte de données, de l'exposition de pseudonymes, ou de dommages consécutifs résultant d'un événement de force majeure technique, tel qu'un embranchement majeur imprévu du réseau (Hard Fork) initié par la communauté décentralisée, une défaillance catastrophique du consensus PoA ne relevant pas du contrôle direct des serveurs d'Atlas & Duc Corporation, ou la compromission par l'utilisateur de ses propres clés privées par négligence ou attaque d'ingénierie sociale (phishing) à son encontre.</p>
+                <p>L’ensemble des flux de données transitant entre l’application mobile Android, les API serveur d’Atlas &amp; Duc Corporation et <strong>Firebase Realtime Database</strong> est systématiquement protégé par le protocole cryptographique <strong>HTTPS / TLS</strong>. Cette couche de sécurité empêche l’interception, l’écoute clandestine et l’altération des paquets en transit sur les réseaux publics ou privés.</p>
+                <p>Au niveau applicatif, des contrôles d’intégrité et des journaux techniques (logs) surveillent les erreurs système et les tentatives d’accès anormales. Les clés de service administratives ne sont jamais exposées dans le code client distribué sur le Google Play Store.</p>
             </div>
             <div class="art-content en">
-                <p>This Privacy Policy, along with all data processing operations, software engineering, and infrastructure management conducted by Atlas & Duc Corporation, are governed, interpreted, and enforced exclusively in accordance with the substantive and procedural law in force in Burkina Faso, without giving effect to the conflict of law principles of any other jurisdiction. The user expressly acknowledges and accepts that the central location of Atlas & Duc Corporation's decision-making operations and compliance oversight dictates this applicable jurisdiction. In the event of a claim, dispute, or litigation arising from, or related to the collection, processing, or alleged breach of confidentiality of your data in connection with the use of the Nexus Core terminal, the parties commit primarily to attempt to resolve the dispute amicably and in good faith through confidential negotiations facilitated by our Data Protection Officer (DPO) for a minimum period of 45 days following formal notification of the dispute.</p>
-                <p>If the mandatory preliminary mediation phase does not result in a mutually satisfactory resolution, the user agrees that any residual dispute shall be submitted to the exclusive and definitive jurisdiction of the competent state courts within the district of the competent Court of Appeal of Koupéla, Burkina Faso. To the maximum extent permitted by applicable law, the user explicitly waives any right to participate in a Class Action, a representative action, or a group arbitration proceeding against Atlas & Duc Corporation concerning privacy-related issues. Furthermore, Atlas & Duc Corporation disclaims any legal liability arising from data loss, pseudonym exposure, or consequential damages resulting from a technical force majeure event, such as an unforeseen major network branching (Hard Fork) initiated by the decentralized community, a catastrophic failure of the PoA consensus not under the direct control of Atlas & Duc Corporation servers, or the user's compromise of their own private keys through negligence or a targeted social engineering attack (phishing) against them.</p>
+                <p>All data streams moving between the Android mobile app, Atlas &amp; Duc Corporation server APIs, and <strong>Firebase Realtime Database</strong> are systematically protected using <strong>HTTPS / TLS</strong>. This layer prevents interception, eavesdropping, and packet tampering across public or private networks.</p>
+                <p>At the application level, integrity checks and technical logs monitor system errors and anomalous access attempts. Administrative service keys are never exposed inside the client binary distributed on the Google Play Store.</p>
             </div>
         </div>
 
+        <!-- ARTICLE 13 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">13</span>
+                <span class="art-title fr">Gestion des Jetons de Notification et Stockage Local</span>
+                <span class="art-title en">Notification Token Management and Local Storage</span>
+            </div>
+            <div class="art-content fr">
+                <p>Lorsque l’utilisateur autorise explicitement les notifications sur son appareil Android, l’application peut enregistrer un jeton technique Firebase Cloud Messaging (FCM) afin de délivrer des alertes de sécurité, des confirmations d’opérations ou des informations de cycle. Ce jeton peut être révoqué à tout moment depuis les paramètres système du téléphone.</p>
+                <p>Le stockage local sur l’appareil (préférences d’affichage, cache léger de session) est strictement limité à l’amélioration de l’expérience utilisateur et ne contient aucun traceur publicitaire tiers ni outil d’analyse comportementale intrusive.</p>
+            </div>
+            <div class="art-content en">
+                <p>When a user explicitly enables notifications on their Android device, the app may register a technical Firebase Cloud Messaging (FCM) token to deliver security alerts, operation confirmations, or cycle updates. This token may be revoked at any time via device system settings.</p>
+                <p>Local device storage (display preferences, lightweight session cache) is strictly limited to enhancing user experience and contains no third-party advertising trackers or intrusive behavioral analytics tools.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 14 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">14</span>
+                <span class="art-title fr">Politique de Conservation, Archivage et Purge des Données</span>
+                <span class="art-title en">Data Retention, Archiving, and Purge Policy</span>
+            </div>
+            <div class="art-content fr">
+                <p>Les données associées à un compte <strong>A&amp;D Business Pro</strong> sont conservées aussi longtemps que le compte demeure actif afin de permettre l’accès continu aux soldes, aux historiques de trading côté serveur, au cloud mining et à Nexus Vault. Les journaux techniques et de diagnostic sont soumis à une rotation automatique d’une durée maximale de douze (12) mois glissants.</p>
+                <p>En cas de clôture définitive d’un compte, Atlas &amp; Duc Corporation procède à la suppression ou à l’anonymisation irréversible des données opérationnelles dans un délai raisonnable, sous réserve des seules informations dont la conservation temporaire serait rendue obligatoire par une prescription légale ou comptable.</p>
+            </div>
+            <div class="art-content en">
+                <p>Data associated with an <strong>A&amp;D Business Pro</strong> account is retained for as long as the account remains active to provide continuous access to balances, server-side trading histories, cloud mining metrics, and Nexus Vault. Technical and diagnostic logs undergo automatic rotation on a maximum rolling twelve (12) month cycle.</p>
+                <p>Upon permanent account closure, Atlas &amp; Duc Corporation permanently deletes or irreversibly anonymizes operational data within a reasonable timeframe, excluding only records whose temporary retention is strictly required by statutory or accounting obligations.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 15 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">15</span>
+                <span class="art-title fr">Partage Limité, Sous-Traitance et Absence de Revente</span>
+                <span class="art-title en">Limited Sharing, Sub-Processing, and No Commercial Sale</span>
+            </div>
+            <div class="art-content fr">
+                <p><strong>Atlas &amp; Duc Corporation affirme solennellement ne vendre, ne louer et n’échanger aucune donnée personnelle</strong> à des courtiers de données, régies publicitaires, réseaux sociaux ou tiers commerciaux. Le modèle économique d’<strong>A&amp;D Business Pro</strong> ne repose en aucune manière sur la monétisation de la vie privée des utilisateurs.</p>
+                <p>Les seuls prestataires techniques susceptibles de traiter des flux chiffrés pour le compte d’Atlas &amp; Duc Corporation sont les fournisseurs d’infrastructure indispensables à la disponibilité du service (notamment <strong>Google Firebase</strong> pour la base de données temps réel et les notifications push). Ces prestataires sont liés par des engagements rigoureux de confidentialité et de sécurité informatique.</p>
+            </div>
+            <div class="art-content en">
+                <p><strong>Atlas &amp; Duc Corporation solemnly affirms that it never sells, rents, or trades personal data</strong> to data brokers, ad networks, social platforms, or commercial third parties. The business model of <strong>A&amp;D Business Pro</strong> does not rely in any way on monetizing user privacy.</p>
+                <p>The only technical vendors processing encrypted streams on behalf of Atlas &amp; Duc Corporation are core infrastructure providers required for service uptime (notably <strong>Google Firebase</strong> for real-time database sync and push notifications), bound by strict confidentiality and information security commitments.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 16 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">16</span>
+                <span class="art-title fr">Droits Fondamentaux des Utilisateurs (Accès, Rectification, Effacement)</span>
+                <span class="art-title en">Fundamental User Rights (Access, Rectification, Erasure)</span>
+            </div>
+            <div class="art-content fr">
+                <p>En vertu de la <strong>Loi N° 001-2021/AN</strong>, tout utilisateur d’<strong>A&amp;D Business Pro</strong> jouit des droits suivants : droit d’<strong>information</strong>, droit d’<strong>accès</strong> à ses données personnelles, droit de <strong>rectification</strong> des informations inexactes ou incomplètes, droit d’<strong>opposition</strong> pour motifs légitimes et droit à l’<strong>effacement</strong> (suppression de compte et purge des données associées).</p>
+                <p>Pour exercer l’un de ces droits, l’utilisateur est invité à adresser une demande précise à <span class="highlight">administration@agi-nexus-core.click</span> en indiquant l’identifiant associé à son compte afin de permettre la vérification de la légitimité de la démarche avant toute action sur la base de données.</p>
+            </div>
+            <div class="art-content en">
+                <p>Under <strong>Law N° 001-2021/AN</strong>, every user of <strong>A&amp;D Business Pro</strong> holds the following rights: right to be <strong>informed</strong>, right of <strong>access</strong> to personal data, right to <strong>rectification</strong> of inaccurate or incomplete details, right to <strong>object</strong> on legitimate grounds, and right to <strong>erasure</strong> (account deletion and associated data purge).</p>
+                <p>To exercise any of these rights, users should submit a clear request to <span class="highlight">administration@agi-nexus-core.click</span> specifying their account identifier so legitimacy can be verified prior to modifying database records.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 17 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">17</span>
+                <span class="art-title fr">Protection des Mineurs</span>
+                <span class="art-title en">Protection of Minors</span>
+            </div>
+            <div class="art-content fr">
+                <p>Les services proposés par <strong>A&amp;D Business Pro</strong> s’adressent exclusivement aux personnes physiques majeures (âgées de 18 ans révolus) ou aux représentants légaux dûment habilités agissant pour le compte d’une structure professionnelle. L’application ne vise pas sciemment à collecter des données à caractère personnel auprès de mineurs.</p>
+                <p>S’il était porté à la connaissance d’Atlas &amp; Duc Corporation qu’un mineur a créé un compte ou transmis des informations personnelles sans autorisation parentale ou tutélaire légale, l’équipe de conformité procéderait dans les plus brefs délais à la suspension du compte concerné et à l’effacement des données enregistrées.</p>
+            </div>
+            <div class="art-content en">
+                <p>Services offered by <strong>A&amp;D Business Pro</strong> are intended exclusively for adults (aged 18 and older) or duly authorized legal representatives acting on behalf of a business entity. The application does not knowingly collect personal data from minors.</p>
+                <p>Should Atlas &amp; Duc Corporation become aware that a minor has created an account or submitted personal information without lawful parental or guardian authorization, the compliance team will promptly suspend the account and delete the associated records.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 18 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">18</span>
+                <span class="art-title fr">Réponse aux Incidents de Sécurité et Notifications</span>
+                <span class="art-title en">Security Incident Response and Breach Notification</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation maintient une procédure interne de surveillance et de gestion des incidents visant à détecter, contenir et corriger rapidement toute anomalie susceptible d’affecter la confidentialité, l’intégrité ou la disponibilité des données d’<strong>A&amp;D Business Pro</strong>.</p>
+                <p>En cas de violation avérée de données à caractère personnel présentant un risque élevé pour les droits et libertés des utilisateurs, Atlas &amp; Duc Corporation s’engage à notifier la <strong>Commission de l’Informatique et des Libertés (CIL)</strong> ainsi que les utilisateurs concernés dans les meilleurs délais légaux, en précisant la nature de l’incident et les mesures correctives déployées.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation maintains an internal incident monitoring and response procedure designed to rapidly detect, contain, and remediate any anomaly capable of affecting the confidentiality, integrity, or availability of <strong>A&amp;D Business Pro</strong> data.</p>
+                <p>In the event of a confirmed personal data breach presenting a high risk to users’ rights and freedoms, Atlas &amp; Duc Corporation commits to notifying the <strong>Commission de l’Informatique et des Libertés (CIL)</strong> and affected users within applicable statutory timeframes, detailing the nature of the incident and remedial measures taken.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 19 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">19</span>
+                <span class="art-title fr">Coopération Légale et Autorités Compétentes</span>
+                <span class="art-title en">Legal Cooperation and Competent Authorities</span>
+            </div>
+            <div class="art-content fr">
+                <p>En tant qu’entreprise responsable opérant dans le strict respect de l’État de droit, Atlas &amp; Duc Corporation ne coopère avec les autorités judiciaires, administratives ou policières que sur présentation d’une réquisition écrite, formelle, régulière et légalement contraignante émise par une juridiction ou autorité compétente du Burkina Faso ou dans le cadre d’un accord international applicable.</p>
+                <p>Toute demande reçue fait l’objet d’une vérification juridique préalable afin de s’assurer que la portée des informations demandées demeure strictement proportionnée et limitée aux seules données effectivement détenues côté serveur.</p>
+            </div>
+            <div class="art-content en">
+                <p>As a responsible corporation operating strictly within the rule of law, Atlas &amp; Duc Corporation cooperates with judicial, administrative, or law-enforcement authorities only upon receipt of a formal, valid, and legally binding order issued by a competent Burkina Faso court or authority, or under an applicable international treaty.</p>
+                <p>Every request undergoes prior legal review to ensure the scope of disclosed data remains strictly proportionate and limited to records actually held server-side.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 20 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">20</span>
+                <span class="art-title fr">Évolution, Langue de Référence et Juridiction Compétente</span>
+                <span class="art-title en">Amendments, Prevailing Language, and Governing Jurisdiction</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation se réserve le droit d’actualiser la présente Politique de Confidentialité à tout moment afin d’intégrer les évolutions techniques d’<strong>A&amp;D Business Pro</strong> ou de se conformer à de nouvelles obligations légales et réglementaires. La version publiée sur la page officielle fait foi dès sa mise en ligne.</p>
+                <p>La présente Politique est établie en langue française et traduite en langue anglaise à titre de commodité ; en cas de divergence d’interprétation, le texte français prévaut exclusivement. Le document est régi par le droit burkinabè et tout litige non résolu à l’amiable sera soumis aux juridictions compétentes du Burkina Faso.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation reserves the right to update this Privacy Policy at any time to reflect technical evolutions within <strong>A&amp;D Business Pro</strong> or comply with new legal and regulatory requirements. The version published on the official page takes effect upon posting.</p>
+                <p>This Policy is drafted in French and translated into English for convenience; in the event of any discrepancy in interpretation, the French text exclusively prevails. This document is governed by the laws of Burkina Faso, and any dispute not resolved amicably shall be submitted to the competent courts of Burkina Faso.</p>
+            </div>
+        </div>
+
+        <!-- GLOSSAIRE -->
         <div class="dictionary-section pdf-avoid-break">
             <div class="dict-header">
-                <div class="dict-title fr"><i class="fa-solid fa-book-open"></i> Lexique Technique & Juridique</div>
-                <div class="dict-title en"><i class="fa-solid fa-book-open"></i> Technical & Legal Glossary</div>
+                <div class="dict-title fr"><i class="fa-solid fa-book-open"></i> Glossaire Technique &amp; Réglementaire</div>
+                <div class="dict-title en"><i class="fa-solid fa-book-open"></i> Technical &amp; Regulatory Glossary</div>
                 <input type="text" id="dict-search" class="dict-search fr" placeholder="Rechercher un terme..." onkeyup="filterDictionary()">
                 <input type="text" id="dict-search-en" class="dict-search en" placeholder="Search for a term..." onkeyup="filterDictionaryEn()">
             </div>
-            
-            <div class="dict-list" id="dict-list">
-            </div>
+            <div class="dict-list" id="dict-list"></div>
         </div>
 
         <footer class="pdf-avoid-break">
-            <span class="fr">© 2026 Atlas & Duc Corporation - Tous droits réservés.<br>Direction de la Conformité et de la Cybersécurité - Nexus Engine Build 5.0</span>
-            <span class="en">© 2026 Atlas & Duc Corporation - All rights reserved.<br>Department of Compliance and Cybersecurity - Nexus Engine Build 5.0</span>
+            <span class="fr">© 2026 <strong>Atlas &amp; Duc Corporation</strong> (Récépissé N° PHUE-3539/2025) — Bobo-Dioulasso &amp; Koupéla, Burkina Faso.<br>A&amp;D Business Pro • Politique Institutionnelle v6.0 • Contact : administration@agi-nexus-core.click</span>
+            <span class="en">© 2026 <strong>Atlas &amp; Duc Corporation</strong> (Receipt N° PHUE-3539/2025) — Bobo-Dioulasso &amp; Koupéla, Burkina Faso.<br>A&amp;D Business Pro • Institutional Policy v6.0 • Contact: administration@agi-nexus-core.click</span>
         </footer>
     </div>
 
     <script>
-        // --- LOGIQUE DE CHANGEMENT DE LANGUE ---
+        'use strict';
+
         let currentLang = 'fr';
-        
+
         function toggleLanguage() {
             currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            
             if (currentLang === 'en') {
                 document.body.classList.add('lang-en');
                 document.getElementById('lang-label').innerText = 'EN / FR';
+                document.documentElement.lang = 'en';
             } else {
                 document.body.classList.remove('lang-en');
                 document.getElementById('lang-label').innerText = 'FR / EN';
+                document.documentElement.lang = 'fr';
             }
-            
             renderDictionary();
         }
 
-        // --- LOGIQUE D'EXPORTATION PDF (OPTIMISÉE) ---
         function exportPDF() {
             const btn = document.getElementById('pdf-btn');
             const originalHTML = btn.innerHTML;
-            
-            if (currentLang === 'fr') {
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span class="fr">Génération Sécurisée...</span>';
-            } else {
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span class="en">Secure Generation...</span>';
-            }
+
+            btn.innerHTML = currentLang === 'fr'
+                ? '<i class="fa-solid fa-spinner fa-spin"></i> Génération...'
+                : '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
             btn.disabled = true;
 
             document.getElementById('dict-search').style.display = 'none';
             document.getElementById('dict-search-en').style.display = 'none';
 
             const element = document.getElementById('pdf-content');
-            
             const opt = {
-                margin:       [20, 15, 25, 15],
-                filename:     currentLang === 'fr' ? 'ADC_Politique_Confidentialite_NexusCore.pdf' : 'ADC_Privacy_Policy_NexusCore.pdf',
-                image:        { type: 'jpeg', quality: 1.0 },
-                enableLinks:  true,
-                html2canvas:  { 
-                    scale: 3,
-                    useCORS: true, 
-                    logging: false,
-                    letterRendering: true,
-                    scrollY: 0
-                },
-                jsPDF: { 
-                    unit: 'mm', 
-                    format: 'a4', 
-                    orientation: 'portrait',
-                    compress: true 
-                },
-                pagebreak: { 
-                    mode: ['css', 'legacy'],
-                    avoid: ['.pdf-avoid-break']
-                }
+                margin: [18, 14, 22, 14],
+                filename: currentLang === 'fr'
+                    ? 'AD_Business_Pro_Politique_Confidentialite_v6.pdf'
+                    : 'AD_Business_Pro_Privacy_Policy_v6.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                enableLinks: true,
+                html2canvas: { scale: 2.2, useCORS: true, logging: false, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+                pagebreak: { mode: ['css', 'legacy'], avoid: ['.pdf-avoid-break'] }
             };
 
             html2pdf().set(opt).from(element).toPdf().get('pdf').then(function (pdf) {
-                
                 pdf.setProperties({
-                    title: currentLang === 'fr' ? 'Politique de Confidentialité - Nexus Core' : 'Privacy Policy - Nexus Core',
-                    subject: 'Conformité et Cybersécurité - Atlas & Duc Corporation',
+                    title: currentLang === 'fr' ? 'Politique de Confidentialité Institutionnelle - A&D Business Pro' : 'Institutional Privacy Policy - A&D Business Pro',
                     author: 'Atlas & Duc Corporation',
-                    keywords: 'Atlas & Duc Corporation, Nexus Core, Privacy, Blockchain, Souveraineté Numérique',
-                    creator: 'Terminal Client Nexus Core v5.0'
+                    subject: 'Conformité et Protection des Données - 20 Articles'
                 });
-
                 const totalPages = pdf.internal.getNumberOfPages();
                 for (let i = 1; i <= totalPages; i++) {
                     pdf.setPage(i);
-                    pdf.setFontSize(9);
-                    pdf.setTextColor(150);
-                    
-                    const pageText = currentLang === 'fr' ? `Document Classifié - Page ${i} sur ${totalPages}` : `Classified Document - Page ${i} of ${totalPages}`;
-                    
-                    const pageWidth = pdf.internal.pageSize.getWidth();
-                    const pageHeight = pdf.internal.pageSize.getHeight();
-                    pdf.text(pageText, pageWidth / 2, pageHeight - 10, { align: 'center' });
+                    pdf.setFontSize(8.5);
+                    pdf.setTextColor(120);
+                    const text = `Atlas & Duc Corporation — A&D Business Pro | Page ${i} / ${totalPages}`;
+                    pdf.text(text, pdf.internal.pageSize.getWidth() / 2, pdf.internal.pageSize.getHeight() - 10, { align: 'center' });
                 }
-                
             }).save().then(() => {
-                restaurerInterfacePDF(btn, originalHTML);
-            }).catch(error => {
-                console.error("Erreur critique lors de la génération du PDF industriel :", error);
-                alert(currentLang === 'fr' 
-                    ? "Une erreur technique est survenue lors de la compilation du document. Veuillez réessayer." 
-                    : "A technical error occurred during document compilation. Please try again.");
-                restaurerInterfacePDF(btn, originalHTML);
+                restorePDFUI(btn, originalHTML);
+            }).catch(() => {
+                alert(currentLang === 'fr'
+                    ? 'Une erreur est survenue lors de la génération du PDF.'
+                    : 'An error occurred while generating the PDF.');
+                restorePDFUI(btn, originalHTML);
             });
         }
 
-        function restaurerInterfacePDF(btn, originalHTML) {
+        function restorePDFUI(btn, originalHTML) {
             btn.innerHTML = originalHTML;
             btn.disabled = false;
             document.getElementById('dict-search').style.display = '';
             document.getElementById('dict-search-en').style.display = '';
         }
 
-        // --- LOGIQUE DU DICTIONNAIRE (GLOSSAIRE) ---
         const dictionaryData = [
             {
-                termFr: "Adresse Base 58", 
-                termEn: "Base 58 Address",
-                defFr: "Format d'encodage spécifique utilisé pour représenter les clés publiques de portefeuille cryptographique, conçu pour éviter les confusions visuelles entre caractères similaires (comme '0' et 'O', '1' et 'I').",
-                defEn: "Specific encoding format used to represent cryptographic public wallet keys, designed to avoid visual confusion between similar characters (like '0' and 'O', '1' and 'I')."
+                termFr: "Firebase Realtime Database",
+                termEn: "Firebase Realtime Database",
+                defFr: "Base de données cloud NoSQL utilisée par A&D Business Pro pour synchroniser en temps réel les tableaux de bord, soldes applicatifs et états de compte.",
+                defEn: "NoSQL cloud database used by A&D Business Pro to synchronize dashboards, application balances, and account states in real time."
             },
             {
-                termFr: "AES-256-GCM", 
-                termEn: "AES-256-GCM",
-                defFr: "Standard de chiffrement avancé utilisant des clés de 256 bits, reconnu par les agences de sécurité mondiales pour protéger les données confidentielles. Le mode GCM assure à la fois la confidentialité et l'authenticité des données.",
-                defEn: "Advanced Encryption Standard using 256-bit keys, recognized by global security agencies to protect confidential data. GCM mode ensures both data confidentiality and authenticity."
+                termFr: "Nexus Vault",
+                termEn: "Nexus Vault",
+                defFr: "Module de coffre-fort applicatif géré côté serveur au sein d'A&D Business Pro, permettant d'organiser et de suivre les réserves internes de l'utilisateur.",
+                defEn: "Server-managed in-app vault module inside A&D Business Pro used to organize and track internal user reserves."
             },
             {
-                termFr: "DPO (Data Protection Officer)", 
-                termEn: "DPO (Data Protection Officer)",
-                defFr: "Délégué à la Protection des Données. Expert indépendant au sein de l'entreprise chargé de veiller à la conformité du traitement des données personnelles avec les lois en vigueur.",
-                defEn: "Independent expert within the company responsible for ensuring compliance of personal data processing with applicable laws."
+                termFr: "Trading Côté Serveur",
+                termEn: "Server-Side Trading",
+                defFr: "Architecture dans laquelle l'exécution, le contrôle et la journalisation des opérations de trading sont orchestrés sur les serveurs sécurisés d'A&D Business Pro.",
+                defEn: "Architecture in which execution, validation, and logging of trading operations are orchestrated on A&D Business Pro servers."
             },
             {
-                termFr: "PoA (Proof of Authority)", 
-                termEn: "PoA (Proof of Authority)",
-                defFr: "Mécanisme de consensus blockchain où les transactions sont validées par un nombre restreint de nœuds approuvés et identifiés (les autorités), offrant rapidité et sécurité pour les réseaux d'entreprise.",
-                defEn: "Blockchain consensus mechanism where transactions are validated by a restricted number of approved and identified nodes (authorities), offering speed and security for enterprise networks."
+                termFr: "Cloud Mining",
+                termEn: "Cloud Mining",
+                defFr: "Fonctionnalité permettant de consulter et suivre les cycles et métriques de minage cloud directement depuis l'interface mobile A&D Business Pro.",
+                defEn: "Feature enabling users to view and track cloud mining cycles and metrics directly within the A&D Business Pro mobile interface."
             },
             {
-                termFr: "Smart Contract", 
-                termEn: "Smart Contract",
-                defFr: "Contrat intelligent. Programme informatique autonome stocké sur une blockchain, qui s'exécute automatiquement lorsque des conditions prédéfinies sont remplies, sans intervention humaine.",
-                defEn: "Autonomous computer program stored on a blockchain, which automatically executes when predefined conditions are met, without human intervention."
+                termFr: "UID (Identifiant Unique)",
+                termEn: "UID (Unique Identifier)",
+                defFr: "Identifiant technique attribué à chaque compte pour isoler ses données dans Firebase Realtime Database et appliquer les règles d'accès sécurisées.",
+                defEn: "Technical identifier assigned to each account to isolate its data inside Firebase Realtime Database and enforce access rules."
             },
             {
-                termFr: "TLS 1.3", 
-                termEn: "TLS 1.3",
-                defFr: "Dernière version du protocole Transport Layer Security. Il chiffre les communications sur Internet (HTTPS), garantissant que les données transitant entre le navigateur et le serveur ne peuvent être interceptées.",
-                defEn: "Latest version of the Transport Layer Security protocol. It encrypts internet communications (HTTPS), ensuring data in transit between the browser and the server cannot be intercepted."
+                termFr: "Privacy by Design & by Default",
+                termEn: "Privacy by Design & by Default",
+                defFr: "Principes d'ingénierie imposant l'intégration native de la protection des données personnelles dès la conception de l'application et par défaut.",
+                defEn: "Engineering principles requiring personal data protection to be natively embedded from initial design and enabled by default."
             },
             {
-                termFr: "MFA (Multi-Factor Authentication)", 
-                termEn: "MFA (Multi-Factor Authentication)",
-                defFr: "Authentification multifacteur. Méthode de sécurité exigeant au moins deux preuves d'identité (par exemple, un mot de passe et une validation biométrique ou clé matérielle) pour accorder l'accès.",
-                defEn: "Security method requiring at least two pieces of evidence (e.g., a password and biometric validation or hardware key) to grant access."
+                termFr: "HTTPS / TLS",
+                termEn: "HTTPS / TLS",
+                defFr: "Protocole de chiffrement en transit protégeant l'intégralité des échanges entre l'application mobile Android, les serveurs et Firebase.",
+                defEn: "In-transit encryption protocol safeguarding all communications between the Android mobile app, servers, and Firebase."
             },
             {
-                termFr: "KYC / LBC-FT", 
-                termEn: "KYC / AML-CFT",
-                defFr: "Know Your Customer / Lutte contre le Blanchiment de Capitaux et le Financement du Terrorisme. Ensemble de procédures légales imposant la vérification de l'identité des clients pour prévenir les crimes financiers.",
-                defEn: "Know Your Customer / Anti-Money Laundering and Combating the Financing of Terrorism. Set of legal procedures requiring client identity verification to prevent financial crimes."
-            },
-            {
-                termFr: "Privacy by Design", 
-                termEn: "Privacy by Design",
-                defFr: "Concept d'ingénierie imposant que la protection de la vie privée soit intégrée dès la conception initiale de l'architecture technologique, et non comme une réflexion après coup.",
-                defEn: "Engineering concept requiring that privacy protection be integrated from the initial design of the technological architecture, not as an afterthought."
-            },
-            {
-                termFr: "Zero-Knowledge Proofs (zk-SNARKs)", 
-                termEn: "Zero-Knowledge Proofs (zk-SNARKs)",
-                defFr: "Protocole cryptographique permettant à une partie de prouver à une autre qu'une affirmation est vraie, sans révéler aucune information au-delà de la validité de l'affirmation elle-même.",
-                defEn: "Cryptographic protocol allowing one party to prove to another that a statement is true, without revealing any information beyond the validity of the statement itself."
+                termFr: "Loi N° 001-2021/AN & CIL",
+                termEn: "Law N° 001-2021/AN & CIL",
+                defFr: "Cadre juridique burkinabè encadrant la protection des données personnelles, sous le contrôle de la Commission de l'Informatique et des Libertés (CIL).",
+                defEn: "Burkina Faso legal framework governing personal data protection under the oversight of the Commission de l'Informatique et des Libertés (CIL)."
             }
         ];
 
         function renderDictionary(filterText = "") {
             const listContainer = document.getElementById('dict-list');
-            listContainer.innerHTML = ''; 
-            
+            listContainer.innerHTML = '';
             const lowerFilter = filterText.toLowerCase();
 
             dictionaryData.forEach(item => {
                 const term = currentLang === 'fr' ? item.termFr : item.termEn;
                 const def = currentLang === 'fr' ? item.defFr : item.defEn;
-                
+
                 if (term.toLowerCase().includes(lowerFilter) || def.toLowerCase().includes(lowerFilter)) {
                     const dictItem = document.createElement('div');
                     dictItem.className = 'dict-item';
-                    
-                    const termEl = document.createElement('div');
-                    termEl.className = 'dict-term';
-                    termEl.innerText = term;
-                    
-                    const defEl = document.createElement('div');
-                    defEl.className = 'dict-def';
-                    defEl.innerText = def;
-                    
-                    dictItem.appendChild(termEl);
-                    dictItem.appendChild(defEl);
+                    dictItem.innerHTML = `<div class="dict-term">${term}</div><div class="dict-def">${def}</div>`;
                     listContainer.appendChild(dictItem);
                 }
             });
         }
 
         function filterDictionary() {
-            const input = document.getElementById('dict-search').value;
-            renderDictionary(input);
+            renderDictionary(document.getElementById('dict-search').value);
         }
 
         function filterDictionaryEn() {
-            const input = document.getElementById('dict-search-en').value;
-            renderDictionary(input);
+            renderDictionary(document.getElementById('dict-search-en').value);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             renderDictionary();
         });
-
     </script>
 </body>
 </html>
