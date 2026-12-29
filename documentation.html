@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentation &amp; Livre Blanc Officiel | Nexus Core Layer-1 — Atlas &amp; Duc Corporation</title>
+    <title>Documentation Officielle | Nexus Wallet &amp; Nexus Core Layer-1 — Atlas &amp; Duc Corporation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -51,9 +51,7 @@
         .text-justify-custom { text-align: left; hyphens: none; overflow-wrap: break-word; word-break: normal; }
         .clause-box { border-left: 2.5px solid #0EA5E9; background: linear-gradient(to right, #F8FAFC, #FFFFFF); }
         .gold-box { border-left: 2.5px solid #D4AF37; background: linear-gradient(to right, #FFFBEB, #FFFFFF); }
-        .dev-code-block { background-color: #0D1117; border: 1px solid #21262D; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 18px -6px rgba(0,0,0,0.22); }
-        .dev-code-header { background-color: #161B22; border-bottom: 1px solid #21262D; padding: 7px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .dev-code-body { padding: 11px 13px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 10px; line-height: 1.5; color: #C9D1D9; }
+        .emerald-box { border-left: 2.5px solid #10B981; background: linear-gradient(to right, #ECFDF5, #FFFFFF); }
         .lang-fab {
             position: fixed;
             bottom: 14px;
@@ -80,29 +78,30 @@
 </head>
 <body class="bg-indBg text-premiumDark font-sans antialiased flex flex-col min-h-screen pb-12 sm:pb-5 text-[11px] selection:bg-indAccent selection:text-white">
 
-    <!-- BOUTON DE LANGUE COMPACT SANS DÉBORDEMENT -->
+    <!-- BOUTON DE LANGUE FLOTTANT COMPACT -->
     <button type="button" onclick="toggleLang()" aria-label="Changer de langue FR / EN" class="no-print lang-fab bg-premiumDark/95 backdrop-blur-sm text-white shadow-lg border border-indGold/60 hover:bg-indAccent hover:border-white transition-all group focus:outline-none">
         <i class="fa-solid fa-globe text-indGold group-hover:text-white transition-colors text-[10px] shrink-0"></i>
         <span id="floatingLangLabel" class="font-mono font-black text-[8.5px] tracking-widest leading-none">FR / EN</span>
     </button>
 
+    <!-- EN-TÊTE -->
     <header class="bg-indCard/95 backdrop-blur-md border-b border-indBorder sticky top-0 z-40 shadow-sm">
         <div class="max-w-[98rem] mx-auto px-3 sm:px-5 lg:px-6">
             <div class="flex justify-between items-center h-12">
                 <a href="NexusScan.html" class="flex items-center gap-2 cursor-pointer group min-w-0">
-                    <img src="https://i.imgur.com/W632hIe.jpeg" alt="Logo Nexus Core" class="h-8 w-8 rounded-lg border border-indBorder object-cover shadow-sm group-hover:border-indAccent transition-colors shrink-0">
+                    <img src="https://i.imgur.com/W632hIe.jpeg" alt="Logo Nexus Wallet" class="h-8 w-8 rounded-lg border border-indBorder object-cover shadow-sm group-hover:border-indAccent transition-colors shrink-0">
                     <div class="flex flex-col min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <span class="font-black text-xs sm:text-sm tracking-tight text-premiumDark leading-none truncate">NEXUS<span class="text-indAccent">SCAN</span></span>
-                            <span class="bg-premiumDark text-indGold border border-indGold/40 text-[7px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">DOC L1</span>
+                            <span class="font-black text-xs sm:text-sm tracking-tight text-premiumDark leading-none truncate">NEXUS<span class="text-indAccent">WALLET</span></span>
+                            <span class="bg-premiumDark text-indGold border border-indGold/40 text-[7px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">DOC OFFICIELLE</span>
                         </div>
-                        <span class="text-[7.5px] font-bold text-slate-500 uppercase tracking-widest mt-0.5 truncate">Atlas &amp; Duc Corporation • Chain ID 9012</span>
+                        <span class="text-[7.5px] font-bold text-slate-500 uppercase tracking-widest mt-0.5 truncate">Atlas &amp; Duc Corporation • Nexus Core L1 (#9012)</span>
                     </div>
                 </a>
 
                 <nav class="hidden lg:flex space-x-5 items-center h-full">
                     <a href="NexusScan.html" data-key="nav_home" class="text-indTextMuted hover:text-premiumDark font-semibold text-[10.5px] transition-colors flex items-center h-full"><i class="fa-solid fa-house mr-1"></i> Accueil</a>
-                    <a href="documentation.html" data-key="nav_doc" class="text-indAccent font-extrabold text-[10.5px] border-b-2 border-indAccent flex items-center h-full"><i class="fa-solid fa-book-open mr-1"></i> Documentation</a>
+                    <a href="documentation.html" data-key="nav_doc" class="text-indAccent font-extrabold text-[10.5px] border-b-2 border-indAccent flex items-center h-full"><i class="fa-solid fa-book-open mr-1"></i> Documentation Wallet</a>
                     <a href="api.html" data-key="nav_api" class="text-indTextMuted hover:text-premiumDark font-semibold text-[10.5px] transition-colors flex items-center h-full"><i class="fa-solid fa-server mr-1"></i> API RPC</a>
                     <a href="support.html" data-key="nav_support" class="text-indTextMuted hover:text-premiumDark font-semibold text-[10.5px] transition-colors flex items-center h-full"><i class="fa-solid fa-headset mr-1"></i> Support B2B</a>
                     <a href="privacy.html" data-key="nav_privacy" class="text-indTextMuted hover:text-premiumDark font-semibold text-[10.5px] transition-colors flex items-center h-full"><i class="fa-solid fa-shield-halved mr-1"></i> Confidentialité</a>
@@ -131,7 +130,7 @@
 
         <div id="mobileMenu" class="hidden lg:hidden bg-indCard border-b border-indBorder px-3.5 pt-1.5 pb-3 shadow-xl absolute w-full z-50">
             <a href="NexusScan.html" data-key="nav_home" class="block py-1.5 text-indTextMuted font-semibold text-[10.5px] border-b border-indBorder"><i class="fa-solid fa-house w-5 text-center"></i> Accueil</a>
-            <a href="documentation.html" data-key="nav_doc" class="block py-1.5 text-indAccent font-bold text-[10.5px] bg-sky-50 px-2 rounded my-1"><i class="fa-solid fa-book-open w-5 text-center"></i> Documentation</a>
+            <a href="documentation.html" data-key="nav_doc" class="block py-1.5 text-indAccent font-bold text-[10.5px] bg-sky-50 px-2 rounded my-1"><i class="fa-solid fa-book-open w-5 text-center"></i> Documentation Wallet</a>
             <a href="api.html" data-key="nav_api" class="block py-1.5 text-indTextMuted font-semibold text-[10.5px] border-b border-indBorder"><i class="fa-solid fa-server w-5 text-center"></i> API RPC</a>
             <a href="support.html" data-key="nav_support" class="block py-1.5 text-indTextMuted font-semibold text-[10.5px] border-b border-indBorder"><i class="fa-solid fa-headset w-5 text-center"></i> Support B2B</a>
             <a href="privacy.html" data-key="nav_privacy" class="block py-1.5 text-indTextMuted font-semibold text-[10.5px] border-b border-indBorder"><i class="fa-solid fa-shield-halved w-5 text-center"></i> Confidentialité</a>
@@ -139,37 +138,38 @@
         </div>
     </header>
 
+    <!-- HERO SECTION -->
     <section class="bg-premiumDark text-white pt-8 pb-9 px-3 sm:px-4 relative overflow-hidden border-b border-slate-800">
         <div class="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#020617] z-0"></div>
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 22px 22px;"></div>
         <div class="max-w-6xl mx-auto relative z-10 text-center fade-in">
             <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 border border-indGold/40 text-indGold text-[8px] font-black mb-3 uppercase tracking-widest shadow">
-                <i class="fa-solid fa-book-open"></i>
-                <span data-key="hero_tag">Documentation &amp; Livre Blanc • 20 Chapitres • Nexus Core L1 &amp; Nexus Wallet</span>
+                <i class="fa-solid fa-wallet"></i>
+                <span data-key="hero_tag">Guide Utilisateur &amp; Spécification Complète • 20 Chapitres • Nexus Wallet &amp; Nexus Core L1</span>
             </div>
             <h1 data-key="hero_title" class="text-xl sm:text-3xl lg:text-4xl font-black mb-2.5 tracking-tight leading-tight">
-                DOCUMENTATION &amp; LIVRE BLANC <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS CORE L1</span>
+                DOCUMENTATION OFFICIELLE <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS WALLET</span>
             </h1>
             <p data-key="hero_subtitle" class="text-slate-300 text-[10px] sm:text-[11px] max-w-4xl mx-auto font-normal leading-relaxed mb-5">
-                Spécification technique de la blockchain propriétaire <strong>Nexus Core</strong> (<code>CHAIN_ID = 9012</code>, port RPC <code>9545</code>, consensus <strong>PoA</strong>, blocs de <code>2 000 ms</code>, mempool plafonnée à <code>50 000</code> tx, adresses Base58 <code>ADC...</code> et contrats <code>ADCC...</code>, signatures <strong>ECDSA secp256k1</strong>), de la monnaie native <strong>₳</strong> (<code>1 ₳ = 1 XOF</code>, <code>6</code> décimales en <code>microA</code> avec <code>1 ₳ = 1 000 000 microA</code>, offre totale déclarée de <code>100 000 000 000</code>) et de l'écosystème <strong>Nexus Wallet Pro</strong> opéré par <strong>Atlas &amp; Duc Corporation</strong>.
+                Manuel complet d'utilisation, d'architecture de sécurité et de fonctionnement de l'application non-custodiale <strong>Nexus Wallet</strong> opérée par <strong>Atlas &amp; Duc Corporation</strong>, propulsée par la blockchain propriétaire <strong>Nexus Core Layer-1</strong> (<code>Chain ID 9012</code>, consensus <strong>PoA</strong>, blocs de <code>2 000 ms</code>, adresses Base58 <code>ADC...</code>, signatures <strong>ECDSA secp256k1</strong>) et sa monnaie native <strong>AG-COIN (₳)</strong> à parité fixe <code>1 ₳ = 1 FCFA (XOF)</code>.
             </p>
 
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 max-w-5xl mx-auto text-left">
                 <div class="bg-slate-900/85 border border-slate-800 p-2.5 rounded-lg">
-                    <div data-key="stat1_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Monnaie Native &amp; Peg</div>
+                    <div data-key="stat1_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Modèle de Garde</div>
+                    <div class="text-[11px] sm:text-xs font-black text-indSuccess font-mono mt-0.5">Non-Custodial (L1)</div>
+                </div>
+                <div class="bg-slate-900/85 border border-slate-800 p-2.5 rounded-lg">
+                    <div data-key="stat2_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Monnaie Native &amp; Peg</div>
                     <div class="text-[11px] sm:text-xs font-black text-indGold font-mono mt-0.5">1 ₳ = 1 XOF (FCFA)</div>
                 </div>
                 <div class="bg-slate-900/85 border border-slate-800 p-2.5 rounded-lg">
-                    <div data-key="stat2_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Offre Totale Déclarée</div>
+                    <div data-key="stat3_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Offre Totale Genesis</div>
                     <div class="text-[11px] sm:text-xs font-black text-white font-mono mt-0.5">100 000 000 000 ₳</div>
                 </div>
                 <div class="bg-slate-900/85 border border-slate-800 p-2.5 rounded-lg">
-                    <div data-key="stat3_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Consensus &amp; Cadence</div>
-                    <div class="text-[11px] sm:text-xs font-black text-indSuccess font-mono mt-0.5">PoA • 2 000 ms / bloc</div>
-                </div>
-                <div class="bg-slate-900/85 border border-slate-800 p-2.5 rounded-lg">
-                    <div data-key="stat4_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Chain ID &amp; Port RPC</div>
-                    <div class="text-[11px] sm:text-xs font-black text-indAccent font-mono mt-0.5">#9012 (0x2334) • :9545</div>
+                    <div data-key="stat4_label" class="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">Blockchain &amp; Cadence</div>
+                    <div class="text-[11px] sm:text-xs font-black text-indAccent font-mono mt-0.5">PoA • 2 s / bloc</div>
                 </div>
                 <div class="col-span-2 sm:col-span-1 bg-slate-900/85 border border-indGold/40 p-2.5 rounded-lg">
                     <div data-key="stat5_label" class="text-[7.5px] font-bold text-indGold uppercase tracking-wider">Volume Documentaire</div>
@@ -179,8 +179,10 @@
         </div>
     </section>
 
+    <!-- CONTENEUR PRINCIPAL -->
     <div class="max-w-[98rem] mx-auto w-full flex-grow flex flex-col lg:flex-row gap-5 px-3 sm:px-5 lg:px-6 py-5">
 
+        <!-- BARRE LATÉRALE -->
         <aside class="w-full lg:w-72 shrink-0 hidden lg:block">
             <div class="sticky top-16 bg-indCard rounded-xl border border-indBorder p-3.5 shadow-sm max-h-[86vh] flex flex-col">
                 <div class="pb-3 mb-2.5 border-b border-slate-100">
@@ -188,21 +190,21 @@
                         <div class="flex items-center gap-2">
                             <img src="https://i.imgur.com/W632hIe.jpeg" alt="Logo" class="h-6 w-6 rounded-md border border-slate-200 object-cover">
                             <div>
-                                <h3 class="font-black text-premiumDark text-[10px] tracking-wider uppercase leading-none">Atlas &amp; Duc Corp.</h3>
-                                <p data-key="sidebar_version" class="text-indAccent font-bold text-[8.5px] mt-0.5">Documentation L1 • 20 Chapitres</p>
+                                <h3 class="font-black text-premiumDark text-[10px] tracking-wider uppercase leading-none">Nexus Wallet</h3>
+                                <p data-key="sidebar_version" class="text-indAccent font-bold text-[8.5px] mt-0.5">Manuel Officiel • 20 Chapitres</p>
                             </div>
                         </div>
-                        <span class="bg-sky-50 text-sky-800 border border-sky-200 text-[7.5px] font-black px-1.5 py-0.5 rounded uppercase">L1 Core</span>
+                        <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[7.5px] font-black px-1.5 py-0.5 rounded uppercase">Mainnet</span>
                     </div>
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-400 text-[9.5px]"></i>
-                        <input type="text" id="articleSearchInput" placeholder="Rechercher (ex: PoA, Base58, microA, Wallet)..." class="w-full pl-7 pr-2.5 py-1 bg-slate-50 border border-slate-200 rounded-md text-[9.5px] font-medium text-premiumDark focus:outline-none focus:border-indAccent transition-colors">
+                        <input type="text" id="articleSearchInput" placeholder="Rechercher (ex: KYC, Base58, 12 mots, NFC)..." class="w-full pl-7 pr-2.5 py-1 bg-slate-50 border border-slate-200 rounded-md text-[9.5px] font-medium text-premiumDark focus:outline-none focus:border-indAccent transition-colors">
                     </div>
                 </div>
 
                 <div class="mb-1.5 flex items-center justify-between">
                     <h4 data-key="sidebar_title_sections" class="font-black text-slate-400 uppercase tracking-widest text-[8px]">Sommaire des 20 Chapitres</h4>
-                    <span class="text-[8px] font-mono font-bold text-slate-400">10 Sections / Chap.</span>
+                    <span class="text-[8px] font-mono font-bold text-slate-400">Complet</span>
                 </div>
 
                 <ul id="sidebarArticlesList" class="space-y-1 text-[10px] font-bold text-slate-600 overflow-y-auto pr-1 flex-1">
@@ -210,88 +212,87 @@
 
                 <div class="pt-3 mt-2.5 border-t border-slate-100 space-y-1.5">
                     <a href="api.html" class="w-full flex items-center justify-center gap-1.5 bg-premiumDark hover:bg-slate-800 text-white font-bold text-[8.5px] uppercase tracking-widest transition-colors py-2 rounded-lg shadow-sm">
-                        <i class="fa-solid fa-terminal text-indGold"></i> <span data-key="btn_rpc_portal">Portail Technique API RPC</span>
+                        <i class="fa-solid fa-code text-indGold"></i> <span data-key="btn_rpc_portal">Documentation API RPC</span>
                     </a>
                 </div>
             </div>
         </aside>
 
+        <!-- CONTENU PRINCIPAL -->
         <main class="flex-1 min-w-0 space-y-5 fade-in pb-12">
+            <!-- BANDEAU INSTITUTIONNEL -->
             <div class="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                 <div class="flex items-start sm:items-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-premiumDark text-indGold flex items-center justify-center shrink-0 text-sm shadow-sm border border-indGold/30">
-                        <i class="fa-solid fa-microchip"></i>
+                        <i class="fa-solid fa-shield-halved"></i>
                     </div>
                     <div>
-                        <h2 data-key="meta_banner_title" class="font-black text-premiumDark text-xs sm:text-[13px] uppercase tracking-tight">Documentation &amp; Spécification Réelle — Nexus Core Layer-1 &amp; Nexus Wallet</h2>
-                        <p data-key="meta_banner_desc" class="text-[9.5px] text-slate-500 font-medium mt-0.5">Conçu par Yougma Thierry Joël (Président Fondateur &amp; Directeur Général) • Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025 du 11/07/2025) • Burkina Faso.</p>
+                        <h2 data-key="meta_banner_title" class="font-black text-premiumDark text-xs sm:text-[13px] uppercase tracking-tight">Manuel de Référence — Application Nexus Wallet &amp; Infrastructure Nexus Core Layer-1</h2>
+                        <p data-key="meta_banner_desc" class="text-[9.5px] text-slate-500 font-medium mt-0.5">Édité par Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025 du 11/07/2025) • Siège : Bobo-Dioulasso Secteur 20 &amp; BP 131 Koupéla, Burkina Faso.</p>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 self-start xl:self-auto shrink-0 max-w-full">
-                    <span class="bg-slate-900 text-white font-mono text-[9px] font-bold px-2.5 py-1 rounded-md">Chain ID: 9012 (0x2334)</span>
-                    <span class="bg-amber-50 text-amber-900 font-mono text-[9px] font-black px-2.5 py-1 rounded-md border border-amber-300">1 ₳ = 1 000 000 microA = 1 XOF</span>
+                    <span class="bg-slate-900 text-white font-mono text-[9px] font-bold px-2.5 py-1 rounded-md">Chain ID: 9012</span>
+                    <span class="bg-amber-50 text-amber-900 font-mono text-[9px] font-black px-2.5 py-1 rounded-md border border-amber-300">1 ₳ = 1 000 000 microA = 1 FCFA</span>
                 </div>
             </div>
 
-            <div class="dev-code-block">
-                <div class="dev-code-header">
-                    <span class="text-[9.5px] font-bold text-indGold uppercase tracking-wider"><i class="fa-solid fa-code mr-1"></i> Structures Réelles du Nœud Validateur &amp; Transactions Nexus Core L1</span>
-                    <span class="text-[8.5px] font-mono text-slate-400">Mainnet #9012 • Base58 • secp256k1 • BigInt microA</span>
+            <!-- NOTE DE RENVOI SOBRE VERS API.HTML -->
+            <div class="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[10px] text-sky-900">
+                <div class="flex items-start sm:items-center gap-2.5">
+                    <i class="fa-solid fa-circle-info text-indAccent text-sm mt-0.5 sm:mt-0 shrink-0"></i>
+                    <p data-key="api_redirect_note" class="leading-relaxed">
+                        <strong>Note développeurs :</strong> Cette page est exclusivement consacrée au fonctionnement de l'application <strong>Nexus Wallet</strong> et à l'architecture de la blockchain <strong>Nexus Core Layer-1</strong>. Pour les spécifications techniques des méthodes JSON-RPC, payloads et endpoints REST, veuillez consulter la page dédiée <a href="api.html" class="font-extrabold underline text-indAccent hover:text-premiumDark">api.html</a>.
+                    </p>
                 </div>
-                <div class="dev-code-body">
-<pre><code>// Constantes réelles du nœud Nexus Core L1
-const HTTP_PORT = process.env.HTTP_PORT || 9545;
-const CHAIN_ID = 9012;
-const COIN_SYMBOL = '₳';
-const DECIMALS = 6;
-const ONE_A_IN_MICRO = 1_000_000n;
-const BLOCK_TIME_MS = 2000;
-const MAX_MEMPOOL_SIZE = 50000;
+                <a href="api.html" data-key="btn_go_api" class="bg-indAccent hover:bg-sky-600 text-white font-bold text-[9px] uppercase tracking-wider px-3 py-1.5 rounded-lg shrink-0 text-center transition-colors">Ouvrir API.html</a>
+            </div>
 
-// Structure d'un bloc forgé par le validateur PoA
-interface NexusBlock {
-  index: number;
-  hash: string;          // Base58(SHA256(index + previousHash + timestamp + merkleRoot + validator))
-  previousHash: string | null;
-  timestamp: number;     // secondes Unix (Math.floor(Date.now() / 1000))
-  validator: string;
-  transactions: NexusTransaction[];
-  merkleRoot: string;    // 'genesis' pour le bloc 0, sinon racine Base58 SHA-256
-}
-
-// Structure d'une transaction vérifiée par isValidTransaction(tx)
-interface NexusTransaction {
-  type?: 'transfer' | 'deploy_contract' | 'call_contract' | 'migration' | 'cloud_mining_reward';
-  from: string;          // Adresse Base58 dérivée de publicKey ("ADC" + Base58(SHA256(SHA256(pubKey))), 44 chars)
-  to?: string;           // Adresse "ADC..." ou contrat "ADCC..."
-  amountMicro: string | number | bigint;
-  feeMicro?: string | number | bigint;
-  nonce: number;
-  publicKey: string;     // Clé publique hex secp256k1
-  hash: string;          // Base58(SHA256(JSON.stringify(txData)))
-  signature: string;     // Signature DER hex de SHA256(tx.hash) avec la clé privée secp256k1
-}</code></pre>
+            <!-- CARTES RÉSUMÉES DE L'ARCHITECTURE -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="bg-white border border-indBorder rounded-xl p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="w-6 h-6 rounded-md bg-sky-50 text-indAccent flex items-center justify-center text-xs"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                        <h3 data-key="card1_title" class="font-black text-premiumDark text-[11px] uppercase tracking-tight">Nexus Wallet (Mobile)</h3>
+                    </div>
+                    <p data-key="card1_desc" class="text-slate-600 text-[10px] leading-relaxed">Portefeuille non-custodial connecté en direct à Nexus Core Layer-1. Vos clés privées restent chiffrées localement sur votre appareil et ne sont jamais exposées.</p>
+                </div>
+                <div class="bg-white border border-indBorder rounded-xl p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="w-6 h-6 rounded-md bg-amber-50 text-indGold flex items-center justify-center text-xs"><i class="fa-solid fa-cubes"></i></span>
+                        <h3 data-key="card2_title" class="font-black text-premiumDark text-[11px] uppercase tracking-tight">Nexus Core Layer-1</h3>
+                    </div>
+                    <p data-key="card2_desc" class="text-slate-600 text-[10px] leading-relaxed">Blockchain propriétaire souveraine opérant en consensus Proof-of-Authority (PoA), blocs de 2 secondes, adresses Base58 <code>ADC...</code> et contrats intelligents <code>ADCC...</code>.</p>
+                </div>
+                <div class="bg-white border border-indBorder rounded-xl p-3.5 shadow-sm">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="w-6 h-6 rounded-md bg-emerald-50 text-indSuccess flex items-center justify-center text-xs"><i class="fa-solid fa-scale-balanced"></i></span>
+                        <h3 data-key="card3_title" class="font-black text-premiumDark text-[11px] uppercase tracking-tight">Parité &amp; Conformité KYC</h3>
+                    </div>
+                    <p data-key="card3_desc" class="text-slate-600 text-[10px] leading-relaxed">Monnaie native <strong>₳ (AG-COIN)</strong> à parité fixe <code>1 ₳ = 1 FCFA</code>. Accès libre pour les petits montants et vérification KYC obligatoire pour les transactions de forte valeur.</p>
                 </div>
             </div>
 
+            <!-- CONTENEUR DES 20 CHAPITRES -->
             <div id="articlesContainer" class="space-y-6">
             </div>
         </main>
     </div>
 
+    <!-- PIED DE PAGE -->
     <footer class="bg-premiumDark border-t border-slate-800 mt-auto pt-8 pb-6">
         <div class="max-w-[98rem] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col items-center text-center relative z-10">
             <div class="flex flex-col items-center justify-center gap-2 mb-4">
                 <img src="https://i.imgur.com/Tc7Jzx3.jpeg" alt="Logo Atlas &amp; Duc" class="h-12 w-12 rounded-full border-2 border-indGold/60 shadow-lg object-cover">
                 <div class="flex flex-col items-center justify-center">
                     <h4 class="text-white font-black text-xs sm:text-sm tracking-widest uppercase leading-none mb-1">Atlas &amp; Duc Corporation</h4>
-                    <span data-key="footer_infra" class="text-indGold text-[8.5px] font-bold tracking-[0.18em] uppercase">Blockchain Propriétaire Layer-1 Nexus Core • Monnaie Native ₳ (1:1 XOF)</span>
+                    <span data-key="footer_infra" class="text-indGold text-[8.5px] font-bold tracking-[0.18em] uppercase">Nexus Wallet &amp; Blockchain Propriétaire Layer-1 Nexus Core • 1 ₳ = 1 XOF</span>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-[10px] font-bold text-slate-400 w-full mb-4">
                 <a href="NexusScan.html" data-key="nav_home" class="hover:text-indAccent transition-colors flex items-center justify-center gap-1"><i class="fa-solid fa-house"></i> Accueil</a>
-                <a href="documentation.html" data-key="nav_doc" class="text-indAccent transition-colors flex items-center justify-center gap-1"><i class="fa-solid fa-book-open"></i> Documentation</a>
+                <a href="documentation.html" data-key="nav_doc" class="text-indAccent transition-colors flex items-center justify-center gap-1"><i class="fa-solid fa-book-open"></i> Documentation Wallet</a>
                 <a href="api.html" data-key="nav_api" class="hover:text-indAccent transition-colors flex items-center justify-center gap-1"><i class="fa-solid fa-server"></i> API RPC</a>
                 <a href="support.html" data-key="nav_support" class="hover:text-indAccent transition-colors flex items-center justify-center gap-1"><i class="fa-solid fa-headset"></i> Support B2B</a>
                 <a href="privacy.html" data-key="nav_privacy" class="hover:text-indAccent transition-colors flex items-center justify-center gap-1"><i class="fa-solid fa-shield-halved"></i> Confidentialité</a>
@@ -301,9 +302,9 @@ interface NexusTransaction {
             <div class="flex flex-col items-center justify-center border-t border-slate-800/80 w-full pt-3.5 max-w-lg">
                 <div class="flex items-center justify-center gap-1.5 mb-1.5 bg-slate-900/80 px-3 py-0.5 rounded-full border border-slate-800">
                     <div class="w-1.5 h-1.5 rounded-full bg-indSuccess live-pulse"></div>
-                    <p data-key="footer_status" class="text-[8.5px] text-slate-300 font-bold uppercase tracking-widest">Documentation Synchronisée • Consensus PoA Mainnet #9012</p>
+                    <p data-key="footer_status" class="text-[8.5px] text-slate-300 font-bold uppercase tracking-widest">Documentation Synchronisée • Mainnet #9012</p>
                 </div>
-                <p data-key="footer_copy" class="text-[8.5px] text-slate-500 font-bold tracking-wider">&copy; 2026 Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025). Koupéla &amp; Bobo-Dioulasso, Burkina Faso.</p>
+                <p data-key="footer_copy" class="text-[8.5px] text-slate-500 font-bold tracking-wider">&copy; 2026 Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025). Bobo-Dioulasso &amp; Koupéla, Burkina Faso.</p>
             </div>
         </div>
     </footer>
@@ -328,903 +329,821 @@ interface NexusTransaction {
         const uiStrings = {
             fr: {
                 nav_home: "<i class='fa-solid fa-house mr-1'></i> Accueil",
-                nav_doc: "<i class='fa-solid fa-book-open mr-1'></i> Documentation",
+                nav_doc: "<i class='fa-solid fa-book-open mr-1'></i> Documentation Wallet",
                 nav_api: "<i class='fa-solid fa-server mr-1'></i> API RPC",
                 nav_support: "<i class='fa-solid fa-headset mr-1'></i> Support B2B",
                 nav_privacy: "<i class='fa-solid fa-shield-halved mr-1'></i> Confidentialité",
                 nav_cgu: "<i class='fa-solid fa-gavel mr-1'></i> Wallet CGU",
                 btn_print: "Imprimer / PDF",
-                btn_rpc_portal: "Portail Technique API RPC",
-                hero_tag: "Documentation & Livre Blanc • 20 Chapitres • Nexus Core L1 & Nexus Wallet",
-                hero_title: "DOCUMENTATION & LIVRE BLANC <span class='text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold'>NEXUS CORE L1</span>",
-                hero_subtitle: "Spécification technique de la blockchain propriétaire <strong>Nexus Core</strong> (<code>CHAIN_ID = 9012</code>, port RPC <code>9545</code>, consensus <strong>PoA</strong>, blocs de <code>2 000 ms</code>, mempool plafonnée à <code>50 000</code> tx, adresses Base58 <code>ADC...</code> et contrats <code>ADCC...</code>, signatures <strong>ECDSA secp256k1</strong>), de la monnaie native <strong>₳</strong> (<code>1 ₳ = 1 XOF</code>, <code>6</code> décimales en <code>microA</code> avec <code>1 ₳ = 1 000 000 microA</code>, offre totale déclarée de <code>100 000 000 000</code>) et de l'écosystème <strong>Nexus Wallet Pro</strong> opéré par <strong>Atlas &amp; Duc Corporation</strong>.",
-                stat1_label: "Monnaie Native & Peg",
-                stat2_label: "Offre Totale Déclarée",
-                stat3_label: "Consensus & Cadence",
-                stat4_label: "Chain ID & Port RPC",
+                btn_rpc_portal: "Documentation API RPC",
+                btn_go_api: "Ouvrir API.html",
+                hero_tag: "Guide Utilisateur & Spécification Complète • 20 Chapitres • Nexus Wallet & Nexus Core L1",
+                hero_title: "DOCUMENTATION OFFICIELLE <span class='text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold'>NEXUS WALLET</span>",
+                hero_subtitle: "Manuel complet d'utilisation, d'architecture de sécurité et de fonctionnement de l'application non-custodiale <strong>Nexus Wallet</strong> opérée par <strong>Atlas &amp; Duc Corporation</strong>, propulsée par la blockchain propriétaire <strong>Nexus Core Layer-1</strong> (<code>Chain ID 9012</code>, consensus <strong>PoA</strong>, blocs de <code>2 000 ms</code>, adresses Base58 <code>ADC...</code>, signatures <strong>ECDSA secp256k1</strong>) et sa monnaie native <strong>AG-COIN (₳)</strong> à parité fixe <code>1 ₳ = 1 FCFA (XOF)</code>.",
+                stat1_label: "Modèle de Garde",
+                stat2_label: "Monnaie Native & Peg",
+                stat3_label: "Offre Totale Genesis",
+                stat4_label: "Blockchain & Cadence",
                 stat5_label: "Volume Documentaire",
-                sidebar_version: "Documentation L1 • 20 Chapitres",
+                sidebar_version: "Manuel Officiel • 20 Chapitres",
                 sidebar_title_sections: "Sommaire des 20 Chapitres",
-                meta_banner_title: "Documentation & Spécification Réelle — Nexus Core Layer-1 & Nexus Wallet",
-                meta_banner_desc: "Conçu par Yougma Thierry Joël (Président Fondateur & Directeur Général) • Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025 du 11/07/2025) • Burkina Faso.",
-                footer_infra: "Blockchain Propriétaire Layer-1 Nexus Core • Monnaie Native ₳ (1:1 XOF)",
-                footer_status: "Documentation Synchronisée • Consensus PoA Mainnet #9012",
-                footer_copy: "© 2026 Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025). Koupéla & Bobo-Dioulasso, Burkina Faso.",
-                search_placeholder: "Rechercher (ex: PoA, Base58, microA, Wallet)...",
-                tech_clause_label: "Spécification Réelle Nexus Core L1 :",
+                meta_banner_title: "Manuel de Référence — Application Nexus Wallet & Infrastructure Nexus Core Layer-1",
+                meta_banner_desc: "Édité par Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025 du 11/07/2025) • Siège : Bobo-Dioulasso Secteur 20 & BP 131 Koupéla, Burkina Faso.",
+                api_redirect_note: "<strong>Note développeurs :</strong> Cette page est exclusivement consacrée au fonctionnement de l'application <strong>Nexus Wallet</strong> et à l'architecture de la blockchain <strong>Nexus Core Layer-1</strong>. Pour les spécifications techniques des méthodes JSON-RPC, payloads et endpoints REST, veuillez consulter la page dédiée <a href='api.html' class='font-extrabold underline text-indAccent hover:text-premiumDark'>api.html</a>.",
+                card1_title: "Nexus Wallet (Mobile)",
+                card1_desc: "Portefeuille non-custodial connecté en direct à Nexus Core Layer-1. Vos clés privées restent chiffrées localement sur votre appareil et ne sont jamais exposées.",
+                card2_title: "Nexus Core Layer-1",
+                card2_desc: "Blockchain propriétaire souveraine opérant en consensus Proof-of-Authority (PoA), blocs de 2 secondes, adresses Base58 <code>ADC...</code> et contrats intelligents <code>ADCC...</code>.",
+                card3_title: "Parité & Conformité KYC",
+                card3_desc: "Monnaie native <strong>₳ (AG-COIN)</strong> à parité fixe <code>1 ₳ = 1 FCFA</code>. Accès libre pour les petits montants et vérification KYC obligatoire pour les transactions de forte valeur.",
+                footer_infra: "Nexus Wallet & Blockchain Propriétaire Layer-1 Nexus Core • 1 ₳ = 1 XOF",
+                footer_status: "Documentation Synchronisée • Mainnet #9012",
+                footer_copy: "© 2026 Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025). Bobo-Dioulasso & Koupéla, Burkina Faso.",
+                search_placeholder: "Rechercher (ex: KYC, Base58, 12 mots, NFC)...",
+                tech_clause_label: "Synthèse Technique Nexus Wallet :",
                 chars_unit: "caractères",
                 words_unit: "mots",
                 section_headers: [
-                    "Section I — Identité Souveraine, Gouvernance et Périmètre du Réseau",
-                    "Section II — Modèle Cryptographique Réel (secp256k1, SHA-256 & Base58)",
-                    "Section III — Registre d'État NexusLedgerState et Persistance Atomique",
-                    "Section IV — Monnaie Native ₳, Parité 1:1 XOF et Précision microA (6 Décimales)",
-                    "Section V — Consensus Proof-of-Authority (PoA), Cadence 2000 ms et Mempool",
-                    "Section VI — Validation des Transactions, Nonces et Sécurité d'Exécution",
-                    "Section VII — Smart Contracts JavaScript (isolated-vm / vm, 50 ms) et Contrats ADCC",
-                    "Section VIII — Méthodes JSON-RPC (nexus_* & eth_*), Routes REST et Serveur P2P",
-                    "Section IX — Écosystème Nexus Wallet Pro, Cloud Mining & Alertes FCM",
-                    "Section X — Opération Industrielle, Résilience et Conformité Régionale"
+                    "Section I — Présentation Générale & Expérience Utilisateur",
+                    "Section II — Fonctionnement Technique & Sécurité Cryptographique",
+                    "Section III — Interaction avec la Blockchain Nexus Core Layer-1",
+                    "Section IV — Bonnes Pratiques, Souveraineté & Conformité"
                 ],
-                matrix_headers: ["Paramètre", "Valeur / Implémentation Réelle", "Mécanisme Technique", "Portée dans l'Écosystème"]
+                matrix_headers: ["Composant / Règle", "Spécification", "Comportement dans Nexus Wallet", "Impact Utilisateur"]
             },
             en: {
                 nav_home: "<i class='fa-solid fa-house mr-1'></i> Home",
-                nav_doc: "<i class='fa-solid fa-book-open mr-1'></i> Documentation",
+                nav_doc: "<i class='fa-solid fa-book-open mr-1'></i> Wallet Docs",
                 nav_api: "<i class='fa-solid fa-server mr-1'></i> API RPC",
                 nav_support: "<i class='fa-solid fa-headset mr-1'></i> Support B2B",
                 nav_privacy: "<i class='fa-solid fa-shield-halved mr-1'></i> Privacy Policy",
                 nav_cgu: "<i class='fa-solid fa-gavel mr-1'></i> Wallet T&C",
                 btn_print: "Print / PDF",
-                btn_rpc_portal: "Technical RPC API Portal",
-                hero_tag: "Documentation & White Paper • 20 Chapters • Nexus Core L1 & Nexus Wallet",
-                hero_title: "DOCUMENTATION & WHITE PAPER <span class='text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold'>NEXUS CORE L1</span>",
-                hero_subtitle: "Technical specification of the proprietary <strong>Nexus Core</strong> blockchain (<code>CHAIN_ID = 9012</code>, RPC port <code>9545</code>, <strong>PoA</strong> consensus, <code>2,000 ms</code> blocks, <code>50,000</code> tx mempool cap, Base58 <code>ADC...</code> addresses and <code>ADCC...</code> contracts, <strong>ECDSA secp256k1</strong> signatures), the native coin <strong>₳</strong> (<code>1 ₳ = 1 XOF</code>, <code>6</code> decimals in <code>microA</code> with <code>1 ₳ = 1,000,000 microA</code>, declared total supply of <code>100,000,000,000</code>), and the <strong>Nexus Wallet Pro</strong> ecosystem operated by <strong>Atlas &amp; Duc Corporation</strong>.",
-                stat1_label: "Native Coin & Peg",
-                stat2_label: "Declared Total Supply",
-                stat3_label: "Consensus & Cadence",
-                stat4_label: "Chain ID & RPC Port",
+                btn_rpc_portal: "RPC API Documentation",
+                btn_go_api: "Open API.html",
+                hero_tag: "User Guide & Full Specification • 20 Chapters • Nexus Wallet & Nexus Core L1",
+                hero_title: "OFFICIAL DOCUMENTATION <span class='text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold'>NEXUS WALLET</span>",
+                hero_subtitle: "Complete user manual, security architecture, and operational guide for the non-custodial <strong>Nexus Wallet</strong> application operated by <strong>Atlas &amp; Duc Corporation</strong>, powered by the proprietary <strong>Nexus Core Layer-1</strong> blockchain (<code>Chain ID 9012</code>, <strong>PoA</strong> consensus, <code>2,000 ms</code> blocks, Base58 <code>ADC...</code> addresses, <strong>ECDSA secp256k1</strong> signatures) and its native coin <strong>AG-COIN (₳)</strong> pegged at <code>1 ₳ = 1 FCFA (XOF)</code>.",
+                stat1_label: "Custody Model",
+                stat2_label: "Native Coin & Peg",
+                stat3_label: "Genesis Total Supply",
+                stat4_label: "Blockchain & Cadence",
                 stat5_label: "Documentation Volume",
-                sidebar_version: "L1 Documentation • 20 Chapters",
+                sidebar_version: "Official Manual • 20 Chapters",
                 sidebar_title_sections: "Table of Contents (20 Chapters)",
-                meta_banner_title: "Actual Documentation & Specification — Nexus Core Layer-1 & Nexus Wallet",
-                meta_banner_desc: "Authored by Yougma Thierry Joël (President Founder & CEO) • Atlas & Duc Corporation (Receipt N° PHUE-3539/2025 of 07/11/2025) • Burkina Faso.",
-                footer_infra: "Proprietary Layer-1 Blockchain Nexus Core • Native Coin ₳ (1:1 XOF)",
-                footer_status: "Synchronized Documentation • PoA Consensus Mainnet #9012",
-                footer_copy: "© 2026 Atlas & Duc Corporation (Receipt N° PHUE-3539/2025). Koupéla & Bobo-Dioulasso, Burkina Faso.",
-                search_placeholder: "Search (e.g., PoA, Base58, microA, Wallet)...",
-                tech_clause_label: "Actual Nexus Core L1 Specification:",
+                meta_banner_title: "Reference Manual — Nexus Wallet Application & Nexus Core Layer-1 Infrastructure",
+                meta_banner_desc: "Published by Atlas & Duc Corporation (Receipt N° PHUE-3539/2025 of 07/11/2025) • HQ: Bobo-Dioulasso Sector 20 & BP 131 Koupéla, Burkina Faso.",
+                api_redirect_note: "<strong>Developer note:</strong> This page is exclusively dedicated to the <strong>Nexus Wallet</strong> application and the <strong>Nexus Core Layer-1</strong> blockchain architecture. For JSON-RPC methods, payloads, and REST endpoint specs, please visit <a href='api.html' class='font-extrabold underline text-indAccent hover:text-premiumDark'>api.html</a>.",
+                card1_title: "Nexus Wallet (Mobile)",
+                card1_desc: "Non-custodial wallet directly connected to Nexus Core Layer-1. Your private keys remain locally encrypted on your device and are never exposed.",
+                card2_title: "Nexus Core Layer-1",
+                card2_desc: "Sovereign proprietary blockchain running Proof-of-Authority (PoA) consensus, 2-second blocks, Base58 <code>ADC...</code> addresses, and <code>ADCC...</code> smart contracts.",
+                card3_title: "Parity & KYC Compliance",
+                card3_desc: "Native coin <strong>₳ (AG-COIN)</strong> pegged at <code>1 ₳ = 1 FCFA</code>. Frictionless access for small amounts and mandatory KYC verification for high-value transactions.",
+                footer_infra: "Nexus Wallet & Proprietary Layer-1 Blockchain Nexus Core • 1 ₳ = 1 XOF",
+                footer_status: "Synchronized Documentation • Mainnet #9012",
+                footer_copy: "© 2026 Atlas & Duc Corporation (Receipt N° PHUE-3539/2025). Bobo-Dioulasso & Koupéla, Burkina Faso.",
+                search_placeholder: "Search (e.g., KYC, Base58, 12 words, NFC)...",
+                tech_clause_label: "Nexus Wallet Technical Summary:",
                 chars_unit: "characters",
                 words_unit: "words",
                 section_headers: [
-                    "Section I — Sovereign Identity, Governance, and Network Scope",
-                    "Section II — Actual Cryptographic Model (secp256k1, SHA-256 & Base58)",
-                    "Section III — NexusLedgerState Registry and Atomic Persistence",
-                    "Section IV — Native Coin ₳, 1:1 XOF Parity, and microA Precision (6 Decimals)",
-                    "Section V — Proof-of-Authority (PoA) Consensus, 2,000 ms Cadence, and Mempool",
-                    "Section VI — Transaction Validation, Nonces, and Execution Security",
-                    "Section VII — JavaScript Smart Contracts (isolated-vm / vm, 50 ms) and ADCC Contracts",
-                    "Section VIII — JSON-RPC Methods (nexus_* & eth_*), REST Routes, and P2P Server",
-                    "Section IX — Nexus Wallet Pro Ecosystem, Cloud Mining & FCM Alerts",
-                    "Section X — Industrial Operations, Resilience, and Regional Alignment"
+                    "Section I — General Overview & User Experience",
+                    "Section II — Technical Operation & Cryptographic Security",
+                    "Section III — Interaction with the Nexus Core Layer-1 Blockchain",
+                    "Section IV — Best Practices, Sovereignty & Compliance"
                 ],
-                matrix_headers: ["Parameter", "Actual Value / Implementation", "Technical Mechanism", "Role in the Ecosystem"]
+                matrix_headers: ["Component / Rule", "Specification", "Behavior in Nexus Wallet", "User Impact"]
             }
         };
 
-        const baseChapters = [
+        const allChapters = [
             {
-                id: "vision",
-                num: "01",
-                icon: "fa-building-columns",
-                color: "text-indAccent bg-indAccent/10",
-                domainCode: "DOC-NEX-01",
+                id: "ch-01", num: "01", icon: "fa-wallet", color: "text-indAccent bg-indAccent/10", domainCode: "NW-DOC-01",
                 fr: {
-                    short: "1. Nexus Core : Blockchain Souveraine",
-                    title: "Chapitre 1 — Nexus Core : Blockchain Propriétaire Layer-1 d'Atlas & Duc Corporation",
-                    badge: "Blockchain Propriétaire",
-                    core: "Nexus Core est une blockchain propriétaire de couche 1 (Layer-1) développée par Atlas & Duc Corporation (anciennement Atlas Groupe International, récépissé N° PHUE-3539/2025 du 11 juillet 2025), sous la direction de son Président Fondateur Yougma Thierry Joël, au Burkina Faso. Elle fonctionne avec son propre registre d'état (NexusLedgerState), son propre identifiant de chaîne (CHAIN_ID = 9012), sa propre monnaie native (₳) et son propre réseau pair-à-pair (P2PServer).",
-                    cryptoFocus: "Identité cryptographique propre basée sur la courbe elliptique secp256k1, le double hachage SHA-256 et l'encodage Base58 avec préfixe ADC pour les comptes.",
-                    operationalFocus: "Conçue pour alimenter les applications de l'écosystème (Nexus Wallet Pro, NexusScan, solutions financières et services numériques) avec un temps de bloc de 2 000 ms.",
-                    legalFocus: "Déployée et opérée sous la gouvernance d'Atlas & Duc Corporation au Burkina Faso (Bobo-Dioulasso, Koupéla, Houndé, Pâ).",
-                    tech: "CHAIN_ID : 9012 | COIN_SYMBOL : ₳ | HTTP_PORT : 9545 | BLOCK_TIME_MS : 2000.",
+                    short: "1. Présentation de Nexus Wallet",
+                    title: "Chapitre 1 — Présentation Générale de l'Application Nexus Wallet",
+                    badge: "Vue d'Ensemble",
+                    core: "Nexus Wallet est l'application officielle de portefeuille numérique non-custodial développée et éditée par Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025). Elle offre aux particuliers, commerçants et entreprises un accès direct, souverain et instantané à la blockchain propriétaire Nexus Core Layer-1 sans intermédiaire bancaire traditionnel.",
+                    cryptoFocus: "Contrairement aux portefeuilles hébergés sur des serveurs centralisés, Nexus Wallet génère et stocke les clés cryptographiques directement sur l'appareil de l'utilisateur. Personne — pas même Atlas & Duc Corporation — ne peut accéder à vos fonds ni signer une transaction à votre place.",
+                    l1Focus: "L'application est nativement synchronisée avec le Mainnet Nexus Core (Chain ID 9012), assurant un affichage en temps réel des soldes en AG-COIN (₳), de leur équivalent en FCFA (XOF) et de l'historique immuable des opérations.",
+                    bestPractice: "Conservez toujours l'application à jour depuis les canaux officiels et sauvegardez immédiatement votre phrase de récupération dès la première ouverture.",
+                    tech: "Modèle : Non-Custodial | Éditeur : Atlas & Duc Corporation | Réseau : Nexus Core Mainnet #9012.",
                     rows: [
-                        ["Identifiant chaîne", "CHAIN_ID = 9012 (0x2334)", "Vérifié par eth_chainId et nexus_chainId", "Isolation réseau Mainnet"],
-                        ["Monnaie native", "₳ (6 décimales, 1 000 000 microA)", "Arithmétique BigInt dans le registre", "Unité de compte Nexus Wallet"],
-                        ["Cadence de forge", "2 000 ms (setInterval)", "forgeBlock() quand la mempool est non vide", "Confirmation rapide des blocs"],
-                        ["Mempool max", "50 000 transactions", "Vérification avant ajout dans nexus_sendRawTransaction", "Protection contre la saturation"]
+                        ["Nature", "Portefeuille Non-Custodial", "Clés privées stockées localement", "Contrôle total des fonds"],
+                        ["Blockchain", "Nexus Core Layer-1", "Connexion directe au Mainnet #9012", "Transactions immuables"],
+                        ["Monnaie principale", "AG-COIN (₳)", "Parité fixe 1 ₳ = 1 FCFA (XOF)", "Lisibilité monétaire immédiate"],
+                        ["Public cible", "Particuliers, Marchands & B2B", "Interface bilingue FR / EN", "Accessibilité universelle"]
                     ]
                 },
                 en: {
-                    short: "1. Nexus Core: Sovereign Blockchain",
-                    title: "Chapter 1 — Nexus Core: Proprietary Layer-1 Blockchain of Atlas & Duc Corporation",
-                    badge: "Proprietary Blockchain",
-                    core: "Nexus Core is a proprietary Layer-1 blockchain engineered by Atlas & Duc Corporation (formerly Atlas Groupe International, receipt N° PHUE-3539/2025 of July 11, 2025), led by President Founder Yougma Thierry Joël in Burkina Faso. It operates its own state ledger (NexusLedgerState), chain identifier (CHAIN_ID = 9012), native coin (₳), and peer-to-peer server (P2PServer).",
-                    cryptoFocus: "Proprietary cryptographic identity built on the secp256k1 elliptic curve, double SHA-256 hashing, and Base58 encoding with the ADC account prefix.",
-                    operationalFocus: "Engineered to power ecosystem applications (Nexus Wallet Pro, NexusScan, financial platforms, and digital services) with a 2,000 ms block interval.",
-                    legalFocus: "Deployed and operated under Atlas & Duc Corporation in Burkina Faso (Bobo-Dioulasso, Koupéla, Houndé, Pâ).",
-                    tech: "CHAIN_ID: 9012 | COIN_SYMBOL: ₳ | HTTP_PORT: 9545 | BLOCK_TIME_MS: 2000.",
+                    short: "1. Introduction to Nexus Wallet",
+                    title: "Chapter 1 — General Overview of the Nexus Wallet Application",
+                    badge: "Overview",
+                    core: "Nexus Wallet is the official non-custodial digital wallet developed and published by Atlas & Duc Corporation (Receipt N° PHUE-3539/2025). It provides individuals, merchants, and businesses with direct, sovereign, and instant access to the proprietary Nexus Core Layer-1 blockchain without traditional banking intermediaries.",
+                    cryptoFocus: "Unlike custodial wallets hosted on centralized servers, Nexus Wallet generates and stores cryptographic keys directly on the user's device. No one—not even Atlas & Duc Corporation—can access your funds or sign a transaction on your behalf.",
+                    l1Focus: "The application is natively synchronized with the Nexus Core Mainnet (Chain ID 9012), delivering real-time balances in AG-COIN (₳), their FCFA (XOF) equivalent, and immutable transaction history.",
+                    bestPractice: "Always keep the app updated from official channels and immediately back up your recovery phrase upon first launch.",
+                    tech: "Model: Non-Custodial | Publisher: Atlas & Duc Corporation | Network: Nexus Core Mainnet #9012.",
                     rows: [
-                        ["Chain identifier", "CHAIN_ID = 9012 (0x2334)", "Returned by eth_chainId and nexus_chainId", "Mainnet network isolation"],
-                        ["Native coin", "₳ (6 decimals, 1,000,000 microA)", "BigInt arithmetic inside the ledger", "Nexus Wallet unit of account"],
-                        ["Block cadence", "2,000 ms (setInterval)", "forgeBlock() when mempool has transactions", "Fast block production"],
-                        ["Max mempool", "50,000 transactions", "Checked in nexus_sendRawTransaction", "Mempool overflow guard"]
+                        ["Nature", "Non-Custodial Wallet", "Private keys stored locally", "Full user ownership"],
+                        ["Blockchain", "Nexus Core Layer-1", "Direct Mainnet #9012 link", "Immutable transactions"],
+                        ["Primary coin", "AG-COIN (₳)", "Fixed 1 ₳ = 1 FCFA (XOF) parity", "Clear fiat valuation"],
+                        ["Audience", "Individuals, Merchants & B2B", "Bilingual FR / EN interface", "Universal accessibility"]
                     ]
                 }
             },
             {
-                id: "params",
-                num: "02",
-                icon: "fa-coins",
-                color: "text-indGold bg-amber-500/10",
-                domainCode: "DOC-NEX-02",
+                id: "ch-02", num: "02", icon: "fa-cubes", color: "text-indGold bg-amber-500/10", domainCode: "NW-DOC-02",
                 fr: {
-                    short: "2. Monnaie Native ₳ & Parité XOF",
-                    title: "Chapitre 2 — Monnaie Native ₳, Parité 1 ₳ = 1 XOF et Unité Atomique microA",
-                    badge: "1 ₳ = 1 XOF • microA",
-                    core: "La monnaie native de Nexus Core est représentée par le symbole « ₳ », avec DECIMALS = 6 et ONE_A_IN_MICRO = 1_000_000n. Un « ₳ » équivaut à 1 000 000 de microA et s'inscrit dans une parité de référence 1 ₳ = 1 XOF (FCFA), avec un affichage de cotation sur /api/price (price_xof: 1.00, price_usd: 0.0016) et une offre totale déclarée de 100 000 000 000 sur /api/total-supply.",
-                    cryptoFocus: "Les soldes dans NexusLedgerState.balances sont stockés en BigInt de microA, évitant les erreurs d'arrondi liées aux nombres flottants.",
-                    operationalFocus: "La méthode formatToNexus(microAmount) formate tout montant en microA vers une chaîne décimale à 6 chiffres suivie de « ₳ ».",
-                    legalFocus: "La méthode nexus_getBalance retourne simultanément microA, formatted (en ₳) et parityXOF (en FCFA).",
-                    tech: "DECIMALS : 6 | ONE_A_IN_MICRO : 1_000_000n | /api/total-supply : 100000000000.",
+                    short: "2. La Blockchain Nexus Core Layer-1",
+                    title: "Chapitre 2 — Architecture de la Blockchain Propriétaire Nexus Core Layer-1",
+                    badge: "Layer-1 Souverain",
+                    core: "Nexus Core est une blockchain propriétaire de première couche (Layer-1) conçue intégralement par Atlas & Duc Corporation pour répondre aux exigences de rapidité, de souveraineté numérique et de fiabilité économique en Afrique de l'Ouest et à l'international.",
+                    cryptoFocus: "Elle s'appuie sur un registre d'état dédié (NexusLedgerState) utilisant la courbe elliptique secp256k1, le double hachage SHA-256 et l'encodage Base58, garantissant l'intégrité mathématique de chaque bloc et de chaque transaction.",
+                    l1Focus: "Les blocs sont produits toutes les 2 000 ms (2 secondes) selon un consensus Proof-of-Authority (PoA), permettant une finalité rapide des paiements effectués depuis Nexus Wallet sans congestion ni frais prohibitifs.",
+                    bestPractice: "Vérifiez toujours que le badge réseau indique « Mainnet #9012 » dans votre application avant de valider des transferts de valeur importante.",
+                    tech: "Consensus : PoA | Cadence : 2 000 ms / bloc | Chain ID : 9012 (0x2334) | Mempool : 50 000 tx.",
                     rows: [
-                        ["Décimales natives", "DECIMALS = 6", "1 ₳ = 1 000 000 microA", "Précision au millionième d'₳"],
-                        ["Parité de référence", "1 ₳ = 1 XOF", "Exposée par nexus_getBalance et /api/price", "Lisibilité FCFA / ₳"],
-                        ["Offre totale déclarée", "100 000 000 000", "Servie en text/plain sur /api/total-supply", "Référence d'offre du réseau"],
-                        ["Initialisation Genèse", "genesisConfig.treasury.initialSupplyMicro", "Créditée sur DEX_RESERVE_ADDRESS au bloc 0", "Réserve initiale du registre"]
+                        ["Type de réseau", "Layer-1 Propriétaire", "Registre souverain indépendant", "Aucune dépendance externe"],
+                        ["Consensus", "Proof-of-Authority (PoA)", "Validateurs autorisés Genesis", "Stabilité et zéro gaspillage énergétique"],
+                        ["Temps de bloc", "2 000 ms (2 secondes)", "Confirmation quasi-instantanée", "Fluide pour les paiements quotidiens"],
+                        ["Capacité mempool", "50 000 transactions", "File d'attente sécurisée", "Résistance aux pics d'activité"]
                     ]
                 },
                 en: {
-                    short: "2. Native Coin ₳ & XOF Parity",
-                    title: "Chapter 2 — Native Coin ₳, 1 ₳ = 1 XOF Parity, and Atomic microA Unit",
-                    badge: "1 ₳ = 1 XOF • microA",
-                    core: "Nexus Core's native coin is denoted by '₳', with DECIMALS = 6 and ONE_A_IN_MICRO = 1_000_000n. One '₳' equals 1,000,000 microA and follows a 1 ₳ = 1 XOF (FCFA) parity convention, exposed via /api/price (price_xof: 1.00, price_usd: 0.0016) with a declared total supply of 100,000,000,000 on /api/total-supply.",
-                    cryptoFocus: "Balances in NexusLedgerState.balances are stored as BigInt microA values, preventing floating-point rounding inaccuracies.",
-                    operationalFocus: "formatToNexus(microAmount) renders any microA amount as a 6-decimal string suffixed with '₳'.",
-                    legalFocus: "nexus_getBalance returns microA, formatted (in ₳), and parityXOF (in FCFA) together.",
-                    tech: "DECIMALS: 6 | ONE_A_IN_MICRO: 1_000_000n | /api/total-supply: 100000000000.",
+                    short: "2. Nexus Core Layer-1 Blockchain",
+                    title: "Chapter 2 — Architecture of the Proprietary Nexus Core Layer-1 Blockchain",
+                    badge: "Sovereign Layer-1",
+                    core: "Nexus Core is a proprietary Layer-1 blockchain engineered from the ground up by Atlas & Duc Corporation to meet the speed, digital sovereignty, and economic reliability needs of West Africa and global users.",
+                    cryptoFocus: "It runs on a dedicated state ledger (NexusLedgerState) powered by the secp256k1 elliptic curve, double SHA-256 hashing, and Base58 encoding, ensuring mathematical integrity for every block and transaction.",
+                    l1Focus: "Blocks are produced every 2,000 ms (2 seconds) under Proof-of-Authority (PoA) consensus, enabling rapid payment finality in Nexus Wallet without congestion or prohibitive fees.",
+                    bestPractice: "Always confirm that the network indicator shows 'Mainnet #9012' in your app before authorizing high-value transfers.",
+                    tech: "Consensus: PoA | Block Time: 2,000 ms | Chain ID: 9012 (0x2334) | Mempool: 50,000 tx.",
                     rows: [
-                        ["Native decimals", "DECIMALS = 6", "1 ₳ = 1,000,000 microA", "6-decimal microA precision"],
-                        ["Reference parity", "1 ₳ = 1 XOF", "Exposed by nexus_getBalance and /api/price", "FCFA / ₳ alignment"],
-                        ["Declared total supply", "100,000,000,000", "Served as text/plain on /api/total-supply", "Network supply reference"],
-                        ["Genesis supply", "genesisConfig.treasury.initialSupplyMicro", "Assigned to DEX_RESERVE_ADDRESS at block 0", "Initial ledger treasury"]
+                        ["Network type", "Proprietary Layer-1", "Independent sovereign ledger", "Zero external chain dependency"],
+                        ["Consensus", "Proof-of-Authority (PoA)", "Genesis authorized validators", "High stability & low energy footprint"],
+                        ["Block interval", "2,000 ms (2 seconds)", "Near-instant confirmation", "Smooth everyday payments"],
+                        ["Mempool cap", "50,000 transactions", "Protected transaction queue", "Handles peak demand"]
                     ]
                 }
             },
             {
-                id: "base58",
-                num: "03",
-                icon: "fa-fingerprint",
-                color: "text-amber-600 bg-amber-500/10",
-                domainCode: "DOC-NEX-03",
+                id: "ch-03", num: "03", icon: "fa-coins", color: "text-amber-600 bg-amber-500/10", domainCode: "NW-DOC-03",
                 fr: {
-                    short: "3. Dérivation d'Adresse & Base58",
-                    title: "Chapitre 3 — Dérivation des Adresses ADC, Encodage Base58 et Clés Privées secp256k1",
-                    badge: "Base58 • Préfixe ADC",
-                    core: "Chaque adresse de portefeuille Nexus Core est dérivée d'une clé publique secp256k1 (publicKeyHex) : double hachage SHA-256 sur le tampon de la clé publique, encodage via encodeBase58(hash2), préfixage par « ADC » et normalisation sur 44 caractères avec l'alphabet Base58 (123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz).",
-                    cryptoFocus: "Dans isValidTransaction(tx), le nœud vérifie que tx.from === deriveNexusAddress(tx.publicKey) afin de bloquer toute usurpation d'adresse.",
-                    operationalFocus: "extractRawPrivateKeyHex(keyHex) accepte une clé privée brute de 64 caractères hexadécimaux (avec ou sans préfixe 0x) ou extrait la clé depuis un encodage ASN.1/DER contenant le marqueur 0420.",
-                    legalFocus: "Les portefeuilles Nexus Wallet Pro génèrent et conservent localement les clés secp256k1 utilisées pour signer les transactions.",
-                    tech: "Alphabet : Base58 (58 caractères) | Adresse : 'ADC' + Base58(SHA256(SHA256(pubKey))) (44 chars).",
+                    short: "3. Monnaie AG-COIN (₳) & Parité XOF",
+                    title: "Chapitre 3 — L'AG-COIN (₳), l'Offre Genesis de 100 Milliards et la Parité 1 ₳ = 1 FCFA",
+                    badge: "1 ₳ = 1 XOF",
+                    core: "La monnaie native de Nexus Core et de Nexus Wallet est l'AG-COIN, symbolisée par « ₳ ». Son offre totale a été forgée dès le bloc Genesis à exactement 100 000 000 000 (100 milliards) d'unités fixes, détenues initialement par le portefeuille de trésorerie d'Atlas & Duc Corporation. Aucune unité supplémentaire ne peut être créée.",
+                    cryptoFocus: "En interne, chaque ₳ est divisible en 1 000 000 de sous-unités atomiques appelées microA (6 décimales). Tous les calculs de solde sont effectués en entiers de grande précision (BigInt) pour éliminer toute erreur d'arrondi.",
+                    l1Focus: "Afin d'offrir une stabilité comptable parfaite aux utilisateurs de la zone UEMOA et au-delà, l'AG-COIN respecte la parité fixe officielle : 1 ₳ = 1 FCFA (XOF). Dans Nexus Wallet, chaque montant est affiché avec son équivalent clair.",
+                    bestPractice: "Pour les micro-paiements et frais de réseau, vérifiez le nombre de décimales (jusqu'à 6 chiffres après la virgule) lors de la saisie d'un montant.",
+                    tech: "Symbole : ₳ | Offre fixe : 100 000 000 000 ₳ | Précision : 6 décimales (microA) | Peg : 1 ₳ = 1 XOF.",
                     rows: [
-                        ["Courbe elliptique", "secp256k1 (elliptic)", "Signature et vérification ECDSA", "Authentification des tx"],
-                        ["Dérivation d'adresse", "deriveNexusAddress(publicKeyHex)", "Double SHA-256 -> Base58 -> 'ADC...' (44 chars)", "Contrôle anti-usurpation"],
-                        ["Extraction clé privée", "extractRawPrivateKeyHex(keyHex)", "Hex 64 chars ou marqueur '0420'", "Initialisation trésorerie"],
-                        ["Migration de compte", "nexus_migrateWallet", "Ancienne adresse (SHA256 privKey) -> nouvelle (pubKey)", "Rapatriement des microA"]
+                        ["Offre totale", "100 000 000 000 ₳", "Forgée dans le bloc Genesis", "Zéro inflation arbitraire"],
+                        ["Unité atomique", "1 microA = 0,000001 ₳", "Calcul BigInt sur 6 décimales", "Exactitude comptable absolue"],
+                        ["Parité officielle", "1 ₳ = 1 FCFA (XOF)", "Stabilité de référence", "Aucune volatilité de lecture"],
+                        ["Détention initiale", "Trésorerie Atlas & Duc Corp.", "Distribution contrôlée L1", "Transparence on-chain"]
                     ]
                 },
                 en: {
-                    short: "3. Address Derivation & Base58",
-                    title: "Chapter 3 — ADC Address Derivation, Base58 Encoding, and secp256k1 Private Keys",
-                    badge: "Base58 • ADC Prefix",
-                    core: "Each Nexus Core wallet address is derived from a secp256k1 public key (publicKeyHex): double SHA-256 over the public key buffer, encoded with encodeBase58(hash2), prefixed with 'ADC', and padded/sliced to 44 characters using the Base58 alphabet (123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz).",
-                    cryptoFocus: "In isValidTransaction(tx), the node verifies tx.from === deriveNexusAddress(tx.publicKey) to prevent address spoofing.",
-                    operationalFocus: "extractRawPrivateKeyHex(keyHex) handles 64-char hex private keys (with or without 0x) or extracts the key after the '0420' marker in DER-like hex strings.",
-                    legalFocus: "Nexus Wallet Pro clients generate and hold secp256k1 keys to sign outgoing transactions.",
-                    tech: "Alphabet: Base58 (58 chars) | Address: 'ADC' + Base58(SHA256(SHA256(pubKey))) (44 chars).",
+                    short: "3. AG-COIN (₳) & XOF Parity",
+                    title: "Chapter 3 — AG-COIN (₳), 100 Billion Genesis Supply, and 1 ₳ = 1 FCFA Parity",
+                    badge: "1 ₳ = 1 XOF",
+                    core: "The native coin of Nexus Core and Nexus Wallet is AG-COIN, denoted by '₳'. Its total supply was forged in the Genesis block at exactly 100,000,000,000 (100 billion) fixed units, initially held by Atlas & Duc Corporation's treasury wallet. Not a single extra unit can ever be minted.",
+                    cryptoFocus: "Internally, each ₳ is divisible into 1,000,000 atomic units called microA (6 decimals). All balance calculations use BigInt integer arithmetic to eliminate floating-point rounding errors.",
+                    l1Focus: "To provide complete accounting clarity across West Africa and internationally, AG-COIN maintains an official fixed parity of 1 ₳ = 1 FCFA (XOF), clearly displayed throughout Nexus Wallet.",
+                    bestPractice: "For micro-payments and network fees, double-check decimals (up to 6 digits after the decimal point) when entering amounts.",
+                    tech: "Symbol: ₳ | Fixed Supply: 100,000,000,000 ₳ | Precision: 6 decimals (microA) | Peg: 1 ₳ = 1 XOF.",
                     rows: [
-                        ["Elliptic curve", "secp256k1 (elliptic)", "ECDSA signing and verification", "Transaction authenticity"],
-                        ["Address derivation", "deriveNexusAddress(publicKeyHex)", "Double SHA-256 -> Base58 -> 'ADC...' (44 chars)", "Anti-spoofing check"],
-                        ["Private key parsing", "extractRawPrivateKeyHex(keyHex)", "64-char hex or '0420' marker extraction", "Treasury key loading"],
-                        ["Account migration", "nexus_migrateWallet", "Legacy SHA256(privKey) addr -> secp256k1 addr", "Sweeps microA balance"]
+                        ["Total supply", "100,000,000,000 ₳", "Forged in the Genesis block", "Zero arbitrary inflation"],
+                        ["Atomic unit", "1 microA = 0.000001 ₳", "6-decimal BigInt math", "Exact accounting precision"],
+                        ["Official parity", "1 ₳ = 1 FCFA (XOF)", "Fixed reference rate", "Clear everyday valuation"],
+                        ["Initial reserve", "Atlas & Duc Corp. Treasury", "Controlled L1 distribution", "On-chain transparency"]
                     ]
                 }
             },
             {
-                id: "architecture",
-                num: "04",
-                icon: "fa-memory",
-                color: "text-purple-600 bg-purple-500/10",
-                domainCode: "DOC-NEX-04",
+                id: "ch-04", num: "04", icon: "fa-key", color: "text-blue-600 bg-blue-500/10", domainCode: "NW-DOC-04",
                 fr: {
-                    short: "4. Registre NexusLedgerState & Persistance",
-                    title: "Chapitre 4 — Registre d'État NexusLedgerState, Bloc Genèse et Sauvegarde Atomique",
-                    badge: "État & ledger_mainnet.json",
-                    core: "La classe NexusLedgerState gère en mémoire les soldes (balances: Map<string, bigint>), les nonces (nonces: Map<string, number>), les blocs (blocks: []), la file d'attente (mempool: []), le code des contrats (contractsCode: Map) et l'état des contrats (contractsState: Map).",
-                    cryptoFocus: "Au démarrage, loadState() charge ledger_mainnet.json ou appelle initGenesis() pour créer le bloc 0 (hash Base58 de SHA256('NEXUS_GENESIS'), timestamp 1790994000, validator 'NEXUS_MAINNET_GENESIS', merkleRoot 'genesis').",
-                    operationalFocus: "saveState() écrit d'abord dans ledger_mainnet.tmp.json puis exécute fs.renameSync(TEMP_DB_FILE, DB_FILE) pour éviter les fichiers partiels en cas d'interruption.",
-                    legalFocus: "Les signaux SIGINT et SIGTERM déclenchent une sauvegarde d'état (ledger.saveState()) et l'arrêt propre de p2pServer.shutdown().",
-                    tech: "Fichiers : ledger_mainnet.json & ledger_mainnet.tmp.json | Bloc 0 : 'NEXUS_GENESIS'.",
+                    short: "4. Création & Sauvegarde du Portefeuille",
+                    title: "Chapitre 4 — Création d'un Compte, Phrase de Récupération & Coffre Local",
+                    badge: "Prise en Main",
+                    core: "La création d'un portefeuille sur Nexus Wallet prend moins d'une minute. L'application génère localement une source d'entropie cryptographique sécurisée permettant de créer votre paire de clés secp256k1 et votre phrase mnémonique de récupération.",
+                    cryptoFocus: "Cette phrase secrète constitue l'unique clé maîtresse de votre portefeuille. Elle est chiffrée sur votre appareil à l'aide de votre code PIN et du coffre matériel sécurisé (Keystore Android / Secure Enclave).",
+                    l1Focus: "Dès la validation de la sauvegarde, votre adresse publique Base58 unique (commençant par ADC...) est immédiatement prête à recevoir et envoyer des ₳ sur Nexus Core Layer-1.",
+                    bestPractice: "Recopiez votre phrase de récupération sur papier dans un endroit sûr. Ne faites jamais de capture d'écran et ne la partagez avec personne.",
+                    tech: "Stockage : Chiffrement local AES + Keystore matériel | Récupération : Phrase mnémonique hors-ligne.",
                     rows: [
-                        ["Soldes en mémoire", "Map<address, BigInt(microA)>", "Lecture O(1) via getBalance(address)", "Solde instantané"],
-                        ["Nonces en mémoire", "Map<address, number>", "Incrémenté à chaque transaction acceptée", "Ordre séquentiel"],
-                        ["Sauvegarde atomique", "fs.writeFileSync + fs.renameSync", "Écriture via ledger_mainnet.tmp.json", "Intégrité du fichier"],
-                        ["Arrêt gracieux", "SIGINT / SIGTERM", "saveState() + p2pServer.shutdown()", "Zéro perte d'état"]
+                        ["Génération des clés", "100 % hors-ligne sur l'appareil", "Entropie cryptographique native", "Zéro fuite serveur"],
+                        ["Sauvegarde", "Phrase secrète de récupération", "À conserver sur support physique", "Restauration sur nouvel appareil"],
+                        ["Verrouillage local", "Code PIN + Biométrie", "Protection contre l'accès physique", "Accès rapide et sûr"],
+                        ["Alerte sécurité", "Interdiction de partage", "Le support ne demande jamais la clé", "Prévention du phishing"]
                     ]
                 },
                 en: {
-                    short: "4. NexusLedgerState & Persistence",
-                    title: "Chapter 4 — NexusLedgerState Ledger, Genesis Block, and Atomic Persistence",
-                    badge: "State & ledger_mainnet.json",
-                    core: "NexusLedgerState tracks balances (Map<string, bigint>), nonces (Map<string, number>), blocks ([]), mempool ([]), contract bytecode/source (contractsCode: Map), and contract states (contractsState: Map) in memory.",
-                    cryptoFocus: "On startup, loadState() reads ledger_mainnet.json or runs initGenesis() to create block 0 (Base58 of SHA256('NEXUS_GENESIS'), timestamp 1790994000, validator 'NEXUS_MAINNET_GENESIS', merkleRoot 'genesis').",
-                    operationalFocus: "saveState() writes to ledger_mainnet.tmp.json first and then calls fs.renameSync(TEMP_DB_FILE, DB_FILE) for atomic file replacement.",
-                    legalFocus: "SIGINT and SIGTERM handlers call ledger.saveState() and p2pServer.shutdown() before exiting.",
-                    tech: "Files: ledger_mainnet.json & ledger_mainnet.tmp.json | Block 0: 'NEXUS_GENESIS'.",
+                    short: "4. Wallet Creation & Backup",
+                    title: "Chapter 4 — Creating a Wallet, Recovery Phrase & Local Secure Vault",
+                    badge: "Getting Started",
+                    core: "Creating a wallet in Nexus Wallet takes less than a minute. The app locally generates strong cryptographic entropy to derive your secp256k1 key pair and mnemonic recovery phrase.",
+                    cryptoFocus: "This secret phrase is the sole master key to your wallet. It is encrypted on your device using your PIN and the hardware-backed secure storage (Android Keystore / Secure Enclave).",
+                    l1Focus: "As soon as backup confirmation is complete, your unique Base58 public address (starting with ADC...) is instantly ready to send and receive ₳ on Nexus Core Layer-1.",
+                    bestPractice: "Write your recovery phrase down on paper in a safe place. Never take screenshots or share it with anyone.",
+                    tech: "Storage: Local AES encryption + Hardware Keystore | Recovery: Offline mnemonic phrase.",
                     rows: [
-                        ["In-memory balances", "Map<address, BigInt(microA)>", "O(1) lookup via getBalance(address)", "Real-time balances"],
-                        ["In-memory nonces", "Map<address, number>", "Incremented when a tx is accepted", "Replay protection"],
-                        ["Atomic write", "fs.writeFileSync + fs.renameSync", "Stages through ledger_mainnet.tmp.json", "Crash-safe file update"],
-                        ["Graceful shutdown", "SIGINT / SIGTERM", "saveState() + p2pServer.shutdown()", "Clean node stop"]
+                        ["Key generation", "100% on-device offline", "Native cryptographic entropy", "Zero server exposure"],
+                        ["Backup method", "Secret recovery phrase", "Store on physical medium", "Restore on any new device"],
+                        ["Local lock", "PIN + Biometrics", "Protects against physical access", "Fast and secure unlock"],
+                        ["Security rule", "Never share your phrase", "Support never asks for keys", "Phishing protection"]
                     ]
                 }
             },
             {
-                id: "nbft",
-                num: "05",
-                icon: "fa-network-wired",
-                color: "text-indSuccess bg-indSuccess/10",
-                domainCode: "DOC-NEX-05",
+                id: "ch-05", num: "05", icon: "fa-fingerprint", color: "text-purple-600 bg-purple-500/10", domainCode: "NW-DOC-05",
                 fr: {
-                    short: "5. Consensus PoA & Forge de Blocs",
-                    title: "Chapitre 5 — Consensus Proof-of-Authority (PoA), Validateurs et Cycle forgeBlock()",
-                    badge: "PoA • genesis.json",
-                    core: "Au démarrage, le nœud lit genesis.json pour charger genesisConfig.validators et genesisConfig.treasury.address (DEX_RESERVE_ADDRESS). Si VALIDATOR_ADDRESS figure dans genesisConfig.validators, startPoAMining() lance forgeBlock() toutes les BLOCK_TIME_MS (2 000 ms) ; sinon le nœud fonctionne en mode OBSERVATEUR.",
-                    cryptoFocus: "isValidNewBlock(newBlock, previousBlock) contrôle l'incrément d'index (+1), le previousHash, la présence du validateur dans genesisConfig.validators et le hash Base58 du bloc.",
-                    operationalFocus: "Lorsque mempool est non vide, forgeBlock() traite les transactions, calcule merkleRoot via un arbre binaire SHA-256 encodé en Base58, crée le bloc et le diffuse via p2pServer.broadcast({ type: 'NEW_BLOCK', data: newBlock }).",
-                    legalFocus: "Lorsqu'un bloc externe valide est reçu via addBlock(newBlock), les transactions incluses sont retirées de la mempool via un Set.",
-                    tech: "Config : genesis.json | Intervalle : 2 000 ms | Diffusion : NEW_BLOCK.",
+                    short: "5. Adresses Base58 (ADC & ADCC)",
+                    title: "Chapitre 5 — Anatomie des Adresses Base58 ADC... et Contrats ADCC...",
+                    badge: "Identité On-Chain",
+                    core: "Toutes les adresses de comptes utilisateurs dans Nexus Wallet suivent un format propriétaire lisible et robuste : elles commencent par le préfixe « ADC » et totalisent 44 caractères issus de l'alphabet Base58 (sans caractères ambigus comme 0, O, I ou l).",
+                    cryptoFocus: "Chaque adresse ADC... est dérivée mathématiquement de la clé publique secp256k1 par double hachage SHA-256 suivi de l'encodage Base58. Ce mécanisme empêche toute usurpation d'identité sur le réseau.",
+                    l1Focus: "Les smart contracts déployés sur Nexus Core Layer-1 sont facilement distinguables des comptes humains grâce au préfixe réservé « ADCC ».",
+                    bestPractice: "Avant de confirmer un virement, vérifiez systématiquement les 6 premiers et les 6 derniers caractères de l'adresse du destinataire.",
+                    tech: "Compte utilisateur : ADC... (44 chars Base58) | Smart Contract : ADCC... | Alphabet : 58 caractères.",
                     rows: [
-                        ["Liste des validateurs", "genesisConfig.validators", "Vérifié dans isValidNewBlock()", "Autorité PoA"],
-                        ["Trésorerie Genèse", "genesisConfig.treasury.address", "DEX_RESERVE_ADDRESS", "Compte de réserve L1"],
-                        ["Racine Merkle", "calculateMerkleRoot(txs)", "Paires SHA-256 encodées en Base58", "Empreinte des tx du bloc"],
-                        ["Mode observateur", "VALIDATOR_ADDRESS hors liste", "Pas de forge automatique", "Lecture & relais P2P"]
+                        ["Préfixe compte", "ADC...", "44 caractères Base58", "Portefeuille personnel ou pro"],
+                        ["Préfixe contrat", "ADCC...", "Généré au déploiement", "Application / Smart Contract"],
+                        ["Anti-erreur", "Alphabet Base58", "Exclut 0, O, I, l", "Moins d'erreurs de saisie"],
+                        ["Vérification", "Double SHA-256", "Lié à la clé publique secp256k1", "Garantie anti-usurpation"]
                     ]
                 },
                 en: {
-                    short: "5. PoA Consensus & Block Forging",
-                    title: "Chapter 5 — Proof-of-Authority (PoA) Consensus, Validators, and forgeBlock() Loop",
-                    badge: "PoA • genesis.json",
-                    core: "On boot, the node loads genesis.json to read genesisConfig.validators and genesisConfig.treasury.address (DEX_RESERVE_ADDRESS). If VALIDATOR_ADDRESS is in genesisConfig.validators, startPoAMining() runs forgeBlock() every BLOCK_TIME_MS (2,000 ms); otherwise the node runs in OBSERVER mode.",
-                    cryptoFocus: "isValidNewBlock(newBlock, previousBlock) checks index + 1, previousHash match, validator allowlist membership, and the Base58 block hash.",
-                    operationalFocus: "When mempool is non-empty, forgeBlock() processes transactions, computes merkleRoot via Base58 SHA-256 pairing, appends the block, and calls p2pServer.broadcast({ type: 'NEW_BLOCK', data: newBlock }).",
-                    legalFocus: "When addBlock(newBlock) accepts a valid block, included transaction hashes are pruned from mempool using a Set.",
-                    tech: "Config: genesis.json | Cadence: 2,000 ms | Broadcast: NEW_BLOCK.",
+                    short: "5. Base58 Addresses (ADC & ADCC)",
+                    title: "Chapter 5 — Anatomy of Base58 ADC... Addresses and ADCC... Contracts",
+                    badge: "On-Chain Identity",
+                    core: "Every user wallet address in Nexus Wallet follows a clean, proprietary format: it begins with the prefix 'ADC' and consists of 44 characters from the Base58 alphabet (excluding visually ambiguous characters like 0, O, I, or l).",
+                    cryptoFocus: "Each ADC... address is mathematically derived from the secp256k1 public key via double SHA-256 hashing followed by Base58 encoding, preventing identity spoofing.",
+                    l1Focus: "Smart contracts deployed on Nexus Core Layer-1 are easily distinguished from user accounts by their reserved 'ADCC' prefix.",
+                    bestPractice: "Before confirming any transfer, always double-check the first 6 and last 6 characters of the recipient's address.",
+                    tech: "User Account: ADC... (44 chars Base58) | Smart Contract: ADCC... | Alphabet: 58 characters.",
                     rows: [
-                        ["Validator set", "genesisConfig.validators", "Checked in isValidNewBlock()", "PoA block authority"],
-                        ["Genesis treasury", "genesisConfig.treasury.address", "DEX_RESERVE_ADDRESS", "L1 reserve account"],
-                        ["Merkle root", "calculateMerkleRoot(txs)", "Base58 SHA-256 tree pairs", "Block tx commitment"],
-                        ["Observer mode", "VALIDATOR_ADDRESS not listed", "Does not forge blocks", "Read & P2P relay"]
+                        ["Account prefix", "ADC...", "44 Base58 characters", "Personal or business wallet"],
+                        ["Contract prefix", "ADCC...", "Assigned on deployment", "Application / Smart Contract"],
+                        ["Readability", "Base58 alphabet", "Excludes 0, O, I, l", "Fewer typing mistakes"],
+                        ["Verification", "Double SHA-256", "Bound to secp256k1 pubkey", "Anti-spoofing proof"]
                     ]
                 }
             },
             {
-                id: "ecdsa",
-                num: "06",
-                icon: "fa-key",
-                color: "text-blue-600 bg-blue-500/10",
-                domainCode: "DOC-NEX-06",
+                id: "ch-06", num: "06", icon: "fa-paper-plane", color: "text-emerald-600 bg-emerald-500/10", domainCode: "NW-DOC-06",
                 fr: {
-                    short: "6. Validation & Signature des TX",
-                    title: "Chapitre 6 — Règles de Validation isValidTransaction() et Soumission nexus_sendRawTransaction",
-                    badge: "Signature ECDSA",
-                    core: "Avant d'accepter une transaction dans nexus_sendRawTransaction, le nœud vérifie que la mempool n'a pas atteint MAX_MEMPOOL_SIZE (50 000), que tx.from est présent, que tx.nonce est égal à ledger.getNonce(tx.from) et que isValidTransaction(tx) retourne true.",
-                    cryptoFocus: "Le hash attendu est generateBase58Id(JSON.stringify({ type: tx.type || 'transfer', from: tx.from, to: tx.to, amountMicro: tx.amountMicro, feeMicro: tx.feeMicro || 0, nonce: tx.nonce, publicKey: tx.publicKey })), et la signature est vérifiée sur SHA-256(tx.hash).",
-                    operationalFocus: "Le coût total BigInt(tx.amountMicro) + BigInt(tx.feeMicro || 0) est comparé au solde disponible de tx.from ; en cas de succès, le solde et le nonce sont mis à jour et NEW_TRANSACTION est diffusé en P2P.",
-                    legalFocus: "Toute discordance d'adresse, de hash, de signature, de nonce ou de solde entraîne le rejet avec une erreur JSON-RPC (-32000 ou -32602).",
-                    tech: "Méthode : nexus_sendRawTransaction | Vérification : ECDSA secp256k1 + Base58 SHA-256.",
+                    short: "6. Envoyer & Recevoir des ₳",
+                    title: "Chapitre 6 — Envoyer, Recevoir et Vérifier des Transferts d'AG-COIN (₳)",
+                    badge: "Paiements L1",
+                    core: "Nexus Wallet rend l'envoi et la réception d'AG-COIN (₳) aussi simples qu'un message instantané. Pour recevoir, partagez votre adresse ADC... ou faites scanner votre QR code personnel. Pour envoyer, saisissez l'adresse cible, le montant en ₳ (ou FCFA) et validez.",
+                    cryptoFocus: "Avant l'envoi, l'application génère un identifiant unique (nonce) pour empêcher tout double paiement accidentel et signe localement la transaction avec votre clé privée secp256k1.",
+                    l1Focus: "Dès la diffusion sur Nexus Core Layer-1, le réseau intègre la transaction dans le bloc suivant (environ 2 secondes). Un reçu permanent avec son hash Base58 est alors disponible.",
+                    bestPractice: "Utilisez la fonction « Scan QR Code » pour éviter toute erreur de copier-coller d'adresse, surtout sur de petits écrans.",
+                    tech: "Confirmation : ~2 secondes | Signature : ECDSA secp256k1 | Protection : Nonce séquentiel.",
                     rows: [
-                        ["Vérification nonce", "tx.nonce === expectedNonce", "Erreur -32000 si désynchronisé", "Prévention des rejeux"],
-                        ["Vérification solde", "balance >= amountMicro + feeMicro", "Calcul en BigInt", "Solvabilité expéditeur"],
-                        ["Vérification hash", "tx.hash === generateBase58Id(JSON.stringify(txData))", "Base58 de SHA-256", "Intégrité des champs"],
-                        ["Vérification signature", "key.verify(SHA256(tx.hash), tx.signature)", "Courbe secp256k1", "Authenticité signataire"]
+                        ["Réception", "QR Code ou adresse ADC...", "Copie en 1 clic / partage", "Crédit instantané L1"],
+                        ["Envoi", "Adresse + montant ₳", "Signature locale sécurisée", "Exécution irréversible"],
+                        ["Anti-doublon", "Nonce incrémental", "Contrôlé par le nœud L1", "Zéro double dépense"],
+                        ["Preuve", "Hash Base58 unique", "Consultable sur NexusScan", "Reçu auditable à vie"]
                     ]
                 },
                 en: {
-                    short: "6. TX Validation & Signing",
-                    title: "Chapter 6 — isValidTransaction() Validation Rules and nexus_sendRawTransaction Submission",
-                    badge: "ECDSA Signature",
-                    core: "Before accepting a transaction in nexus_sendRawTransaction, the node checks that mempool has not reached MAX_MEMPOOL_SIZE (50,000), tx.from is provided, tx.nonce equals ledger.getNonce(tx.from), and isValidTransaction(tx) returns true.",
-                    cryptoFocus: "Expected hash is generateBase58Id(JSON.stringify({ type: tx.type || 'transfer', from: tx.from, to: tx.to, amountMicro: tx.amountMicro, feeMicro: tx.feeMicro || 0, nonce: tx.nonce, publicKey: tx.publicKey })), verified against SHA-256(tx.hash).",
-                    operationalFocus: "BigInt(tx.amountMicro) + BigInt(tx.feeMicro || 0) is checked against sender balance; once accepted, balance and nonce update and NEW_TRANSACTION is broadcast over P2P.",
-                    legalFocus: "Invalid nonces, mismatched addresses/hashes, bad signatures, or insufficient funds return a JSON-RPC error (-32000 or -32602).",
-                    tech: "Method: nexus_sendRawTransaction | Verification: ECDSA secp256k1 + Base58 SHA-256.",
+                    short: "6. Sending & Receiving ₳",
+                    title: "Chapter 6 — Sending, Receiving, and Verifying AG-COIN (₳) Transfers",
+                    badge: "L1 Payments",
+                    core: "Nexus Wallet makes sending and receiving AG-COIN (₳) as effortless as sending a text message. To receive, share your ADC... address or show your personal QR code. To send, enter the destination address, the amount in ₳ (or FCFA), and confirm.",
+                    cryptoFocus: "Before broadcasting, the app assigns a sequential nonce to prevent accidental double payments and signs the transaction locally with your secp256k1 private key.",
+                    l1Focus: "Once broadcast to Nexus Core Layer-1, the network includes the transaction in the very next block (roughly 2 seconds), providing a permanent Base58 transaction hash.",
+                    bestPractice: "Use the built-in QR code scanner to avoid copy-paste errors when sending funds.",
+                    tech: "Confirmation: ~2 seconds | Signature: ECDSA secp256k1 | Protection: Sequential nonce.",
                     rows: [
-                        ["Nonce check", "tx.nonce === expectedNonce", "Returns -32000 on mismatch", "Replay prevention"],
-                        ["Balance check", "balance >= amountMicro + feeMicro", "Evaluated with BigInt", "Sender solvency"],
-                        ["Hash check", "tx.hash === generateBase58Id(JSON.stringify(txData))", "Base58 over SHA-256", "Payload integrity"],
-                        ["Signature check", "key.verify(SHA256(tx.hash), tx.signature)", "secp256k1 curve", "Signer proof"]
+                        ["Receiving", "QR code or ADC... address", "1-tap copy & share", "Instant L1 credit"],
+                        ["Sending", "Address + ₳ amount", "Signed locally on device", "Irreversible execution"],
+                        ["Replay guard", "Incremental nonce", "Validated by L1 node", "Prevents double-spends"],
+                        ["Receipt", "Unique Base58 hash", "Verifiable on NexusScan", "Permanent audit trail"]
                     ]
                 }
             },
             {
-                id: "nvm",
-                num: "07",
-                icon: "fa-microchip",
-                color: "text-violet-600 bg-violet-500/10",
-                domainCode: "DOC-NEX-07",
+                id: "ch-07", num: "07", icon: "fa-layer-group", color: "text-cyan-600 bg-cyan-500/10", domainCode: "NW-DOC-07",
                 fr: {
-                    short: "7. Smart Contracts & Sandbox VM",
-                    title: "Chapitre 7 — Smart Contracts JavaScript, Sandbox isolated-vm / vm et Adresses ADCC",
-                    badge: "Sandbox • 50 ms",
-                    core: "Le nœud exécute les smart contracts via executeContract(code, currentState, action, caller), en clonant l'état d'entrée et en invoquant execute(state, action, caller) avec un délai maximal de 50 ms (timeout: 50) et une limite mémoire de 128 Mo lorsqu'isolated-vm est disponible.",
-                    cryptoFocus: "Un contrat déployé (type: 'deploy_contract') reçoit l'adresse contractAddress = 'ADCC' + generateBase58Id(tx.hash), et son code et état sont enregistrés dans contractsCode et contractsState.",
-                    operationalFocus: "Un appel de contrat (type: 'call_contract') récupère le code et l'état de tx.to, exécute l'action et met à jour contractsState si l'exécution retourne un état valide.",
-                    legalFocus: "En cas d'erreur ou de dépassement du délai de 50 ms, l'exécution échoue proprement (status: 'failed' avec message d'erreur) sans faire planter le nœud.",
-                    tech: "Sandbox : isolated-vm (128 Mo, 50 ms) ou vm | Préfixe contrat : 'ADCC...'.",
+                    short: "7. Portefeuille Multi-Actifs",
+                    title: "Chapitre 7 — Gestion Multi-Actifs & Catalogue Dynamique dans Nexus Wallet",
+                    badge: "151+ Actifs",
+                    core: "Au-delà de la monnaie native AG-COIN (₳), l'architecture de Nexus Wallet Pro intègre un gestionnaire de catalogue dynamique capable d'afficher, d'organiser et de suivre plus de 151 actifs numériques et jetons avec actualisation intelligente.",
+                    cryptoFocus: "Chaque actif est isolé dans le registre de l'application avec son propre symbole, sa précision décimale, son taux de conversion de référence en FCFA (XOF) et sa mise en cache sécurisée locale.",
+                    l1Focus: "Les soldes sont synchronisés de manière fluide et non bloquante afin de garantir une interface réactive même sur des connexions mobiles à bande passante modeste.",
+                    bestPractice: "Épinglez vos actifs favoris en haut du tableau de bord pour suivre instantanément l'évolution de votre portefeuille global.",
+                    tech: "Catalogue : 151+ actifs supportés | Cache local : Sécurisé & hors-ligne | Devise de référence : XOF.",
                     rows: [
-                        ["Déploiement", "type: 'deploy_contract'", "Adresse 'ADCC' + Base58(tx.hash)", "Enregistre code & état"],
-                        ["Appel de contrat", "type: 'call_contract'", "Exécute execute(state, action, caller)", "Met à jour contractsState"],
-                        ["Limite CPU / temps", "timeout: 50 ms", "Protège contre les boucles infinies", "Stabilité du nœud"],
-                        ["Consultation d'état", "nexus_getContractState", "Prend [contractAddress] en paramètre", "Retourne l'état ou null"]
+                        ["Actif natif", "AG-COIN (₳)", "Priorité absolue Layer-1", "1 ₳ = 1 FCFA"],
+                        ["Catalogue étendu", "151+ actifs numériques", "Mise à jour dynamique", "Suivi centralisé"],
+                        ["Mode faible réseau", "Cache local persistant", "Lecture rapide des soldes", "Adapté au contexte mobile"],
+                        ["Valorisation", "Conversion XOF (FCFA)", "Consolidation du solde total", "Vision patrimoniale claire"]
                     ]
                 },
                 en: {
-                    short: "7. Smart Contracts & VM Sandbox",
-                    title: "Chapter 7 — JavaScript Smart Contracts, isolated-vm / vm Sandbox, and ADCC Addresses",
-                    badge: "Sandbox • 50 ms",
-                    core: "The node runs smart contracts via executeContract(code, currentState, action, caller), cloning input state and running execute(state, action, caller) with a 50 ms timeout (and a 128 MB isolate limit when isolated-vm is installed).",
-                    cryptoFocus: "Deployed contracts (type: 'deploy_contract') get address contractAddress = 'ADCC' + generateBase58Id(tx.hash), storing code and initial state in contractsCode and contractsState.",
-                    operationalFocus: "Contract calls (type: 'call_contract') load code and state for tx.to, run the action, and update contractsState if valid.",
-                    legalFocus: "Errors or 50 ms timeouts mark the transaction as failed with an error message without crashing the validator.",
-                    tech: "Sandbox: isolated-vm (128 MB, 50 ms) or vm | Contract prefix: 'ADCC...'.",
+                    short: "7. Multi-Asset Portfolio",
+                    title: "Chapter 7 — Multi-Asset Management & Dynamic Catalog in Nexus Wallet",
+                    badge: "151+ Assets",
+                    core: "Beyond the native AG-COIN (₳), Nexus Wallet Pro features a dynamic asset catalog manager supporting over 151 digital assets and tokens with intelligent balance synchronization.",
+                    cryptoFocus: "Each asset is cleanly tracked with its own ticker, decimal precision, FCFA (XOF) reference valuation, and encrypted local caching.",
+                    l1Focus: "Balance updates run asynchronously with resilient retries so the app remains smooth even on low-bandwidth mobile connections.",
+                    bestPractice: "Pin your most-used assets to the top of your dashboard for instant portfolio visibility.",
+                    tech: "Catalog: 151+ supported assets | Local cache: Offline-capable | Reference currency: XOF.",
                     rows: [
-                        ["Deployment", "type: 'deploy_contract'", "Address 'ADCC' + Base58(tx.hash)", "Stores code & state"],
-                        ["Contract call", "type: 'call_contract'", "Runs execute(state, action, caller)", "Updates contractsState"],
-                        ["Execution timeout", "timeout: 50 ms", "Guards against infinite loops", "Node stability"],
-                        ["State lookup", "nexus_getContractState", "Takes [contractAddress]", "Returns state or null"]
+                        ["Native coin", "AG-COIN (₳)", "Layer-1 core priority", "1 ₳ = 1 FCFA"],
+                        ["Extended catalog", "151+ digital assets", "Dynamic asset registry", "Unified tracking"],
+                        ["Low-bandwidth mode", "Persistent local cache", "Fast balance display", "Mobile-first reliability"],
+                        ["Valuation", "XOF (FCFA) conversion", "Total portfolio summary", "Clear net worth view"]
                     ]
                 }
             },
             {
-                id: "p2p-rpc",
-                num: "08",
-                icon: "fa-tower-broadcast",
-                color: "text-purple-700 bg-purple-500/10",
-                domainCode: "DOC-NEX-08",
+                id: "ch-08", num: "08", icon: "fa-shield-halved", color: "text-emerald-700 bg-emerald-500/10", domainCode: "NW-DOC-08",
                 fr: {
-                    short: "8. API RPC, Routes REST & P2P",
-                    title: "Chapitre 8 — Méthodes JSON-RPC (nexus_* & eth_*), Endpoints REST et Serveur P2P",
-                    badge: "RPC • REST • P2P",
-                    core: "Le serveur HTTP (0.0.0.0:9545 par défaut) traite les requêtes GET RESTful et les requêtes POST JSON-RPC 2.0 (nexus_chainId, nexus_blockNumber, nexus_getBalance, nexus_getTransactionCount, nexus_getBlockByNumber, nexus_getTransactionHistory, nexus_getTotalTransactions, nexus_getContractState, nexus_migrateWallet, nexus_sendRawTransaction).",
-                    cryptoFocus: "Les méthodes de lecture eth_* (eth_chainId, net_version, eth_blockNumber, eth_getBalance avec multiplicateur 1_000_000_000_000n, eth_getBlockByNumber, web3_clientVersion) sont disponibles, tandis que eth_sendRawTransaction est refusée.",
-                    operationalFocus: "Les routes GET incluent /, /api/total-supply, /api/price, /api/transactions, /api/exchange/ticker, /api/exchange/orderbook, /api/exchange/assets et /api/holders.",
-                    legalFocus: "P2PServer est relié à l'instance ledger pour propager les nouvelles transactions (NEW_TRANSACTION) et les nouveaux blocs (NEW_BLOCK).",
-                    tech: "RPC : POST / | REST : GET /api/* | P2P : P2PServer(ledger).",
+                    short: "8. Sécurité KYC à Deux Niveaux",
+                    title: "Chapitre 8 — Politique de Vérification KYC Progressive sur Nexus Wallet",
+                    badge: "Conformité KYC",
+                    core: "Nexus Wallet applique une approche pragmatique et inclusive de la conformité KYC (Know Your Customer) : l'accès aux opérations courantes et aux petits montants est ouvert sans friction, tandis que la vérification d'identité KYC devient obligatoire pour les transactions de forte valeur.",
+                    cryptoFocus: "Les documents soumis dans le cadre du KYC sont transmis via un canal chiffré et traités selon les principes stricts de confidentialité d'Atlas & Duc Corporation, sans jamais compromettre vos clés privées locales.",
+                    l1Focus: "Cette politique protège l'intégrité économique de la blockchain Nexus Core Layer-1 contre le blanchiment d'argent et la fraude tout en préservant l'inclusion financière.",
+                    bestPractice: "Complétez votre vérification KYC à l'avance si vous prévoyez d'effectuer des virements professionnels, des retraits importants ou des opérations B2B.",
+                    tech: "Petits montants : Sans KYC obligatoire | Gros montants : KYC obligatoire | Confidentialité : privacy.html.",
                     rows: [
-                        ["RPC natif", "nexus_getBalance, nexus_sendRawTransaction...", "JSON-RPC 2.0 sur POST /", "Lecture & écriture L1"],
-                        ["Lecture EVM", "eth_chainId, eth_getBalance, eth_getBlockByNumber", "eth_sendRawTransaction refusée (-32000)", "Consultation compatible"],
-                        ["Endpoints REST", "/api/price, /api/total-supply, /api/holders", "Réponses JSON ou texte brut", "Explorateur & marché"],
-                        ["Réseau P2P", "P2PServer", "Broadcast NEW_BLOCK & NEW_TRANSACTION", "Synchronisation pairs"]
+                        ["Petits montants", "Accès libre immédiat", "Aucune barrière d'entrée", "Inclusion financière"],
+                        ["Gros montants", "Vérification KYC requise", "Validation d'identité sécurisée", "Sécurité & conformité LBC/FT"],
+                        ["Clés privées", "Jamais transmises", "Séparation stricte identité / clé", "Garde non-custodiale intacte"],
+                        ["Traitement", "Chiffré & confidentiel", "Conforme à privacy.html", "Protection des données"]
                     ]
                 },
                 en: {
-                    short: "8. RPC API, REST Routes & P2P",
-                    title: "Chapter 8 — JSON-RPC Methods (nexus_* & eth_*), REST Endpoints, and P2P Server",
-                    badge: "RPC • REST • P2P",
-                    core: "The HTTP server (0.0.0.0:9545 by default) serves GET REST routes and POST JSON-RPC 2.0 requests (nexus_chainId, nexus_blockNumber, nexus_getBalance, nexus_getTransactionCount, nexus_getBlockByNumber, nexus_getTransactionHistory, nexus_getTotalTransactions, nexus_getContractState, nexus_migrateWallet, nexus_sendRawTransaction).",
-                    cryptoFocus: "Read methods under eth_* (eth_chainId, net_version, eth_blockNumber, eth_getBalance with a 1_000_000_000_000n multiplier, eth_getBlockByNumber, web3_clientVersion) are supported, while eth_sendRawTransaction is rejected.",
-                    operationalFocus: "GET routes include /, /api/total-supply, /api/price, /api/transactions, /api/exchange/ticker, /api/exchange/orderbook, /api/exchange/assets, and /api/holders.",
-                    legalFocus: "P2PServer is wired to ledger to broadcast NEW_TRANSACTION and NEW_BLOCK events.",
-                    tech: "RPC: POST / | REST: GET /api/* | P2P: P2PServer(ledger).",
+                    short: "8. Tiered KYC Security",
+                    title: "Chapter 8 — Progressive KYC Verification Policy on Nexus Wallet",
+                    badge: "KYC Compliance",
+                    core: "Nexus Wallet applies a pragmatic, inclusive KYC (Know Your Customer) framework: everyday small-value transactions require no KYC friction, while identity verification becomes mandatory for high-value transactions.",
+                    cryptoFocus: "Submitted KYC documents travel over encrypted channels under Atlas & Duc Corporation's strict privacy policy, without ever exposing your local private keys.",
+                    l1Focus: "This policy safeguards the economic integrity of Nexus Core Layer-1 against fraud and money laundering while advancing financial inclusion.",
+                    bestPractice: "Complete your KYC verification ahead of time if you plan to run business payments, large transfers, or B2B settlements.",
+                    tech: "Small amounts: No KYC required | High values: Mandatory KYC | Policy: privacy.html.",
                     rows: [
-                        ["Native RPC", "nexus_getBalance, nexus_sendRawTransaction...", "JSON-RPC 2.0 over POST /", "L1 reads & writes"],
-                        ["EVM read RPC", "eth_chainId, eth_getBalance, eth_getBlockByNumber", "eth_sendRawTransaction rejected (-32000)", "Read compatibility"],
-                        ["REST endpoints", "/api/price, /api/total-supply, /api/holders", "JSON or plain text responses", "Explorer & exchange data"],
-                        ["P2P layer", "P2PServer", "Broadcasts NEW_BLOCK & NEW_TRANSACTION", "Peer propagation"]
+                        ["Small amounts", "Instant open access", "Zero onboarding friction", "Financial inclusion"],
+                        ["High amounts", "KYC verification required", "Secure identity review", "AML/CFT compliance"],
+                        ["Private keys", "Never uploaded", "Strict separation from identity", "True non-custodial custody"],
+                        ["Data handling", "Encrypted & private", "Governed by privacy.html", "Personal data protection"]
                     ]
                 }
             },
             {
-                id: "ecosystem-apps",
-                num: "09",
-                icon: "fa-wallet",
-                color: "text-cyan-600 bg-cyan-500/10",
-                domainCode: "DOC-NEX-09",
+                id: "ch-09", num: "09", icon: "fa-arrows-rotate", color: "text-indWarning bg-amber-500/10", domainCode: "NW-DOC-09",
                 fr: {
-                    short: "9. Nexus Wallet Pro, Cloud Mining & FCM",
-                    title: "Chapitre 9 — Écosystème Nexus Wallet Pro, Cloud Mining et Notifications Firebase (FCM)",
-                    badge: "Nexus Wallet • FCM",
-                    core: "Nexus Wallet Pro est le portefeuille de l'écosystème permettant de consulter les soldes en ₳ (microA, ₳ et parité XOF), l'historique des transactions (nexus_getTransactionHistory), de migrer les anciens comptes (nexus_migrateWallet) et d'envoyer des transactions signées (nexus_sendRawTransaction).",
-                    cryptoFocus: "Lorsque TREASURY_PRIVATE_KEY est configurée, CloudMiningManager vérifie toutes les 60 secondes les contrats dans cloud_mining_contracts (Firebase Realtime Database) et émet des récompenses cloud_mining_reward.",
-                    operationalFocus: "Lorsqu'une transaction réussit dans forgeBlock(), dispatchL1Notification(tx) recherche users/{address}/fcm_token dans Firebase et envoie une notification push (dépôt, cloud mining, retrait ou migration).",
-                    legalFocus: "Si le fichier atlasgroupebusiness-firebase-adminsdk.json est absent, le nœud démarre tout de même en désactivant simplement les notifications Firebase.",
-                    tech: "Firebase RTDB : cloud_mining_contracts & users/{addr}/fcm_token | Canal FCM : nexus_node_alerts_v1.",
+                    short: "9. Migration de Portefeuille",
+                    title: "Chapitre 9 — Migration Transparente vers les Adresses secp256k1",
+                    badge: "Mise à Niveau",
+                    core: "Pour les premiers utilisateurs disposant d'anciennes adresses historiques, Nexus Wallet intègre un assistant de migration sécurisé permettant de transférer intégralement le solde en microA vers la nouvelle adresse standardisée dérivée de la clé publique secp256k1.",
+                    cryptoFocus: "La migration s'effectue par une transaction dédiée de type « migration » vérifiée sur le registre Nexus Core Layer-1. L'opération est idempotente : si le portefeuille est déjà migré, aucune action supplémentaire n'est effectuée.",
+                    l1Focus: "Une fois confirmée dans un bloc, l'ensemble de votre solde est disponible sous votre adresse Base58 ADC... définitive, compatible avec toutes les futures fonctionnalités de l'écosystème.",
+                    bestPractice: "Conservez la confirmation de migration et vérifiez votre nouveau solde sur l'écran d'accueil de Nexus Wallet.",
+                    tech: "Type d'opération : migration | Sécurité : Vérification de solde & nonce | Idempotent.",
                     rows: [
-                        ["Portefeuille", "Nexus Wallet Pro", "Solde ₳, historique, envoi et migration", "Interface utilisateur"],
-                        ["Cloud Mining", "CloudMiningManager (60 s)", "Lit cloud_mining_contracts dans Firebase", "Versements cloud_mining_reward"],
-                        ["Notifications push", "dispatchL1Notification(tx)", "Envoi via Firebase Messaging (FCM)", "Alertes dépôt, retrait, migration"],
-                        ["Mode sans Firebase", "Fallback gracieux", "Journalise un avertissement sans bloquer", "Continuité du nœud"]
+                        ["Détection", "Automatique à la demande", "Compare l'ancienne et la nouvelle clé", "Zéro risque de perte"],
+                        ["Transfert", "Solde intégral en microA", "Aucune unité laissée en arrière", "Précision 100 %"],
+                        ["Confirmation", "Inscription on-chain", "Visible dans l'historique", "Preuve permanente"],
+                        ["Notification", "Alerte push instantanée", "Message « Migration L1 réussie »", "Tranquillité d'esprit"]
                     ]
                 },
                 en: {
-                    short: "9. Nexus Wallet Pro, Cloud Mining & FCM",
-                    title: "Chapter 9 — Nexus Wallet Pro Ecosystem, Cloud Mining, and Firebase Notifications (FCM)",
-                    badge: "Nexus Wallet • FCM",
-                    core: "Nexus Wallet Pro is the ecosystem wallet used to view ₳ balances (microA, ₳, and XOF parity), transaction history (nexus_getTransactionHistory), wallet migrations (nexus_migrateWallet), and signed transactions (nexus_sendRawTransaction).",
-                    cryptoFocus: "When TREASURY_PRIVATE_KEY is set, CloudMiningManager checks cloud_mining_contracts in Firebase Realtime Database every 60 seconds and queues cloud_mining_reward payouts.",
-                    operationalFocus: "When a transaction succeeds in forgeBlock(), dispatchL1Notification(tx) looks up users/{address}/fcm_token in Firebase and sends a push notification (deposit, cloud mining, withdrawal, or migration).",
-                    legalFocus: "If atlasgroupebusiness-firebase-adminsdk.json is missing, the node still starts with Firebase notifications disabled.",
-                    tech: "Firebase RTDB: cloud_mining_contracts & users/{addr}/fcm_token | FCM Channel: nexus_node_alerts_v1.",
+                    short: "9. Wallet Migration",
+                    title: "Chapter 9 — Seamless Migration to secp256k1 Addresses",
+                    badge: "Upgrade Path",
+                    core: "For early users holding legacy addresses, Nexus Wallet includes a guided migration tool that sweeps the entire microA balance into the new standardized address derived from the compressed secp256k1 public key.",
+                    cryptoFocus: "Migration runs as a dedicated 'migration' transaction validated on the Nexus Core Layer-1 ledger. It is idempotent: already-migrated wallets are safely detected with no duplicate action.",
+                    l1Focus: "Once confirmed in a block, your full balance resides at your final ADC... Base58 address, ready for all ecosystem features.",
+                    bestPractice: "Save your migration confirmation hash and verify your updated balance on the Nexus Wallet home screen.",
+                    tech: "Operation type: migration | Safety: Balance & nonce check | Idempotent execution.",
                     rows: [
-                        ["Wallet client", "Nexus Wallet Pro", "₳ balance, history, send & migration", "User-facing wallet"],
-                        ["Cloud mining", "CloudMiningManager (60s)", "Reads cloud_mining_contracts in Firebase", "Queues cloud_mining_reward"],
-                        ["Push alerts", "dispatchL1Notification(tx)", "Dispatches via Firebase Messaging (FCM)", "Deposit, withdrawal & migration alerts"],
-                        ["Without Firebase", "Graceful fallback", "Logs warning and keeps running", "Resilient node startup"]
+                        ["Detection", "Automatic on request", "Compares legacy vs. new key", "Zero loss risk"],
+                        ["Sweep", "Full microA balance", "No dust left behind", "100% precision"],
+                        ["Confirmation", "Recorded on-chain", "Visible in wallet history", "Permanent receipt"],
+                        ["Notification", "Instant push alert", "'L1 Migration Successful' message", "Peace of mind"]
                     ]
                 }
             },
             {
-                id: "compliance",
-                num: "10",
-                icon: "fa-shield-halved",
-                color: "text-emerald-700 bg-emerald-500/10",
-                domainCode: "DOC-NEX-10",
+                id: "ch-10", num: "10", icon: "fa-bell", color: "text-rose-600 bg-rose-500/10", domainCode: "NW-DOC-10",
                 fr: {
-                    short: "10. Gouvernance, Intégration & Ressources",
-                    title: "Chapitre 10 — Gouvernance Atlas & Duc Corporation, Intégration Partenaires et Ressources",
-                    badge: "Gouvernance & Intégration",
-                    core: "Cette documentation réunit les informations essentielles pour comprendre le fonctionnement de Nexus Core et intégrer vos applications ou services avec Nexus Wallet : paramètres de chaîne (9012), format d'adresse (ADC... / ADCC...), signature secp256k1 et méthodes RPC/REST.",
-                    cryptoFocus: "Les intégrateurs doivent vérifier l'adresse dérivée de la clé publique, la valeur exacte du nonce et le montant en microA avant d'appeler nexus_sendRawTransaction.",
-                    operationalFocus: "Pour les détails d'appel, les exemples de requêtes et les tests interactifs, consultez le Portail API RPC (api.html) ; pour les conditions d'utilisation du portefeuille, consultez Wallet CGU (wallet_cgu.html).",
-                    legalFocus: "Édité par Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025), Burkina Faso.",
-                    tech: "Pages liées : NexusScan.html • api.html • support.html • privacy.html • wallet_cgu.html.",
+                    short: "10. Notifications Temps Réel",
+                    title: "Chapitre 10 — Alertes Push Temps Réel sur Nexus Wallet",
+                    badge: "Temps Réel",
+                    core: "Nexus Wallet vous tient informé en temps réel de chaque mouvement important sur votre compte grâce à un système de notifications push haute priorité couplé aux confirmations de blocs de Nexus Core Layer-1.",
+                    cryptoFocus: "Aucune donnée sensible (clé privée, phrase secrète ou mot de passe) n'est jamais transmise dans les notifications : seul le type de transaction, le montant et la référence abrégée sont affichés.",
+                    l1Focus: "Dès qu'un bloc valide une opération vous concernant (dépôt reçu, envoi confirmé, migration réussie), l'alerte est déclenchée sur votre smartphone via un canal dédié haute priorité.",
+                    bestPractice: "Autorisez les notifications pour Nexus Wallet dans les paramètres Android/iOS afin de suivre immédiatement vos encaissements commerciaux.",
+                    tech: "Canal : nexus_node_alerts_v1 | Priorité : Haute | Données sensibles : Zéro.",
                     rows: [
-                        ["Portail API", "api.html", "Référence des méthodes RPC et routes REST", "Intégration technique"],
-                        ["Explorateur", "NexusScan.html", "Consultation des blocs, soldes et détenteurs", "Suivi réseau"],
-                        ["CGU Wallet", "wallet_cgu.html", "Règles d'utilisation de Nexus Wallet", "Cadre d'usage"],
-                        ["Support & Confidentialité", "support.html & privacy.html", "Assistance et protection des données", "Contact & conformité"]
+                        ["Dépôt reçu", "Alerte instantanée", "Montant en ₳ confirmé on-chain", "Idéal pour les marchands"],
+                        ["Envoi confirmé", "Accusé de réception", "Validation dans un bloc de 2 s", "Suivi de paiement"],
+                        ["Migration L1", "Confirmation dédiée", "Statut de transfert de solde", "Sécurité d'usage"],
+                        ["Confidentialité", "Zéro secret transmis", "Canal chiffré système", "Protection de la vie privée"]
                     ]
                 },
                 en: {
-                    short: "10. Governance, Integration & Resources",
-                    title: "Chapter 10 — Atlas & Duc Corporation Governance, Partner Integration, and Resources",
-                    badge: "Governance & Integration",
-                    core: "This documentation provides the core technical details needed to understand Nexus Core and integrate applications or services with Nexus Wallet: chain ID (9012), address format (ADC... / ADCC...), secp256k1 signatures, and RPC/REST methods.",
-                    cryptoFocus: "Integrators should verify the address derived from the public key, the exact nonce, and the amount in microA before calling nexus_sendRawTransaction.",
-                    operationalFocus: "For method details, request payloads, and interactive testing, see the RPC API Portal (api.html); for wallet terms, see Wallet T&C (wallet_cgu.html).",
-                    legalFocus: "Published by Atlas & Duc Corporation (Receipt N° PHUE-3539/2025), Burkina Faso.",
-                    tech: "Related pages: NexusScan.html • api.html • support.html • privacy.html • wallet_cgu.html.",
+                    short: "10. Real-Time Notifications",
+                    title: "Chapter 10 — Real-Time Push Alerts in Nexus Wallet",
+                    badge: "Real-Time",
+                    core: "Nexus Wallet keeps you informed in real time about every important account movement through high-priority push notifications tied directly to Nexus Core Layer-1 block confirmations.",
+                    cryptoFocus: "No sensitive data (private keys, seed phrases, or passwords) is ever carried in notification payloads—only the transaction type, amount, and hash reference.",
+                    l1Focus: "The moment a block confirms a relevant transaction (incoming deposit, confirmed send, or completed migration), your phone receives an alert on a dedicated high-priority channel.",
+                    bestPractice: "Enable notifications for Nexus Wallet in your Android/iOS settings to confirm merchant payments immediately.",
+                    tech: "Channel: nexus_node_alerts_v1 | Priority: High | Sensitive data: Zero.",
                     rows: [
-                        ["API Portal", "api.html", "RPC methods and REST routes reference", "Technical integration"],
-                        ["Explorer", "NexusScan.html", "Blocks, balances, and holders view", "Network visibility"],
-                        ["Wallet T&C", "wallet_cgu.html", "Nexus Wallet terms of use", "Usage rules"],
-                        ["Support & Privacy", "support.html & privacy.html", "Help desk and privacy policy", "Support & data policy"]
+                        ["Deposit received", "Instant alert", "Confirmed ₳ amount on-chain", "Ideal for merchants"],
+                        ["Send confirmed", "Confirmation ping", "Validated in a 2-second block", "Payment tracking"],
+                        ["L1 migration", "Dedicated notice", "Balance sweep status", "Operational clarity"],
+                        ["Privacy", "Zero secrets sent", "OS-encrypted channel", "User privacy intact"]
+                    ]
+                }
+            },
+            {
+                id: "ch-11", num: "11", icon: "fa-file-contract", color: "text-violet-600 bg-violet-500/10", domainCode: "NW-DOC-11",
+                fr: {
+                    short: "11. Contrats Intelligents (ADCC)",
+                    title: "Chapitre 11 — Smart Contracts Souverains & Exécution Isolée sur Nexus Core",
+                    badge: "Smart Contracts",
+                    core: "La blockchain Nexus Core Layer-1 prend en charge des contrats intelligents exécutés dans un environnement isolé (sandbox sécurisée) permettant d'automatiser des accords commerciaux, des séquestres, des programmes de fidélité et des services financiers.",
+                    cryptoFocus: "Chaque contrat est exécuté avec des limites strictes de mémoire (128 Mo) et de temps (50 ms maximum) afin d'empêcher toute boucle infinie ou surcharge du réseau.",
+                    l1Focus: "Identifiés par le préfixe « ADCC... », les contrats intelligents interagissent de façon transparente et déterministe avec les comptes ADC... des utilisateurs de Nexus Wallet.",
+                    bestPractice: "Avant d'interagir avec un contrat intelligent, vérifiez son adresse ADCC... sur l'explorateur officiel NexusScan.",
+                    tech: "Exécution : Sandbox isolée (50 ms / 128 Mo) | Préfixe : ADCC... | Déterminisme garanti.",
+                    rows: [
+                        ["Isolation", "Sandbox sécurisée", "Aucune interférence avec le nœud", "Haute résilience L1"],
+                        ["Temps max", "50 millisecondes", "Coupe-circuit anti-boucle", "Réseau toujours fluide"],
+                        ["Mémoire max", "128 Mo par exécution", "Contrôle strict des ressources", "Stabilité des validateurs"],
+                        ["Transparence", "Adresses ADCC...", "État consultable publiquement", "Confiance programmable"]
+                    ]
+                },
+                en: {
+                    short: "11. Smart Contracts (ADCC)",
+                    title: "Chapter 11 — Sovereign Smart Contracts & Isolated Execution on Nexus Core",
+                    badge: "Smart Contracts",
+                    core: "The Nexus Core Layer-1 blockchain supports smart contracts executed inside an isolated sandbox environment to automate commercial agreements, escrows, loyalty programs, and financial services.",
+                    cryptoFocus: "Every contract executes under strict memory (128 MB) and CPU time (50 ms max) limits, preventing infinite loops or network congestion.",
+                    l1Focus: "Identified by the 'ADCC...' prefix, smart contracts interact transparently and deterministically with Nexus Wallet user accounts (ADC...).",
+                    bestPractice: "Before interacting with a smart contract, verify its ADCC... address on the official NexusScan explorer.",
+                    tech: "Execution: Isolated sandbox (50 ms / 128 MB) | Prefix: ADCC... | Deterministic state.",
+                    rows: [
+                        ["Isolation", "Secured sandbox", "Cannot crash validator nodes", "High L1 resilience"],
+                        ["CPU cap", "50 milliseconds", "Infinite-loop circuit breaker", "Consistent network speed"],
+                        ["Memory cap", "128 MB per call", "Strict resource control", "Validator stability"],
+                        ["Transparency", "ADCC... addresses", "Publicly auditable state", "Programmable trust"]
+                    ]
+                }
+            },
+            {
+                id: "ch-12", num: "12", icon: "fa-network-wired", color: "text-indSuccess bg-indSuccess/10", domainCode: "NW-DOC-12",
+                fr: {
+                    short: "12. Consensus PoA & Validateurs",
+                    title: "Chapitre 12 — Consensus Proof-of-Authority (PoA) et Sécurité du Réseau",
+                    badge: "PoA Mainnet",
+                    core: "Pour garantir une disponibilité continue et un coût énergétique quasi nul, Nexus Core Layer-1 repose sur un consensus Proof-of-Authority (PoA). Les blocs ne sont produits que par des nœuds validateurs autorisés et inscrits dans la configuration Genesis du réseau.",
+                    cryptoFocus: "Chaque bloc forgé intègre une racine de Merkle (arbre binaire SHA-256 encodé en Base58) scellant toutes les transactions incluses, ainsi que l'empreinte cryptographique du bloc précédent.",
+                    l1Focus: "Pour l'utilisateur de Nexus Wallet, cela se traduit par une cadence prévisible de 2 secondes par bloc, aucune guerre de frais de gaz et une protection robuste contre les attaques à 51 %.",
+                    bestPractice: "Les validateurs officiels suivent des procédures strictes de sauvegarde atomique afin de garantir l'absence de perte de données.",
+                    tech: "Consensus : PoA | Arbre : Racine de Merkle Base58 SHA-256 | Blocs : Chaînage immuable.",
+                    rows: [
+                        ["Autorité de bloc", "Validateurs Genesis", "Liste blanche vérifiée", "Sécurité institutionnelle"],
+                        ["Empreinte", "Racine de Merkle Base58", "Scelle toutes les transactions", "Intégrité inviolable"],
+                        ["Consommation", "Très basse", "Aucun minage énergivore", "Blockchain écologique"],
+                        ["Expérience", "Frais prévisibles", "Cadence fixe 2 000 ms", "Confort au quotidien"]
+                    ]
+                },
+                en: {
+                    short: "12. PoA Consensus & Validators",
+                    title: "Chapter 12 — Proof-of-Authority (PoA) Consensus and Network Security",
+                    badge: "PoA Mainnet",
+                    core: "To guarantee high availability and a near-zero energy footprint, Nexus Core Layer-1 operates under Proof-of-Authority (PoA) consensus. Blocks can only be forged by authorized validator nodes listed in the network's Genesis configuration.",
+                    cryptoFocus: "Every forged block includes a Base58 SHA-256 Merkle root sealing all included transactions, alongside the cryptographic hash of the previous block.",
+                    l1Focus: "For Nexus Wallet users, this translates into a predictable 2-second block time, no gas-fee wars, and strong defense against 51% attacks.",
+                    bestPractice: "Official validators perform atomic ledger writes to ensure continuous state integrity.",
+                    tech: "Consensus: PoA | Tree: Base58 SHA-256 Merkle root | Blocks: Immutable chain.",
+                    rows: [
+                        ["Block authority", "Genesis validators", "Verified allowlist", "Institutional security"],
+                        ["Commitment", "Base58 Merkle root", "Seals all transactions", "Tamper-proof integrity"],
+                        ["Energy use", "Ultra-low", "No wasteful mining", "Eco-friendly Layer-1"],
+                        ["User UX", "Predictable fees", "Fixed 2,000 ms rhythm", "Reliable daily use"]
+                    ]
+                }
+            },
+            {
+                id: "ch-13", num: "13", icon: "fa-magnifying-glass-chart", color: "text-sky-600 bg-sky-500/10", domainCode: "NW-DOC-13",
+                fr: {
+                    short: "13. Explorateur NexusScan",
+                    title: "Chapitre 13 — Vérifier vos Transactions sur l'Explorateur NexusScan",
+                    badge: "Transparence",
+                    core: "NexusScan (NexusScan.html) est l'explorateur de blocs officiel de la blockchain Nexus Core Layer-1. Il permet à tout utilisateur de Nexus Wallet de consulter publiquement l'état du réseau, les derniers blocs forgés, le classement des détenteurs et le détail de n'importe quelle transaction.",
+                    cryptoFocus: "Grâce à la transparence cryptographique du registre public, chaque partie d'un paiement commercial peut vérifier indépendamment qu'un transfert en ₳ a bien été inclus dans un bloc validé.",
+                    l1Focus: "L'explorateur affiche également la parité de référence (1 ₳ = 1 XOF) et l'offre totale Genesis de 100 milliards d'unités pour une totale clarté.",
+                    bestPractice: "En cas de litige commercial, transmettez le hash de transaction issu de Nexus Wallet afin qu'il soit vérifié directement sur NexusScan.",
+                    tech: "Explorateur : NexusScan.html | Données : Blocs, TX, Soldes, Détenteurs.",
+                    rows: [
+                        ["Suivi de bloc", "Index & horodatage", "Cadence de 2 secondes", "Visibilité temps réel"],
+                        ["Preuve de paiement", "Hash de transaction", "Statut validé on-chain", "Zéro contestation"],
+                        ["Détenteurs", "Soldes > 0 microA", "Transparence de distribution", "Audit communautaire"],
+                        ["Confidentialité", "Pseudonyme Base58", "Pas de nom civil public", "Équilibre privé/public"]
+                    ]
+                },
+                en: {
+                    short: "13. NexusScan Explorer",
+                    title: "Chapter 13 — Verifying Your Transactions on the NexusScan Explorer",
+                    badge: "Transparency",
+                    core: "NexusScan (NexusScan.html) is the official block explorer for the Nexus Core Layer-1 blockchain. It allows any Nexus Wallet user to publicly inspect network health, newly forged blocks, holder rankings, and individual transaction details.",
+                    cryptoFocus: "Through cryptographic ledger transparency, both parties in a commercial payment can independently verify that an ₳ transfer has been finalized in a valid block.",
+                    l1Focus: "The explorer also shows the reference parity (1 ₳ = 1 XOF) and the fixed 100 billion Genesis supply for full clarity.",
+                    bestPractice: "To resolve a payment question, share your Nexus Wallet transaction hash so it can be verified directly on NexusScan.",
+                    tech: "Explorer: NexusScan.html | Data: Blocks, TXs, Balances, Holders.",
+                    rows: [
+                        ["Block view", "Index & timestamp", "2-second cadence", "Live visibility"],
+                        ["Payment proof", "Transaction hash", "Finalized on-chain status", "Dispute-proof receipt"],
+                        ["Holders", "Balances > 0 microA", "Distribution transparency", "Community audit"],
+                        ["Privacy", "Pseudonymous Base58", "No legal names on-chain", "Balanced privacy"]
+                    ]
+                }
+            },
+            {
+                id: "ch-14", num: "14", icon: "fa-database", color: "text-indigo-600 bg-indigo-500/10", domainCode: "NW-DOC-14",
+                fr: {
+                    short: "14. Persistance & Résilience L1",
+                    title: "Chapitre 14 — Persistance Atomique & Résilience des Nœuds Nexus Core",
+                    badge: "Fiabilité",
+                    core: "La fiabilité des soldes affichés dans Nexus Wallet repose sur le mécanisme de persistance atomique du registre NexusLedgerState. Chaque mise à jour d'état est d'abord écrite dans un fichier temporaire sécurisé avant d'être substituée au fichier principal.",
+                    cryptoFocus: "Ce procédé (écriture temporaire puis renommage atomique) protège le registre contre toute corruption en cas de coupure de courant ou d'arrêt imprévu d'un serveur validateur.",
+                    l1Focus: "En cas de redémarrage, les signaux système déclenchent une sauvegarde propre du registre et une reconnexion immédiate au réseau pair-à-pair.",
+                    bestPractice: "Vos fonds ne dépendent jamais d'une session active dans l'application mobile : tant que le registre est intact, vos ₳ sont en sécurité.",
+                    tech: "Sauvegarde : Écriture atomique temp -> rename | Arrêt propre : SIGINT / SIGTERM.",
+                    rows: [
+                        ["Intégrité disque", "Écriture atomique", "Empêche les fichiers tronqués", "Zéro corruption d'état"],
+                        ["Reprise après arrêt", "Chargement automatique", "Restaure soldes & nonces", "Continuité immédiate"],
+                        ["Réseau P2P", "Diffusion pairs", "Propagation redondante", "Haute disponibilité"],
+                        ["Indépendance", "Portefeuille léger", "Pas besoin de garder l'app ouverte", "Confort mobile"]
+                    ]
+                },
+                en: {
+                    short: "14. Persistence & L1 Resilience",
+                    title: "Chapter 14 — Atomic Persistence & Resilience of Nexus Core Nodes",
+                    badge: "Reliability",
+                    core: "The reliability of balances shown in Nexus Wallet is backed by NexusLedgerState's atomic persistence mechanism. Every state snapshot is first written to a temporary file before atomically replacing the main ledger file.",
+                    cryptoFocus: "This temp-write-and-rename strategy protects the ledger against file corruption during power outages or unexpected node restarts.",
+                    l1Focus: "Graceful shutdown handlers flush state cleanly before closing peer-to-peer connections.",
+                    bestPractice: "Your funds never rely on keeping the mobile app open—as long as the ledger exists, your ₳ are safely recorded.",
+                    tech: "Backup: Atomic temp -> rename | Graceful exit: SIGINT / SIGTERM.",
+                    rows: [
+                        ["Disk integrity", "Atomic replacement", "Prevents partial writes", "Zero state corruption"],
+                        ["Restart recovery", "Automatic load", "Restores balances & nonces", "Fast recovery"],
+                        ["P2P network", "Peer propagation", "Redundant distribution", "High availability"],
+                        ["Independence", "Light client UX", "No background sync required", "Battery friendly"]
+                    ]
+                }
+            },
+            {
+                id: "ch-15", num: "15", icon: "fa-clock-rotate-left", color: "text-teal-600 bg-teal-500/10", domainCode: "NW-DOC-15",
+                fr: {
+                    short: "15. Historique & Traçabilité",
+                    title: "Chapitre 15 — Historique des Opérations, Filtres et Export de Reçus",
+                    badge: "Comptabilité",
+                    core: "Nexus Wallet enregistre et présente un historique détaillé de toutes vos transactions entrantes et sortantes. Chaque ligne affiche clairement la nature de l'opération, l'horodatage précis, le montant en ₳, l'équivalent FCFA et le statut de confirmation.",
+                    cryptoFocus: "Les données d'historique proviennent directement du registre immuable Nexus Core Layer-1 : elles ne peuvent être ni altérées, ni supprimées rétroactivement.",
+                    l1Focus: "En touchant n'importe quelle transaction, l'utilisateur accède à la fiche détaillée incluant le numéro de bloc, l'adresse de contrepartie et le hash unique de preuve.",
+                    bestPractice: "Utilisez l'historique détaillé pour votre suivi mensuel de dépenses ou la justification comptable de vos activités commerciales.",
+                    tech: "Source : Registre on-chain | Statuts : En attente (pending) / Confirmée (success).",
+                    rows: [
+                        ["Dépôts", "Badge vert entrant", "Montant + équivalent XOF", "Lecture instantanée"],
+                        ["Envois", "Badge sortant", "Inclut frais éventuels", "Suivi des sorties"],
+                        ["Détails", "Bloc & hash Base58", "Lien vers NexusScan", "Justificatif officiel"],
+                        ["Fiabilité", "Immuable", "Issu de la Layer-1", "Audit sans faille"]
+                    ]
+                },
+                en: {
+                    short: "15. History & Traceability",
+                    title: "Chapter 15 — Transaction History, Filtering, and Receipt Tracking",
+                    badge: "Accounting",
+                    core: "Nexus Wallet displays a detailed history of all incoming and outgoing transactions. Each row clearly shows the transaction type, exact timestamp, amount in ₳, FCFA equivalent, and confirmation status.",
+                    cryptoFocus: "History records are fetched directly from the immutable Nexus Core Layer-1 ledger—they cannot be altered or deleted retroactively.",
+                    l1Focus: "Tapping any transaction opens its full detail card with block height, counterparty address, and unique Base58 proof hash.",
+                    bestPractice: "Use your detailed transaction history for personal budgeting or commercial accounting reconciliation.",
+                    tech: "Source: On-chain ledger | Statuses: Pending / Confirmed (success).",
+                    rows: [
+                        ["Incoming", "Green deposit badge", "Amount + XOF equivalent", "Quick scanning"],
+                        ["Outgoing", "Sent badge", "Includes any network fee", "Expense tracking"],
+                        ["Detail view", "Block & Base58 hash", "Direct NexusScan link", "Official receipt"],
+                        ["Reliability", "Immutable", "Pulled from Layer-1", "Tamper-proof audit"]
+                    ]
+                }
+            },
+            {
+                id: "ch-16", num: "16", icon: "fa-store", color: "text-orange-600 bg-orange-500/10", domainCode: "NW-DOC-16",
+                fr: {
+                    short: "16. Usage Marchand & B2B",
+                    title: "Chapitre 16 — Accepter l'AG-COIN (₳) avec Nexus Wallet en Commerce",
+                    badge: "Marchands & B2B",
+                    core: "Grâce à la parité stable 1 ₳ = 1 FCFA et aux confirmations en 2 secondes, Nexus Wallet constitue une solution d'encaissement idéale pour les boutiques, prestataires de services et entreprises au Burkina Faso et en Afrique de l'Ouest.",
+                    cryptoFocus: "Les encaissements reçus sur votre adresse professionnelle ADC... sont directement acquis et sécurisés dans votre portefeuille non-custodial, sans blocage ni délai de règlement bancaire.",
+                    l1Focus: "Chaque vente génère une preuve cryptographique permanente sur Nexus Core Layer-1, facilitant le rapprochement comptable quotidien.",
+                    bestPractice: "Affichez votre QR code Nexus Wallet en caisse et activez les notifications push pour valider immédiatement les paiements clients.",
+                    tech: "Règlement : ~2 secondes | Parité : 1 ₳ = 1 FCFA | Intermédiaire : Aucun.",
+                    rows: [
+                        ["Encaissement", "QR Code en caisse", "Scan instantané client", "Zéro erreur de saisie"],
+                        ["Vitesse", "Confirmation 2 s", "Alerte push immédiate", "Fluidité en file d'attente"],
+                        ["Comptabilité", "1 ₳ = 1 FCFA", "Aucun calcul de change", "Simplicité pour les équipes"],
+                        ["Souveraineté", "Fonds disponibles de suite", "Contrôle total marchand", "Trésorerie réactive"]
+                    ]
+                },
+                en: {
+                    short: "16. Merchant & B2B Use",
+                    title: "Chapter 16 — Accepting AG-COIN (₳) with Nexus Wallet in Business",
+                    badge: "Merchants & B2B",
+                    core: "With its fixed 1 ₳ = 1 FCFA parity and 2-second confirmations, Nexus Wallet is an ideal payment acceptance tool for shops, service providers, and enterprises across Burkina Faso and West Africa.",
+                    cryptoFocus: "Payments sent to your business ADC... address are immediately settled in your non-custodial wallet with no settlement holds or bank delays.",
+                    l1Focus: "Every sale creates a permanent cryptographic receipt on Nexus Core Layer-1, streamlining daily reconciliation.",
+                    bestPractice: "Display your Nexus Wallet QR code at checkout and turn on push notifications to confirm customer payments on the spot.",
+                    tech: "Settlement: ~2 seconds | Parity: 1 ₳ = 1 FCFA | Middlemen: None.",
+                    rows: [
+                        ["Checkout", "Printed or screen QR", "Instant customer scan", "No typing errors"],
+                        ["Speed", "2-second finality", "Instant push confirmation", "Fast checkout lines"],
+                        ["Accounting", "1 ₳ = 1 FCFA", "No FX conversion needed", "Staff-friendly"],
+                        ["Liquidity", "Instant access", "Full merchant custody", "Agile cash flow"]
+                    ]
+                }
+            },
+            {
+                id: "ch-17", num: "17", icon: "fa-user-shield", color: "text-red-600 bg-red-500/10", domainCode: "NW-DOC-17",
+                fr: {
+                    short: "17. Protection contre la Fraude",
+                    title: "Chapitre 17 — Sécurité Utilisateur, Anti-Phishing & Bonnes Pratiques",
+                    badge: "Sécurité Critique",
+                    core: "Dans un modèle non-custodial comme Nexus Wallet, la sécurité repose sur l'alliance entre une cryptographie de haut niveau et la vigilance de l'utilisateur. Les transactions validées sur Nexus Core Layer-1 étant irréversibles, la prévention est essentielle.",
+                    cryptoFocus: "Ne saisissez jamais votre phrase de récupération ou votre clé privée sur un site web tiers, un formulaire inconnu ou une application non officielle.",
+                    l1Focus: "Atlas & Duc Corporation ne vous contactera jamais par message privé, email ou téléphone pour vous demander vos clés secrètes ou un transfert de vérification.",
+                    bestPractice: "Activez la biométrie (empreinte digitale ou reconnaissance faciale) et verrouillez votre téléphone avec un code fort.",
+                    tech: "Support officiel : support.html | Règle d'or : Vos clés = Vos fonds.",
+                    rows: [
+                        ["Phishing", "Vérifiez toujours l'URL", "Seuls les canaux officiels A&D", "Évite le vol de clé"],
+                        ["Support client", "Ne demande jamais la seed", "Assistance via support.html", "Protection contre l'usurpation"],
+                        ["Appareil", "Mises à jour OS & app", "Verrouillage biométrique actif", "Défense locale"],
+                        ["Vérification", "Relire adresse & montant", "Transactions irréversibles", "Zéro erreur d'envoi"]
+                    ]
+                },
+                en: {
+                    short: "17. Fraud & Phishing Defense",
+                    title: "Chapter 17 — User Security, Anti-Phishing & Best Practices",
+                    badge: "Critical Security",
+                    core: "In a non-custodial wallet like Nexus Wallet, security relies on combining strong cryptography with user vigilance. Because Nexus Core Layer-1 transactions are irreversible, prevention is paramount.",
+                    cryptoFocus: "Never enter your recovery phrase or private key on any third-party website, unknown form, or unofficial application.",
+                    l1Focus: "Atlas & Duc Corporation will never contact you by direct message, email, or phone asking for your secret keys or a verification transfer.",
+                    bestPractice: "Enable biometric unlock (fingerprint or Face ID) and secure your phone with a strong passcode.",
+                    tech: "Official support: support.html | Golden rule: Your keys = Your funds.",
+                    rows: [
+                        ["Phishing", "Verify URLs & sources", "Only official A&D channels", "Prevents key theft"],
+                        ["Customer support", "Never asks for seed phrase", "Help via support.html", "Impersonation defense"],
+                        ["Device", "Keep OS & app updated", "Biometric lock enabled", "Local protection"],
+                        ["Double-check", "Review address & amount", "Irreversible transfers", "Prevents mis-sends"]
+                    ]
+                }
+            },
+            {
+                id: "ch-18", num: "18", icon: "fa-circle-question", color: "text-amber-700 bg-amber-500/10", domainCode: "NW-DOC-18",
+                fr: {
+                    short: "18. Dépannage & Questions Fréquentes",
+                    title: "Chapitre 18 — Résolution des Incidents Courants & FAQ Nexus Wallet",
+                    badge: "Dépannage",
+                    core: "Si une transaction semble tarder ou si votre solde ne se met pas immédiatement à jour, commencez par vérifier la qualité de votre connexion Internet et tirez l'écran vers le bas pour forcer une actualisation.",
+                    cryptoFocus: "En cas de changement ou de perte de téléphone, réinstallez Nexus Wallet sur votre nouvel appareil et sélectionnez « Importer un portefeuille » avec votre phrase de récupération sauvegardée.",
+                    l1Focus: "Si une transaction échoue avec un message de synchronisation, l'application resynchronise automatiquement votre compteur de séquence (nonce) avec le nœud Nexus Core Layer-1.",
+                    bestPractice: "Pour toute question technique persistante, joignez uniquement votre adresse publique ADC... ou le hash de transaction lors de votre demande sur support.html.",
+                    tech: "Assistance : support.html | Diagnostic : Connexion + Refresh + Vérification NexusScan.",
+                    rows: [
+                        ["Solde figé", "Connexion réseau faible", "Actualiser (pull-to-refresh)", "Mise à jour immédiate"],
+                        ["Téléphone perdu", "Réinstaller l'application", "Restaurer via la phrase secrète", "Récupération intégrale"],
+                        ["TX en attente", "Attente du bloc (2 s)", "Vérifier le hash sur NexusScan", "Confirmation claire"],
+                        ["Support B2B", "Ticket support.html", "Fournir uniquement l'adresse ADC...", "Réponse sécurisée"]
+                    ]
+                },
+                en: {
+                    short: "18. Troubleshooting & FAQ",
+                    title: "Chapter 18 — Common Troubleshooting & Nexus Wallet FAQ",
+                    badge: "Troubleshooting",
+                    core: "If a transaction appears delayed or your balance does not refresh right away, check your Internet connection and pull down on the home screen to trigger a manual refresh.",
+                    cryptoFocus: "If you lose or replace your phone, reinstall Nexus Wallet on your new device and choose 'Import Wallet' using your saved recovery phrase.",
+                    l1Focus: "If a transfer fails with a sync notice, the app automatically refreshes your sequence counter (nonce) from the Nexus Core Layer-1 node.",
+                    bestPractice: "When contacting support, share only your public ADC... address or transaction hash—never your recovery phrase.",
+                    tech: "Help desk: support.html | Check: Connection + Refresh + NexusScan.",
+                    rows: [
+                        ["Stale balance", "Weak mobile signal", "Pull down to refresh", "Instant update"],
+                        ["Lost phone", "Reinstall Nexus Wallet", "Restore with recovery phrase", "Full recovery"],
+                        ["Pending TX", "Waiting for block (2s)", "Check hash on NexusScan", "Clear status"],
+                        ["B2B support", "support.html ticket", "Share ADC... address only", "Safe assistance"]
+                    ]
+                }
+            },
+            {
+                id: "ch-19", num: "19", icon: "fa-code", color: "text-slate-700 bg-slate-200", domainCode: "NW-DOC-19",
+                fr: {
+                    short: "19. Ressources Développeurs (API)",
+                    title: "Chapitre 19 — Intégration Technique & Renvoi vers la Documentation API",
+                    badge: "Développeurs",
+                    core: "La présente page est volontairement dédiée à l'application Nexus Wallet et à l'architecture conceptuelle de la blockchain Nexus Core Layer-1 afin de rester claire et accessible à tous les utilisateurs.",
+                    cryptoFocus: "Les développeurs souhaitant connecter des boutiques en ligne, des ERP ou des services partenaires disposent d'une documentation technique complète sur la page dédiée api.html.",
+                    l1Focus: "Vous y trouverez les spécifications des requêtes JSON-RPC, les formats de signature, les routes de consultation de soldes et les exemples d'intégration.",
+                    bestPractice: "Utilisez toujours des environnements sécurisés côté serveur pour vos intégrations marchandes et ne stockez jamais de clés privées en clair dans un dépôt de code.",
+                    tech: "Portail API dédié : api.html | Explorateur : NexusScan.html.",
+                    rows: [
+                        ["Manuel Wallet", "documentation.html", "Fonctionnement & sécurité (ici)", "Utilisateurs & partenaires"],
+                        ["Référence API", "api.html", "Endpoints RPC & REST détaillés", "Développeurs"],
+                        ["Explorateur", "NexusScan.html", "Suivi des blocs et transactions", "Audit public"],
+                        ["Support technique", "support.html", "Accompagnement B2B", "Intégrateurs"]
+                    ]
+                },
+                en: {
+                    short: "19. Developer Resources (API)",
+                    title: "Chapter 19 — Technical Integration & Link to API Documentation",
+                    badge: "Developers",
+                    core: "This page is intentionally focused on the Nexus Wallet application and the architectural foundations of the Nexus Core Layer-1 blockchain to keep it clear and accessible.",
+                    cryptoFocus: "Developers looking to connect e-commerce stores, ERPs, or partner services can find full technical specifications on the dedicated api.html page.",
+                    l1Focus: "There you will find JSON-RPC request specifications, signature formats, balance query routes, and integration examples.",
+                    bestPractice: "Always secure merchant integrations server-side and never commit private keys to code repositories.",
+                    tech: "Dedicated API portal: api.html | Explorer: NexusScan.html.",
+                    rows: [
+                        ["Wallet Manual", "documentation.html", "App usage & security (this page)", "Users & partners"],
+                        ["API Reference", "api.html", "Detailed RPC & REST endpoints", "Developers"],
+                        ["Explorer", "NexusScan.html", "Live blocks and transactions", "Public audit"],
+                        ["Tech Support", "support.html", "B2B onboarding help", "Integrators"]
+                    ]
+                }
+            },
+            {
+                id: "ch-20", num: "20", icon: "fa-building-columns", color: "text-indGold bg-amber-500/10", domainCode: "NW-DOC-20",
+                fr: {
+                    short: "20. Gouvernance & Cadre Légal",
+                    title: "Chapitre 20 — Gouvernance d'Atlas & Duc Corporation & Documents Officiels",
+                    badge: "Institutionnel",
+                    core: "Nexus Wallet et la blockchain propriétaire Nexus Core Layer-1 sont développés, maintenus et opérés par Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025 du 11 juillet 2025), dirigée par son Président Fondateur et Directeur Général Yougma Thierry Joël.",
+                    cryptoFocus: "La société défend une vision de souveraineté numérique et d'inclusion financière durable, en mettant à disposition des outils cryptographiques modernes adaptés aux réalités économiques locales.",
+                    l1Focus: "L'ensemble des règles d'utilisation de l'application et des engagements de protection des données est détaillé dans les pages Wallet CGU (wallet_cgu.html) et Politique de Confidentialité (privacy.html).",
+                    bestPractice: "Consultez régulièrement les conditions d'utilisation et les mises à jour officielles publiées par Atlas & Duc Corporation.",
+                    tech: "Siège : Bobo-Dioulasso Secteur 20 | BP 131 Koupéla, Kouritenga | Burkina Faso.",
+                    rows: [
+                        ["Éditeur", "Atlas & Duc Corporation", "Récépissé N° PHUE-3539/2025", "Personne morale enregistrée"],
+                        ["Direction", "Yougma Thierry Joël", "Président Fondateur & DG", "Gouvernance souveraine"],
+                        ["Conditions d'usage", "wallet_cgu.html", "Droits & obligations Wallet", "Cadre contractuel"],
+                        ["Confidentialité", "privacy.html", "Protection des données KYC", "Respect de la vie privée"]
+                    ]
+                },
+                en: {
+                    short: "20. Governance & Legal Notice",
+                    title: "Chapter 20 — Atlas & Duc Corporation Governance & Official Documents",
+                    badge: "Institutional",
+                    core: "Nexus Wallet and the proprietary Nexus Core Layer-1 blockchain are developed, maintained, and operated by Atlas & Duc Corporation (Receipt N° PHUE-3539/2025 of July 11, 2025), led by President Founder and CEO Yougma Thierry Joël.",
+                    cryptoFocus: "The company champions digital sovereignty and sustainable financial inclusion by delivering modern cryptographic tools tailored to local economic realities.",
+                    l1Focus: "All rules governing wallet usage and personal data protection are detailed in the Wallet Terms of Use (wallet_cgu.html) and Privacy Policy (privacy.html).",
+                    bestPractice: "Periodically review the terms of use and official updates published by Atlas & Duc Corporation.",
+                    tech: "HQ: Bobo-Dioulasso Sector 20 | BP 131 Koupéla, Kouritenga | Burkina Faso.",
+                    rows: [
+                        ["Publisher", "Atlas & Duc Corporation", "Receipt N° PHUE-3539/2025", "Registered entity"],
+                        ["Leadership", "Yougma Thierry Joël", "President Founder & CEO", "Sovereign governance"],
+                        ["Terms of Use", "wallet_cgu.html", "Wallet rights & duties", "Contractual framework"],
+                        ["Privacy Policy", "privacy.html", "KYC data protection", "User privacy"]
                     ]
                 }
             }
         ];
-
-        const extraChapters = [
-            {
-                id: "chapter-11",
-                num: "11",
-                icon: "fa-wallet",
-                color: "text-indAccent bg-indAccent/10",
-                domainCode: "DOC-NEX-11",
-                fr: {
-                    short: "11. Cycle de Vie d'un Transfert ₳",
-                    title: "Chapitre 11 — Cycle de Vie Complet d'un Transfert ₳ de Nexus Wallet Pro à la Mempool",
-                    badge: "Flux Transactionnel",
-                    core: "Lorsqu'un utilisateur envoie des ₳ depuis Nexus Wallet Pro, l'application prépare un transfert avec from, to, amountMicro, feeMicro, nonce, publicKey, hash et signature, puis appelle nexus_sendRawTransaction sur le nœud RPC.",
-                    cryptoFocus: "Le nœud vérifie la correspondance entre tx.from et deriveNexusAddress(tx.publicKey), contrôle le nonce et le solde (amountMicro + feeMicro), puis vérifie la signature ECDSA secp256k1.",
-                    operationalFocus: "Une fois acceptée, la transaction est placée dans mempool (status: 'pending'), les soldes et le nonce sont mis à jour et l'événement NEW_TRANSACTION est diffusé aux pairs P2P.",
-                    legalFocus: "Lors du prochain cycle forgeBlock(), la transaction est incluse dans le bloc forgé et peut déclencher une notification FCM.",
-                    tech: "Flux : Nexus Wallet Pro -> nexus_sendRawTransaction -> mempool -> forgeBlock() -> Bloc.",
-                    rows: [
-                        ["Préparation", "txData + hash + signature", "Calculé côté client avant envoi", "Signature de l'ordre"],
-                        ["Réception RPC", "nexus_sendRawTransaction", "Vérification nonce, solde & ECDSA", "Admission mempool"],
-                        ["Propagation", "p2pServer.broadcast", "Message NEW_TRANSACTION", "Diffusion aux pairs"],
-                        ["Inclusion", "forgeBlock()", "Ajoutée au bloc suivant (2 000 ms)", "Inscription au registre"]
-                    ]
-                },
-                en: {
-                    short: "11. ₳ Transfer Lifecycle",
-                    title: "Chapter 11 — End-to-End Lifecycle of an ₳ Transfer from Nexus Wallet Pro to Mempool",
-                    badge: "Transaction Flow",
-                    core: "When a user sends ₳ from Nexus Wallet Pro, the client builds a transfer with from, to, amountMicro, feeMicro, nonce, publicKey, hash, and signature, then calls nexus_sendRawTransaction on the RPC node.",
-                    cryptoFocus: "The node checks that tx.from matches deriveNexusAddress(tx.publicKey), validates nonce and balance (amountMicro + feeMicro), and verifies the secp256k1 ECDSA signature.",
-                    operationalFocus: "Once accepted, the transaction enters mempool (status: 'pending'), balances and nonce are updated, and NEW_TRANSACTION is broadcast to P2P peers.",
-                    legalFocus: "During the next forgeBlock() tick, the transaction is included in the forged block and may trigger an FCM alert.",
-                    tech: "Flow: Nexus Wallet Pro -> nexus_sendRawTransaction -> mempool -> forgeBlock() -> Block.",
-                    rows: [
-                        ["Payload build", "txData + hash + signature", "Prepared before RPC submission", "Signed transfer"],
-                        ["RPC intake", "nexus_sendRawTransaction", "Checks nonce, balance & ECDSA", "Mempool admission"],
-                        ["Gossip", "p2pServer.broadcast", "NEW_TRANSACTION message", "Peer propagation"],
-                        ["Block inclusion", "forgeBlock()", "Included in next block (2,000 ms)", "Recorded in ledger"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-12",
-                num: "12",
-                icon: "fa-arrows-rotate",
-                color: "text-amber-600 bg-amber-500/10",
-                domainCode: "DOC-NEX-12",
-                fr: {
-                    short: "12. Migration de Portefeuille",
-                    title: "Chapitre 12 — Migration de Portefeuille via nexus_migrateWallet dans Nexus Wallet Pro",
-                    badge: "Migration de Compte",
-                    core: "La méthode RPC nexus_migrateWallet permet de rapatrier le solde en microA d'une ancienne adresse dérivée du hash SHA-256 de la clé privée vers la nouvelle adresse dérivée de la clé publique compressée secp256k1 (getPublic(true, 'hex')).",
-                    cryptoFocus: "Si l'ancienne adresse et la nouvelle adresse sont identiques, la méthode retourne { status: 'already_migrated' } ; si le solde vaut 0n, elle retourne { status: 'empty' }.",
-                    operationalFocus: "En cas de solde positif, une transaction de type 'migration' transfère balanceMicro de oldAddress vers newAddress, met à jour les soldes et le nonce, et diffuse NEW_TRANSACTION.",
-                    legalFocus: "Permet aux utilisateurs de Nexus Wallet de sécuriser et centraliser leurs fonds sur l'adresse associée à leur paire de clés secp256k1.",
-                    tech: "Méthode : nexus_migrateWallet([privateKeyHex]) | Type TX : 'migration'.",
-                    rows: [
-                        ["Ancienne adresse", "deriveNexusAddress(SHA256(privKeyBuf))", "Adresse historique dérivée du hash", "Compte source"],
-                        ["Nouvelle adresse", "deriveNexusAddress(pubKey.getPublic(true, 'hex'))", "Adresse dérivée de la clé publique", "Compte cible"],
-                        ["Statuts retour", "already_migrated / empty / success", "Inclut oldAddress, newAddress, amountMicro, txHash", "Suivi de migration"],
-                        ["Diffusion", "NEW_TRANSACTION", "Transmise via p2pServer.broadcast", "Synchronisation"]
-                    ]
-                },
-                en: {
-                    short: "12. Wallet Migration",
-                    title: "Chapter 12 — Wallet Migration via nexus_migrateWallet in Nexus Wallet Pro",
-                    badge: "Account Migration",
-                    core: "nexus_migrateWallet sweeps the microA balance from a legacy address derived from SHA-256 of the private key buffer to the address derived from the compressed secp256k1 public key (getPublic(true, 'hex')).",
-                    cryptoFocus: "If oldAddress equals newAddress, it returns { status: 'already_migrated' }; if balance is 0n, it returns { status: 'empty' }.",
-                    operationalFocus: "When balance is positive, a 'migration' transaction moves balanceMicro from oldAddress to newAddress, updates balances and nonce, and broadcasts NEW_TRANSACTION.",
-                    legalFocus: "Helps Nexus Wallet users consolidate funds onto the address matching their secp256k1 public key.",
-                    tech: "Method: nexus_migrateWallet([privateKeyHex]) | TX Type: 'migration'.",
-                    rows: [
-                        ["Legacy address", "deriveNexusAddress(SHA256(privKeyBuf))", "Derived from private key hash", "Source address"],
-                        ["New address", "deriveNexusAddress(pubKey.getPublic(true, 'hex'))", "Derived from compressed public key", "Destination address"],
-                        ["Return statuses", "already_migrated / empty / success", "Includes oldAddress, newAddress, amountMicro, txHash", "Migration result"],
-                        ["P2P broadcast", "NEW_TRANSACTION", "Sent via p2pServer.broadcast", "Network update"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-13",
-                num: "13",
-                icon: "fa-chart-line",
-                color: "text-emerald-600 bg-emerald-500/10",
-                domainCode: "DOC-NEX-13",
-                fr: {
-                    short: "13. Cotation ₳, Ticker & Carnet d'Ordres",
-                    title: "Chapitre 13 — Cotation /api/price, Ticker /api/exchange/ticker et Carnet d'Ordres",
-                    badge: "Marché & Parité",
-                    core: "Les routes REST exposent les informations de cotation et de marché liées à la pièce ₳ (AG-COIN) : /api/price retourne price_xof: 1.00 et price_usd: 0.0016, tandis que /api/exchange/ticker publie la paire AGCOIN_XOF avec last_price: '1.00'.",
-                    cryptoFocus: "Le volume sur 24 heures dans /api/exchange/ticker est calculé à partir des transactions des dernières 24 heures impliquant DEX_RESERVE_ADDRESS, avec un plancher par défaut de '1050.00' si aucune transaction récente n'a eu lieu.",
-                    operationalFocus: "/api/exchange/orderbook expose un carnet de référence (bids et asks à '1.00' pour '50000000.00') et /api/exchange/assets détaille les paramètres de retrait et de frais (0.00).",
-                    legalFocus: "Ces routes facilitent la lecture du prix et de l'état du marché par Nexus Wallet Pro, NexusScan et les partenaires.",
-                    tech: "Routes : /api/price, /api/exchange/ticker, /api/exchange/orderbook, /api/exchange/assets.",
-                    rows: [
-                        ["Prix de référence", "price_xof: 1.00, price_usd: 0.0016", "Route GET /api/price", "Parité 1 ₳ = 1 XOF"],
-                        ["Ticker 24h", "AGCOIN_XOF", "Route GET /api/exchange/ticker", "Volume & dernier prix"],
-                        ["Carnet d'ordres", "bids & asks", "Route GET /api/exchange/orderbook", "Liquidité de référence"],
-                        ["Actif AGCOIN", "can_deposit & can_withdraw: true", "Route GET /api/exchange/assets", "Limites & frais 0.00"]
-                    ]
-                },
-                en: {
-                    short: "13. ₳ Pricing, Ticker & Orderbook",
-                    title: "Chapter 13 — /api/price Quote, /api/exchange/ticker, and Reference Orderbook",
-                    badge: "Pricing & Market",
-                    core: "REST routes expose pricing and market data for ₳ (AG-COIN): /api/price returns price_xof: 1.00 and price_usd: 0.0016, while /api/exchange/ticker publishes AGCOIN_XOF with last_price: '1.00'.",
-                    cryptoFocus: "24-hour volume in /api/exchange/ticker aggregates transactions from the last 24 hours touching DEX_RESERVE_ADDRESS, defaulting to '1050.00' when zero.",
-                    operationalFocus: "/api/exchange/orderbook returns sample bids and asks at '1.00' for '50000000.00', and /api/exchange/assets lists deposit/withdrawal flags, limits, and 0.00 fees.",
-                    legalFocus: "Supports price display and market integration for Nexus Wallet Pro, NexusScan, and partners.",
-                    tech: "Routes: /api/price, /api/exchange/ticker, /api/exchange/orderbook, /api/exchange/assets.",
-                    rows: [
-                        ["Price quote", "price_xof: 1.00, price_usd: 0.0016", "GET /api/price", "1 ₳ = 1 XOF reference"],
-                        ["24h ticker", "AGCOIN_XOF", "GET /api/exchange/ticker", "24h volume & price"],
-                        ["Orderbook", "bids & asks", "GET /api/exchange/orderbook", "Reference depth"],
-                        ["AGCOIN asset", "can_deposit & can_withdraw: true", "GET /api/exchange/assets", "Limits & 0.00 fees"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-14",
-                num: "14",
-                icon: "fa-users",
-                color: "text-indigo-600 bg-indigo-500/10",
-                domainCode: "DOC-NEX-14",
-                fr: {
-                    short: "14. Détenteurs & Historique des TX",
-                    title: "Chapitre 14 — Consultation des Détenteurs (/api/holders) et Historique d'Adresse",
-                    badge: "Explorateur & Audit",
-                    core: "La route GET /api/holders parcourt ledger.balances pour retourner les adresses dont le solde est supérieur à 0n, accompagnées de balanceMicro et balanceFormatted, triées par ordre croissant de balanceMicro.",
-                    cryptoFocus: "La méthode RPC nexus_getTransactionHistory([address, limit]) retourne les transactions récentes impliquant l'adresse (en tant qu'expéditeur ou destinataire), avec hash, value, gasUsed, timestamp, blockNumberDec, status et type.",
-                    operationalFocus: "La route GET /api/transactions retourne jusqu'à 100 transactions récentes issues des blocs du registre.",
-                    legalFocus: "Permet à Nexus Wallet Pro et aux utilisateurs de vérifier leurs mouvements et aux partenaires de consulter l'activité on-chain.",
-                    tech: "Routes & RPC : GET /api/holders, GET /api/transactions, nexus_getTransactionHistory.",
-                    rows: [
-                        ["Liste des détenteurs", "GET /api/holders", "Adresses avec solde > 0n", "Répartition des soldes"],
-                        ["Historique d'adresse", "nexus_getTransactionHistory", "Filtre from === address ou to === address", "Suivi par portefeuille"],
-                        ["Flux récent", "GET /api/transactions", "Jusqu'à 100 transactions récentes", "Vue globale récente"],
-                        ["Total des tx", "nexus_getTotalTransactions", "Somme des transactions par bloc", "Compteur cumulé"]
-                    ]
-                },
-                en: {
-                    short: "14. Holders & TX History",
-                    title: "Chapter 14 — Holders Endpoint (/api/holders) and Address Transaction History",
-                    badge: "Explorer & Audit",
-                    core: "GET /api/holders scans ledger.balances and returns addresses with balance > 0n along with balanceMicro and balanceFormatted, sorted in ascending order of balanceMicro.",
-                    cryptoFocus: "nexus_getTransactionHistory([address, limit]) returns recent transactions where address is sender or recipient, including hash, value, gasUsed, timestamp, blockNumberDec, status, and type.",
-                    operationalFocus: "GET /api/transactions returns up to 100 recent transactions across ledger blocks.",
-                    legalFocus: "Enables Nexus Wallet Pro users to review their activity and partners to inspect on-chain transactions.",
-                    tech: "Routes & RPC: GET /api/holders, GET /api/transactions, nexus_getTransactionHistory.",
-                    rows: [
-                        ["Holders list", "GET /api/holders", "Addresses with balance > 0n", "Balance overview"],
-                        ["Address history", "nexus_getTransactionHistory", "Matches from === address or to === address", "Per-wallet history"],
-                        ["Recent feed", "GET /api/transactions", "Up to 100 recent transactions", "Recent activity stream"],
-                        ["Total tx count", "nexus_getTotalTransactions", "Sum of block transaction counts", "Cumulative count"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-15",
-                num: "15",
-                icon: "fa-robot",
-                color: "text-teal-600 bg-teal-500/10",
-                domainCode: "DOC-NEX-15",
-                fr: {
-                    short: "15. Cloud Mining & Trésorerie",
-                    title: "Chapitre 15 — Fonctionnement du CloudMiningManager et de la Trésorerie",
-                    badge: "Cloud Mining",
-                    core: "CloudMiningManager s'initialise avec TREASURY_PRIVATE_KEY via extractRawPrivateKeyHex et compare l'adresse dérivée des clés publiques compressée/non compressée avec DEX_RESERVE_ADDRESS.",
-                    cryptoFocus: "Si TREASURY_PRIVATE_KEY est absente ou invalide, isReady reste à false et les versements automatiques de cloud mining sont désactivés sans bloquer le serveur.",
-                    operationalFocus: "Lorsque isReady et db sont actifs, processPayouts() s'exécute toutes les 60 000 ms et vérifie si now - lastPayout >= cycleMs (cycle_hours en heures, par défaut 24h).",
-                    legalFocus: "Chaque versement crée une transaction signée 'cloud_mining_reward' dans la mempool, débite la trésorerie et met à jour last_payout et total_earned dans Firebase.",
-                    tech: "Intervalle : 60 000 ms | Nœud Firebase : cloud_mining_contracts | Type TX : 'cloud_mining_reward'.",
-                    rows: [
-                        ["Clé de trésorerie", "TREASURY_PRIVATE_KEY", "Extraite via extractRawPrivateKeyHex", "Signature des versements"],
-                        ["Vérification cyclique", "Toutes les 60 secondes", "Compare now - lastPayout à cycle_hours", "Déclenchement périodique"],
-                        ["Transaction générée", "type: 'cloud_mining_reward'", "Injectée dans ledger.mempool", "Crédit du bénéficiaire"],
-                        ["Mise à jour Firebase", "last_payout & total_earned", "Mis à jour sous cloud_mining_contracts/{id}", "Suivi des gains"]
-                    ]
-                },
-                en: {
-                    short: "15. Cloud Mining & Treasury",
-                    title: "Chapter 15 — How CloudMiningManager and Treasury Payouts Work",
-                    badge: "Cloud Mining",
-                    core: "CloudMiningManager loads TREASURY_PRIVATE_KEY with extractRawPrivateKeyHex and matches the derived address from compressed or uncompressed public keys against DEX_RESERVE_ADDRESS.",
-                    cryptoFocus: "If TREASURY_PRIVATE_KEY is missing or invalid, isReady stays false and automated cloud mining payouts remain inactive without stopping the node.",
-                    operationalFocus: "When isReady and db are active, processPayouts() runs every 60,000 ms and checks whether now - lastPayout >= cycleMs (cycle_hours in hours, defaulting to 24h).",
-                    legalFocus: "Each eligible payout creates a signed 'cloud_mining_reward' transaction in mempool, deducts from treasury, and updates last_payout and total_earned in Firebase.",
-                    tech: "Poll interval: 60,000 ms | Firebase path: cloud_mining_contracts | TX type: 'cloud_mining_reward'.",
-                    rows: [
-                        ["Treasury key", "TREASURY_PRIVATE_KEY", "Parsed via extractRawPrivateKeyHex", "Signs reward payouts"],
-                        ["Schedule check", "Every 60 seconds", "Checks now - lastPayout >= cycle_hours", "Cycle trigger"],
-                        ["Payout tx", "type: 'cloud_mining_reward'", "Added to ledger.mempool", "Credits user_address"],
-                        ["Firebase update", "last_payout & total_earned", "Updated on cloud_mining_contracts/{id}", "Tracks earned rewards"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-16",
-                num: "16",
-                icon: "fa-bell",
-                color: "text-rose-600 bg-rose-500/10",
-                domainCode: "DOC-NEX-16",
-                fr: {
-                    short: "16. Notifications FCM & Canal Mobile",
-                    title: "Chapitre 16 — Notifications Push FCM (nexus_node_alerts_v1) pour Nexus Wallet",
-                    badge: "Alertes Temps Réel",
-                    core: "Lorsqu'une transaction obtient status: 'success' dans forgeBlock(), dispatchL1Notification(tx) envoie une notification push via Firebase Cloud Messaging si db et messaging sont initialisés.",
-                    cryptoFocus: "Pour le destinataire (tx.to !== DEX_RESERVE_ADDRESS), le nœud lit users/{tx.to}/fcm_token et envoie une alerte de dépôt confirmé (ou de récompense cloud mining si tx.type === 'cloud_mining_reward').",
-                    operationalFocus: "Pour l'expéditeur (tx.from !== DEX_RESERVE_ADDRESS), le nœud lit users/{tx.from}/fcm_token et envoie une alerte de retrait confirmé (ou de migration réussie si tx.type === 'migration').",
-                    legalFocus: "Les notifications Android utilisent channelId: 'nexus_node_alerts_v1' avec priority: 'high' et les métadonnées txId et amount.",
-                    tech: "Canal Android : nexus_node_alerts_v1 | Données : type='tx_update', txId, amount.",
-                    rows: [
-                        ["Jeton destinataire", "users/{tx.to}/fcm_token", "Dépôt confirmé ou Cloud Mining", "Alerte réception"],
-                        ["Jeton expéditeur", "users/{tx.from}/fcm_token", "Retrait confirmé ou Migration L1", "Alerte envoi / migration"],
-                        ["Canal Android", "nexus_node_alerts_v1", "Priorité haute, son par défaut", "Notification mobile"],
-                        ["Résilience", "Erreur capturée silencieusement", "N'interrompt pas la forge des blocs", "Continuité du registre"]
-                    ]
-                },
-                en: {
-                    short: "16. FCM Alerts & Mobile Channel",
-                    title: "Chapter 16 — FCM Push Notifications (nexus_node_alerts_v1) for Nexus Wallet",
-                    badge: "Real-Time Alerts",
-                    core: "When a transaction reaches status: 'success' in forgeBlock(), dispatchL1Notification(tx) sends a Firebase Cloud Messaging push notification if db and messaging are initialized.",
-                    cryptoFocus: "For the recipient (tx.to !== DEX_RESERVE_ADDRESS), it reads users/{tx.to}/fcm_token and sends a deposit alert (or Cloud Mining alert when tx.type === 'cloud_mining_reward').",
-                    operationalFocus: "For the sender (tx.from !== DEX_RESERVE_ADDRESS), it reads users/{tx.from}/fcm_token and sends a withdrawal alert (or L1 migration alert when tx.type === 'migration').",
-                    legalFocus: "Android payloads specify channelId: 'nexus_node_alerts_v1', priority: 'high', and data fields txId and amount.",
-                    tech: "Android channel: nexus_node_alerts_v1 | Data: type='tx_update', txId, amount.",
-                    rows: [
-                        ["Recipient token", "users/{tx.to}/fcm_token", "Confirmed deposit or Cloud Mining", "Inbound alert"],
-                        ["Sender token", "users/{tx.from}/fcm_token", "Confirmed withdrawal or L1 migration", "Outbound / migration alert"],
-                        ["Android channel", "nexus_node_alerts_v1", "High priority, default sound", "Mobile notification"],
-                        ["Fault isolation", "Caught without throwing", "Does not block block forging", "Ledger continuity"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-17",
-                num: "17",
-                icon: "fa-code-branch",
-                color: "text-blue-700 bg-blue-500/10",
-                domainCode: "DOC-NEX-17",
-                fr: {
-                    short: "17. Compatibilité Lecture EVM (eth_*)",
-                    title: "Chapitre 17 — Méthodes eth_*, net_version et web3_clientVersion",
-                    badge: "Compatibilité Lecture",
-                    core: "Le nœud expose des méthodes compatibles JSON-RPC Ethereum en lecture : eth_chainId ('0x2334'), net_version ('9012'), eth_blockNumber, eth_getBalance, eth_getTransactionCount, eth_getBlockByNumber, eth_getCode, eth_call et web3_clientVersion ('NexusCore-AtlasDuc/v1.0.0').",
-                    cryptoFocus: "Dans eth_getBalance, le solde en microA est multiplié par 1_000_000_000_000n (10^12) pour correspondre à une échelle à 18 décimales encodée en hexadécimal.",
-                    operationalFocus: "eth_gasPrice, eth_estimateGas, eth_maxPriorityFeePerGas et eth_feeHistory fournissent des valeurs de référence pour les outils standards.",
-                    legalFocus: "eth_sendRawTransaction est désactivée et retourne une erreur (-32000) invitant à utiliser les applications natives Atlas & Duc Corp.",
-                    tech: "Client : NexusCore-AtlasDuc/v1.0.0 | Multiplicateur eth_getBalance : 1_000_000_000_000n.",
-                    rows: [
-                        ["eth_chainId & net_version", "'0x2334' et '9012'", "Identifiant de chaîne 9012", "Détection réseau"],
-                        ["eth_getBalance", "balanceMicro * 1_000_000_000_000n", "Retourné en hexadécimal '0x...'", "Échelle 18 décimales"],
-                        ["web3_clientVersion", "'NexusCore-AtlasDuc/v1.0.0'", "Identification du nœud", "Diagnostic client"],
-                        ["eth_sendRawTransaction", "Refusée (-32000)", "Utiliser nexus_sendRawTransaction", "Flux natif Nexus"]
-                    ]
-                },
-                en: {
-                    short: "17. EVM Read Methods (eth_*)",
-                    title: "Chapter 17 — eth_*, net_version, and web3_clientVersion Methods",
-                    badge: "Read Compatibility",
-                    core: "The node exposes Ethereum-compatible read RPC methods: eth_chainId ('0x2334'), net_version ('9012'), eth_blockNumber, eth_getBalance, eth_getTransactionCount, eth_getBlockByNumber, eth_getCode, eth_call, and web3_clientVersion ('NexusCore-AtlasDuc/v1.0.0').",
-                    cryptoFocus: "eth_getBalance multiplies microA by 1_000_000_000_000n (10^12) to return a hex string scaled to 18 decimals.",
-                    operationalFocus: "eth_gasPrice, eth_estimateGas, eth_maxPriorityFeePerGas, and eth_feeHistory return standard reference values.",
-                    legalFocus: "eth_sendRawTransaction rejects EVM transactions (-32000) in favor of native Atlas & Duc Corp applications.",
-                    tech: "Client: NexusCore-AtlasDuc/v1.0.0 | eth_getBalance multiplier: 1_000_000_000_000n.",
-                    rows: [
-                        ["eth_chainId & net_version", "'0x2334' and '9012'", "Chain ID 9012", "Network check"],
-                        ["eth_getBalance", "balanceMicro * 1_000_000_000_000n", "Returned as '0x...' hex", "18-decimal scaling"],
-                        ["web3_clientVersion", "'NexusCore-AtlasDuc/v1.0.0'", "Node version string", "Client inspection"],
-                        ["eth_sendRawTransaction", "Rejected (-32000)", "Use nexus_sendRawTransaction", "Native tx path"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-18",
-                num: "18",
-                icon: "fa-triangle-exclamation",
-                color: "text-red-600 bg-red-500/10",
-                domainCode: "DOC-NEX-18",
-                fr: {
-                    short: "18. Gestion des Erreurs & Limites",
-                    title: "Chapitre 18 — Codes d'Erreur JSON-RPC, Limite de Charge HTTP et Validation",
-                    badge: "Erreurs & Limites",
-                    core: "Le serveur HTTP limite la taille du corps des requêtes POST à 1 Mo (1e6 octets), rejette les méthodes HTTP autres que GET, POST et OPTIONS avec le statut 405, et retourne 404 pour les routes GET inconnues.",
-                    cryptoFocus: "En JSON-RPC 2.0, les paramètres manquants retournent le code -32602, les méthodes inconnues retournent -32601, la saturation de la mempool (50 000 tx) retourne -32005 et les transactions invalides retournent -32000.",
-                    operationalFocus: "Les intégrateurs doivent vérifier la présence de la propriété error dans la réponse JSON-RPC avant d'exploiter result.",
-                    legalFocus: "Une gestion explicite des erreurs de nonce (-32000) permet de resynchroniser l'état du portefeuille avant de réémettre une transaction.",
-                    tech: "Limite corps POST : 1 Mo | Codes : -32601, -32602, -32000, -32005.",
-                    rows: [
-                        ["Méthode inconnue", "Code -32601", "Méthode absente de rpcMethods", "Vérifier le nom RPC"],
-                        ["Paramètre manquant", "Code -32602", "Argument requis non fourni", "Vérifier params"],
-                        ["TX rejetée / nonce", "Code -32000", "Nonce, signature, hash ou solde invalide", "Resynchroniser & signer"],
-                        ["Mempool pleine", "Code -32005", "Limite MAX_MEMPOOL_SIZE (50 000) atteinte", "Réessayer plus tard"]
-                    ]
-                },
-                en: {
-                    short: "18. Error Handling & Limits",
-                    title: "Chapter 18 — JSON-RPC Error Codes, HTTP Payload Limit, and Validation",
-                    badge: "Errors & Limits",
-                    core: "The HTTP server caps POST request bodies at 1 MB (1e6 bytes), rejects non-GET/POST/OPTIONS methods with 405, and returns 404 for unknown GET paths.",
-                    cryptoFocus: "In JSON-RPC 2.0, missing parameters return -32602, unknown methods return -32601, a full mempool (50,000 tx) returns -32005, and invalid transactions return -32000.",
-                    operationalFocus: "Clients should check for error before reading result in JSON-RPC responses.",
-                    legalFocus: "Handling -32000 nonce errors lets wallets refresh the latest nonce before signing again.",
-                    tech: "POST body limit: 1 MB | Codes: -32601, -32602, -32000, -32005.",
-                    rows: [
-                        ["Method not found", "Code -32601", "Not registered in rpcMethods", "Check method name"],
-                        ["Invalid params", "Code -32602", "Missing required argument", "Check params array"],
-                        ["Rejected tx / nonce", "Code -32000", "Nonce, signature, hash, or balance issue", "Refresh nonce & sign"],
-                        ["Mempool full", "Code -32005", "MAX_MEMPOOL_SIZE (50,000) reached", "Retry later"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-19",
-                num: "19",
-                icon: "fa-list-check",
-                color: "text-sky-700 bg-sky-500/10",
-                domainCode: "DOC-NEX-19",
-                fr: {
-                    short: "19. Bonnes Pratiques d'Intégration",
-                    title: "Chapitre 19 — Bonnes Pratiques d'Intégration avec Nexus Core et Nexus Wallet",
-                    badge: "Guide Pratique",
-                    core: "Pour intégrer une application ou un service partenaire avec Nexus Core et Nexus Wallet Pro, utilisez toujours des BigInt pour manipuler les montants en microA et convertissez les valeurs décimales en ₳ avec la précision DECIMALS = 6.",
-                    cryptoFocus: "Interrogez nexus_getTransactionCount([address]) juste avant de construire une nouvelle transaction afin d'utiliser le nonce courant.",
-                    operationalFocus: "Utilisez /api/price et nexus_getBalance([address]) pour afficher de manière cohérente les montants en ₳, en microA et en équivalent FCFA (1 ₳ = 1 XOF).",
-                    legalFocus: "Conservez les clés privées en sécurité et vérifiez le hash de transaction retourné par nexus_sendRawTransaction.",
-                    tech: "Précision : 6 décimales (1 000 000 microA = 1 ₳) | Identifiant : CHAIN_ID 9012.",
-                    rows: [
-                        ["Calcul de montants", "BigInt & microA", "Évite les erreurs de flottants", "Précision financière"],
-                        ["Gestion des nonces", "nexus_getTransactionCount", "Lit le nonce actuel de l'adresse", "Évite les rejets -32000"],
-                        ["Affichage wallet", "formatted & parityXOF", "6 décimales + parité 1:1 XOF", "Clarté utilisateur"],
-                        ["Suivi d'envoi", "Hash Base58 retourné", "Vérifiable dans blocs et /api/transactions", "Traçabilité"]
-                    ]
-                },
-                en: {
-                    short: "19. Integration Best Practices",
-                    title: "Chapter 19 — Best Practices for Integrating with Nexus Core and Nexus Wallet",
-                    badge: "Integration Guide",
-                    core: "When integrating a partner app or service with Nexus Core and Nexus Wallet Pro, always use BigInt for microA amounts and convert between ₳ and microA using DECIMALS = 6 (1,000,000 microA per ₳).",
-                    cryptoFocus: "Query nexus_getTransactionCount([address]) before building a new transaction so the nonce matches the ledger.",
-                    operationalFocus: "Use /api/price and nexus_getBalance([address]) to show consistent values in ₳, microA, and XOF equivalent (1 ₳ = 1 XOF).",
-                    legalFocus: "Protect private keys and record the Base58 transaction hash returned by nexus_sendRawTransaction.",
-                    tech: "Precision: 6 decimals (1,000,000 microA = 1 ₳) | Chain: CHAIN_ID 9012.",
-                    rows: [
-                        ["Amount math", "BigInt & microA", "Avoids floating-point rounding bugs", "Exact amounts"],
-                        ["Nonce lookup", "nexus_getTransactionCount", "Reads current address nonce", "Prevents -32000 errors"],
-                        ["Wallet display", "formatted & parityXOF", "6 decimals + 1:1 XOF parity", "Clear UX"],
-                        ["Tx tracking", "Returned Base58 hash", "Visible in blocks and /api/transactions", "Auditability"]
-                    ]
-                }
-            },
-            {
-                id: "chapter-20",
-                num: "20",
-                icon: "fa-compass",
-                color: "text-indGold bg-amber-500/10",
-                domainCode: "DOC-NEX-20",
-                fr: {
-                    short: "20. Navigation dans l'Écosystème",
-                    title: "Chapitre 20 — Ressources de l'Écosystème Nexus Core & Nexus Wallet",
-                    badge: "Ressources Officielles",
-                    core: "Cette documentation fait partie de l'ensemble de pages de référence d'Atlas & Duc Corporation autour de la blockchain Nexus Core et de Nexus Wallet.",
-                    cryptoFocus: "Pour les spécifications d'appel RPC et REST détaillées, accédez à api.html ; pour les règles d'utilisation du portefeuille, accédez à wallet_cgu.html.",
-                    operationalFocus: "Pour explorer l'état du réseau, les blocs et les détenteurs, accédez à NexusScan.html.",
-                    legalFocus: "Pour contacter l'équipe ou consulter la politique de confidentialité, accédez à support.html et privacy.html.",
-                    tech: "Écosystème : Nexus Core L1 • Nexus Wallet Pro • NexusScan • Atlas & Duc Corporation.",
-                    rows: [
-                        ["Documentation", "documentation.html", "Architecture et fonctionnement L1", "Page courante"],
-                        ["API RPC & REST", "api.html", "Méthodes, payloads et endpoints", "Référence développeur"],
-                        ["Explorateur", "NexusScan.html", "Blocs, transactions et détenteurs", "Observation réseau"],
-                        ["CGU & Confidentialité", "wallet_cgu.html / privacy.html", "Conditions et données personnelles", "Cadre juridique"]
-                    ]
-                },
-                en: {
-                    short: "20. Ecosystem Navigation",
-                    title: "Chapter 20 — Nexus Core & Nexus Wallet Ecosystem Resources",
-                    badge: "Official Resources",
-                    core: "This documentation is part of Atlas & Duc Corporation's reference suite covering the Nexus Core blockchain and Nexus Wallet.",
-                    cryptoFocus: "For RPC and REST call details, visit api.html; for wallet terms, visit wallet_cgu.html.",
-                    operationalFocus: "To inspect blocks, transactions, and holders, visit NexusScan.html.",
-                    legalFocus: "For support or privacy details, visit support.html and privacy.html.",
-                    tech: "Ecosystem: Nexus Core L1 • Nexus Wallet Pro • NexusScan • Atlas & Duc Corporation.",
-                    rows: [
-                        ["Documentation", "documentation.html", "L1 design and mechanics", "Current page"],
-                        ["RPC & REST API", "api.html", "Methods, payloads, and endpoints", "Developer reference"],
-                        ["Explorer", "NexusScan.html", "Blocks, transactions, and holders", "Network view"],
-                        ["Terms & Privacy", "wallet_cgu.html / privacy.html", "Usage terms and privacy policy", "Policy pages"]
-                    ]
-                }
-            }
-        ];
-
-        const allChapters = [...baseChapters, ...extraChapters];
 
         function buildExpandedSections(art, lang) {
             const d = art[lang];
             const num = art.num;
             const code = art.domainCode;
-
             if (lang === 'fr') {
                 return [
-                    `${d.core} Ce Chapitre #${num} (${code}) détaille le fonctionnement effectif de la blockchain propriétaire Nexus Core (CHAIN_ID = 9012, port HTTP 9545, monnaie native ₳ avec DECIMALS = 6 et ONE_A_IN_MICRO = 1_000_000n, blocs forgés toutes les 2 000 ms, mempool limitée à 50 000 transactions) et son intégration avec Nexus Wallet Pro au sein d'Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025 du 11/07/2025, fondée par Yougma Thierry Joël).`,
-                    `Sur le plan cryptographique : ${d.cryptoFocus} Les adresses de portefeuilles sont dérivées d'une clé publique secp256k1 par double SHA-256 et encodage Base58 préfixé « ADC » (44 caractères), les contrats intelligents déployés reçoivent une adresse préfixée « ADCC » suivie de l'identifiant Base58 du hash de déploiement, et chaque transaction est vérifiée par ECDSA secp256k1 sur SHA-256(tx.hash).`,
-                    `Sur le plan de l'exécution et de la persistance : ${d.operationalFocus} Le registre NexusLedgerState gère les soldes en BigInt de microA, les nonces séquentiels, les blocs, la mempool, le code des contrats (contractsCode) et l'état des contrats (contractsState) en mémoire, avec persistance atomique via ledger_mainnet.tmp.json puis renommage vers ledger_mainnet.json.`,
-                    `Sur le plan de l'écosystème et de l'intégration : ${d.legalFocus} Nexus Wallet Pro, l'explorateur et les services partenaires s'appuient sur les méthodes JSON-RPC (nexus_* et eth_*) ainsi que sur les routes REST (/api/total-supply, /api/price, /api/transactions, /api/exchange/*, /api/holders) pour lire ou soumettre des opérations en ₳ (microA et parité 1 ₳ = 1 XOF).`
+                    `${d.core} Ce chapitre #${num} (${code}) présente de manière complète le fonctionnement de l'application Nexus Wallet pour les particuliers, marchands et entreprises évoluant dans l'écosystème d'Atlas & Duc Corporation.`,
+                    `${d.cryptoFocus} Ce niveau de protection cryptographique garantit que les opérations signées depuis Nexus Wallet conservent une intégrité mathématique absolue sans exposer vos clés privées locales.`,
+                    `${d.l1Focus} Grâce à l'architecture souveraine de Nexus Core Layer-1 (Chain ID 9012, consensus Proof-of-Authority, cadence de 2 000 ms par bloc et parité fixe 1 ₳ = 1 FCFA), l'expérience utilisateur reste rapide, claire et prévisible.`,
+                    `${d.bestPractice} Pour toute intégration technique avancée concernant l'API RPC, veuillez vous référer à la page dédiée api.html.`
                 ];
             } else {
                 return [
-                    `${d.core} This Chapter #${num} (${code}) details the actual operation of the proprietary Nexus Core blockchain (CHAIN_ID = 9012, HTTP port 9545, native coin ₳ with DECIMALS = 6 and ONE_A_IN_MICRO = 1_000_000n, 2,000 ms block cadence, 50,000 transaction mempool cap) and its integration with Nexus Wallet Pro within Atlas & Duc Corporation (Receipt N° PHUE-3539/2025 of 07/11/2025, founded by Yougma Thierry Joël).`,
-                    `Cryptographic layer: ${d.cryptoFocus} Wallet addresses are derived from a secp256k1 public key via double SHA-256 and Base58 encoding prefixed with 'ADC' (44 chars), deployed smart contracts receive an 'ADCC' prefixed address followed by the Base58 hash of the deployment tx, and transactions are verified with ECDSA secp256k1 over SHA-256(tx.hash).`,
-                    `Execution & persistence: ${d.operationalFocus} NexusLedgerState maintains BigInt microA balances, sequential nonces, blocks, mempool, contract code (contractsCode), and contract state (contractsState) in memory, persisting atomically through ledger_mainnet.tmp.json before renaming to ledger_mainnet.json.`,
-                    `Ecosystem & integration: ${d.legalFocus} Nexus Wallet Pro, explorers, and partner services use JSON-RPC methods (nexus_* and eth_*) as well as REST routes (/api/total-supply, /api/price, /api/transactions, /api/exchange/*, /api/holders) to query or submit ₳ transactions (microA and 1 ₳ = 1 XOF parity).`
+                    `${d.core} Chapter #${num} (${code}) provides a complete overview of how Nexus Wallet operates for individuals, merchants, and businesses inside the Atlas & Duc Corporation ecosystem.`,
+                    `${d.cryptoFocus} This cryptographic design guarantees that every operation signed in Nexus Wallet retains absolute mathematical integrity while keeping local private keys safe.`,
+                    `${d.l1Focus} Powered by the sovereign Nexus Core Layer-1 blockchain (Chain ID 9012, Proof-of-Authority consensus, 2,000 ms block cadence, and fixed 1 ₳ = 1 FCFA parity), the user experience remains fast, clear, and predictable.`,
+                    `${d.bestPractice} For advanced RPC API integration details, please refer to the dedicated api.html page.`
                 ];
             }
         }
 
         let currentLang = 'fr';
 
-        function renderWhitePaperPage() {
+        function renderDocumentationPage() {
             const container = document.getElementById('articlesContainer');
             const sidebarList = document.getElementById('sidebarArticlesList');
             const searchInput = document.getElementById('articleSearchInput');
@@ -1269,7 +1188,7 @@ interface NexusTransaction {
 
                     let clausesHtml = '';
                     sections.forEach((secText, idx) => {
-                        const boxStyle = idx % 2 === 0 ? 'clause-box' : 'gold-box';
+                        const boxStyle = idx === 3 ? 'emerald-box' : (idx % 2 === 0 ? 'clause-box' : 'gold-box');
                         clausesHtml += `
                             <div class="${boxStyle} p-2.5 sm:p-3.5 rounded-r-lg border border-slate-100 mb-2.5">
                                 <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
@@ -1334,7 +1253,7 @@ interface NexusTransaction {
                         </div>
 
                         <div class="bg-premiumDark text-slate-200 rounded-lg px-3.5 py-2.5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[9px] sm:text-[9.5px] font-mono break-words">
-                            <span class="text-indGold font-bold shrink-0"><i class="fa-solid fa-microchip mr-1"></i>${uiStrings[currentLang].tech_clause_label}</span>
+                            <span class="text-indGold font-bold shrink-0"><i class="fa-solid fa-shield-halved mr-1"></i>${uiStrings[currentLang].tech_clause_label}</span>
                             <span class="text-sky-300 break-words">${langObj.tech}</span>
                         </div>
                     `;
@@ -1363,25 +1282,20 @@ interface NexusTransaction {
                 headerBadge.textContent = currentLang === 'fr' ? 'FR (ACTIF)' : 'EN (ACTIVE)';
             }
 
-            const floatingLabel = document.getElementById('floatingLangLabel');
-            if (floatingLabel) {
-                floatingLabel.textContent = 'FR / EN';
-            }
-
             document.documentElement.lang = currentLang;
         }
 
         function toggleLang() {
             currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            renderWhitePaperPage();
+            renderDocumentationPage();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderWhitePaperPage();
+            renderDocumentationPage();
             const searchInput = document.getElementById('articleSearchInput');
             if (searchInput) {
                 searchInput.addEventListener('input', () => {
-                    renderWhitePaperPage();
+                    renderDocumentationPage();
                 });
             }
         });
