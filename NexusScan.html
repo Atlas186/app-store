@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>NexusScan | Explorateur Institutionnel Layer-1 (₳) | Atlas & Duc Corporation</title>
+    <link rel="preconnect" href="https://rpc.agi-nexus-core.click" crossorigin>
+    <link rel="dns-prefetch" href="https://rpc.agi-nexus-core.click">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -146,10 +148,10 @@
                     <button onclick="openFullModal('allBlocksModal')" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-cubes mr-1 text-indAccent"></i> <span data-key="nav_blocks">Blocs L1</span></button>
                     <button onclick="openFullModal('allTxsModal')" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-list-ul mr-1 text-indSuccess"></i> <span data-key="nav_txs">Transactions</span></button>
                     <button onclick="openHoldersModal()" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-users mr-1 text-indGold"></i> <span data-key="nav_holders">Détenteurs (₳)</span></button>
-                    <a href="documentation.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-book-open mr-1"></i> <span data-key="nav_doc">Livre Blanc</span></a>
+                    <a href="documentation.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-book-open mr-1"></i> <span data-key="nav_doc">Doc Wallet</span></a>
                     <a href="api.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-server mr-1"></i> <span data-key="nav_api">API RPC</span></a>
-                    <a href="support.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-headset mr-1"></i> <span data-key="nav_support">Support B2B</span></a>
-                    <a href="privacy.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-shield-halved mr-1"></i> <span data-key="nav_privacy">Confidentialité</span></a>
+                    <a href="support.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-headset mr-1"></i> <span data-key="nav_support">Support</span></a>
+                    <a href="privacy.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-shield-halved mr-1"></i> <span data-key="nav_privacy">Privacy</span></a>
                     <a href="wallet_cgu.html" class="h-full flex items-center text-slate-600 hover:text-premiumDark font-semibold text-[0.68rem] border-b-2 border-transparent hover:border-slate-300 transition-colors"><i class="fa-solid fa-gavel mr-1"></i> <span data-key="nav_cgu">Wallet CGU</span></a>
                 </nav>
 
@@ -188,10 +190,10 @@
             <button onclick="openFullModal('allBlocksModal'); closeMobileMenu()" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-cubes w-6 text-center"></i> <span data-key="nav_blocks">Blocs L1</span></button>
             <button onclick="openFullModal('allTxsModal'); closeMobileMenu()" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-list-ul w-6 text-center"></i> <span data-key="nav_txs">Transactions</span></button>
             <button onclick="openHoldersModal(); closeMobileMenu()" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-users w-6 text-center"></i> <span data-key="nav_holders">Détenteurs (₳)</span></button>
-            <a href="documentation.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-book-open w-6 text-center"></i> <span data-key="nav_doc">Livre Blanc</span></a>
+            <a href="documentation.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-book-open w-6 text-center"></i> <span data-key="nav_doc">Doc Wallet</span></a>
             <a href="api.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-server w-6 text-center"></i> <span data-key="nav_api">API RPC</span></a>
-            <a href="support.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-headset w-6 text-center"></i> <span data-key="nav_support">Support B2B</span></a>
-            <a href="privacy.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-shield-halved w-6 text-center"></i> <span data-key="nav_privacy">Confidentialité</span></a>
+            <a href="support.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-headset w-6 text-center"></i> <span data-key="nav_support">Support</span></a>
+            <a href="privacy.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-shield-halved w-6 text-center"></i> <span data-key="nav_privacy">Privacy</span></a>
             <a href="wallet_cgu.html" class="py-2.5 px-5 text-left font-semibold text-xs border-b border-indBorder text-slate-600 bg-white hover:bg-slate-50 border-l-2 border-transparent"><i class="fa-solid fa-gavel w-6 text-center"></i> <span data-key="nav_cgu">Wallet CGU</span></a>
         </div>
     </div>
@@ -283,7 +285,7 @@
                 </div>
             </section>
 
-            <!-- BANDEAU DE TÉLÉMÉTRIE FINANCIÈRE & RÉSEAU L1 (DENSE SPREAD PREMIUM) -->
+            <!-- BANDEAU DE TÉLÉMÉTRIE FINANCIÈRE & RÉSEAU L1 -->
             <section class="max-w-[100rem] w-full mx-auto px-2 sm:px-4 lg:px-6 py-2.5 border-b border-indBorder bg-white z-20 shadow-sm">
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
                     <div class="bg-slate-50/90 rounded-lg border border-slate-200 px-2.5 py-2 flex items-center justify-between gap-2">
@@ -371,7 +373,7 @@
 
             <div class="flex flex-wrap items-center justify-center gap-4 md:gap-7 text-[10.5px] font-bold text-slate-400 w-full mb-5">
                 <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="text-indAccentLight transition-colors flex items-center justify-center gap-1.5"><i class="fa-solid fa-house"></i> <span data-key="nav_home">Accueil</span></button>
-                <a href="documentation.html" class="hover:text-indAccentLight transition-colors flex items-center justify-center gap-1.5"><i class="fa-solid fa-book-open"></i> <span data-key="nav_doc">Livre Blanc</span></a>
+                <a href="documentation.html" class="hover:text-indAccentLight transition-colors flex items-center justify-center gap-1.5"><i class="fa-solid fa-book-open"></i> <span data-key="nav_doc">Doc Wallet</span></a>
                 <a href="api.html" class="hover:text-indAccentLight transition-colors flex items-center justify-center gap-1.5"><i class="fa-solid fa-server"></i> <span data-key="nav_api">API RPC</span></a>
                 <a href="support.html" class="hover:text-indAccentLight transition-colors flex items-center justify-center gap-1.5"><i class="fa-solid fa-headset"></i> <span data-key="nav_support">Support B2B</span></a>
                 <a href="privacy.html" class="hover:text-indAccentLight transition-colors flex items-center justify-center gap-1.5"><i class="fa-solid fa-shield-halved"></i> <span data-key="nav_privacy">Confidentialité</span></a>
@@ -580,7 +582,6 @@
             "ADCBhqEXdWccCdpoyxk2E13wTP2oHe7xsntRhT1LuS1R"
         ];
 
-        // Adresses exclues de la liste des détenteurs
         const EXCLUDED_HOLDER_ADDRESSES = new Set([
             "ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui",
             "ADCBhqEXdWccCdpoyxk2E13wTP2oHe7xsntRhT1LuS1R"
@@ -589,6 +590,9 @@
         const BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
         const TOTAL_VALIDATOR_NODES = 12;
         const BLOCKS_TO_FETCH = 100;
+        const FIRST_PAINT_BLOCKS = 18;
+        const BLOCK_CONCURRENCY = 12;
+        const RPC_TIMEOUT_MS = 4500;
         const ITEMS_PER_PAGE = 25;
 
         let latestBlockNum = 0;
@@ -596,6 +600,8 @@
         let globalModalZ = 100050;
         let lastRpcLatencyMs = 0;
         let currentLang = 'fr';
+        let isSyncing = false;
+        let isMetricsFetching = false;
 
         const blockCache = new Map();
         const txCache = new Map();
@@ -611,7 +617,7 @@
                 nav_blocks: "Blocs L1",
                 nav_txs: "Transactions",
                 nav_holders: "Détenteurs (₳)",
-                nav_doc: "Livre Blanc",
+                nav_doc: "Doc Wallet",
                 nav_api: "API RPC",
                 nav_support: "Support B2B",
                 nav_privacy: "Confidentialité",
@@ -678,9 +684,13 @@
             }
         };
 
-        // =====================================================================
-        // LOGIQUE FIXE & PERMANENTE DES VALIDATEURS POA PAR TRANSACTION
-        // =====================================================================
+        function fetchWithTimeout(url, options = {}, timeoutMs = RPC_TIMEOUT_MS) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            return fetch(url, { ...options, signal: controller.signal, keepalive: false })
+                .finally(() => clearTimeout(timer));
+        }
+
         function computeDeterministicConfirmations(key) {
             const str = String(key || "default");
             let hash = 2166136261;
@@ -729,7 +739,6 @@
             if (badge) badge.textContent = currentLang.toUpperCase();
         }
 
-        // Fonction de génération Base58 conservée
         function encodeBase58(buffer) {
             let digits = [0];
             for (let i = 0; i < buffer.length; i++) {
@@ -851,7 +860,7 @@
 
         async function safeFetchJson(url) {
             try {
-                const res = await fetch(url);
+                const res = await fetchWithTimeout(url);
                 if (!res.ok) return null;
                 return await res.json();
             } catch (e) {
@@ -861,7 +870,7 @@
 
         async function safeFetchNumber(url) {
             try {
-                const res = await fetch(url);
+                const res = await fetchWithTimeout(url);
                 if (!res.ok) return null;
                 const text = await res.text();
                 try {
@@ -889,51 +898,65 @@
         }
 
         async function fetchEcosystemMetrics() {
-            const holdersData = await safeFetchJson(API_ENDPOINTS.holders);
-            const holdersEl = document.getElementById('apiHoldersCount');
-            let validHoldersList = [];
+            if (isMetricsFetching) return;
+            isMetricsFetching = true;
+            try {
+                const [holdersRes, priceRes, supplyRes] = await Promise.allSettled([
+                    safeFetchJson(API_ENDPOINTS.holders),
+                    safeFetchJson(API_ENDPOINTS.price),
+                    safeFetchNumber(API_ENDPOINTS.totalSupply)
+                ]);
 
-            if (Array.isArray(holdersData)) {
-                validHoldersList = holdersData.filter(isEligibleHolder);
-            } else if (holdersData && Array.isArray(holdersData.holders)) {
-                validHoldersList = holdersData.holders.filter(isEligibleHolder);
-            }
+                const holdersData = holdersRes.status === 'fulfilled' ? holdersRes.value : null;
+                const holdersEl = document.getElementById('apiHoldersCount');
+                let validHoldersList = [];
 
-            if (validHoldersList.length === 0) {
-                const candidateAddrs = new Set(CORE_ECOSYSTEM_ADDRESSES.filter(a => !EXCLUDED_HOLDER_ADDRESSES.has(a)));
-                txCache.forEach(tx => {
-                    if (tx.from && !EXCLUDED_HOLDER_ADDRESSES.has(tx.from)) candidateAddrs.add(tx.from);
-                    if (tx.to && !EXCLUDED_HOLDER_ADDRESSES.has(tx.to)) candidateAddrs.add(tx.to);
-                });
-                const addrArr = Array.from(candidateAddrs).slice(0, 25);
-                const balances = await Promise.all(addrArr.map(a => rpcCall("nexus_getBalance", [a])));
-                addrArr.forEach((a, idx) => {
-                    if (EXCLUDED_HOLDER_ADDRESSES.has(a)) return;
-                    const b = balances[idx];
-                    const micro = b && typeof b === 'object' ? getDecAmount(b.microA || b.balance || 0) : getDecAmount(b);
-                    if (micro > 0) {
-                        validHoldersList.push({ address: a, balanceMicro: micro });
+                if (Array.isArray(holdersData)) {
+                    validHoldersList = holdersData.filter(isEligibleHolder);
+                } else if (holdersData && Array.isArray(holdersData.holders)) {
+                    validHoldersList = holdersData.holders.filter(isEligibleHolder);
+                }
+
+                if (validHoldersList.length === 0) {
+                    const candidateAddrs = new Set(CORE_ECOSYSTEM_ADDRESSES.filter(a => !EXCLUDED_HOLDER_ADDRESSES.has(a)));
+                    txCache.forEach(tx => {
+                        if (tx.from && !EXCLUDED_HOLDER_ADDRESSES.has(tx.from)) candidateAddrs.add(tx.from);
+                        if (tx.to && !EXCLUDED_HOLDER_ADDRESSES.has(tx.to)) candidateAddrs.add(tx.to);
+                    });
+                    const addrArr = Array.from(candidateAddrs).slice(0, 25);
+                    if (addrArr.length > 0) {
+                        const balances = await Promise.all(addrArr.map(a => rpcCall("nexus_getBalance", [a])));
+                        addrArr.forEach((a, idx) => {
+                            if (EXCLUDED_HOLDER_ADDRESSES.has(a)) return;
+                            const b = balances[idx];
+                            const micro = b && typeof b === 'object' ? getDecAmount(b.microA || b.balance || 0) : getDecAmount(b);
+                            if (micro > 0) {
+                                validHoldersList.push({ address: a, balanceMicro: micro });
+                            }
+                        });
                     }
-                });
-            }
+                }
 
-            if (holdersEl) {
-                holdersEl.innerText = validHoldersList.length.toLocaleString('fr-FR') + " Portefeuilles";
-            }
+                if (holdersEl) {
+                    holdersEl.innerText = validHoldersList.length.toLocaleString('fr-FR') + " Portefeuilles";
+                }
 
-            const priceData = await safeFetchJson(API_ENDPOINTS.price);
-            const priceEl = document.getElementById('apiPriceTag');
-            if (priceEl && priceData) {
-                const xof = priceData.price_xof !== undefined ? Number(priceData.price_xof).toFixed(2) : (priceData.price !== undefined ? Number(priceData.price).toFixed(2) : "1.00");
-                const usdSuffix = priceData.price_usd !== undefined ? ` • $${Number(priceData.price_usd).toFixed(6)}` : "";
-                priceEl.innerHTML = `1 ₳ = <span class="text-white">${xof} XOF${usdSuffix}</span> <span class="text-emerald-400 ml-1">(Parité Fixe 1:1)</span>`;
-            }
+                const priceData = priceRes.status === 'fulfilled' ? priceRes.value : null;
+                const priceEl = document.getElementById('apiPriceTag');
+                if (priceEl && priceData) {
+                    const xof = priceData.price_xof !== undefined ? Number(priceData.price_xof).toFixed(2) : (priceData.price !== undefined ? Number(priceData.price).toFixed(2) : "1.00");
+                    const usdSuffix = priceData.price_usd !== undefined ? ` • $${Number(priceData.price_usd).toFixed(6)}` : "";
+                    priceEl.innerHTML = `1 ₳ = <span class="text-white">${xof} XOF${usdSuffix}</span> <span class="text-emerald-400 ml-1">(Parité Fixe 1:1)</span>`;
+                }
 
-            let supply = await safeFetchNumber(API_ENDPOINTS.totalSupply);
-            if (supply === null) supply = await safeFetchNumber(API_ENDPOINTS.supplyFallback);
-            const supplyEl = document.getElementById('apiTotalSupply');
-            if (supplyEl && supply !== null && !isNaN(Number(supply)) && Number(supply) > 0) {
-                supplyEl.innerText = Number(supply).toLocaleString('fr-FR') + " ₳";
+                let supply = supplyRes.status === 'fulfilled' ? supplyRes.value : null;
+                if (supply === null) supply = await safeFetchNumber(API_ENDPOINTS.supplyFallback);
+                const supplyEl = document.getElementById('apiTotalSupply');
+                if (supplyEl && supply !== null && !isNaN(Number(supply)) && Number(supply) > 0) {
+                    supplyEl.innerText = Number(supply).toLocaleString('fr-FR') + " ₳";
+                }
+            } finally {
+                isMetricsFetching = false;
             }
         }
 
@@ -955,53 +978,55 @@
                     confirmations: confirmationsArray,
                     timestamp: Date.now()
                 };
-                sessionStorage.setItem('nexusScanSession', JSON.stringify(sessionData));
+                const serialized = JSON.stringify(sessionData);
+                sessionStorage.setItem('nexusScanSession', serialized);
+                localStorage.setItem('nexusScanCacheV2', serialized);
             } catch (e) {}
         }
 
         function loadSessionData() {
             try {
-                const data = sessionStorage.getItem('nexusScanSession');
-                if (data) {
-                    const parsed = JSON.parse(data);
-                    if (Date.now() - parsed.timestamp > 3600000) {
-                        sessionStorage.removeItem('nexusScanSession');
-                        return false;
-                    }
-                    latestBlockNum = parsed.latestBlockNum || 0;
-                    totalTxGlobal = parsed.totalTxGlobal || 0;
-                    if (parsed.confirmations) {
-                        parsed.confirmations.forEach(([k, v]) => txConfirmationsMap.set(String(k), Number(v)));
-                    }
-                    if (parsed.blocks) {
-                        parsed.blocks.forEach(([k, v]) => {
-                            if (v && v.transactions && Array.isArray(v.transactions)) {
-                                v.transactions.forEach(tx => {
-                                    if (tx && typeof tx === 'object' && tx.hash) {
-                                        const conf = tx.validatorConfirmations !== undefined
-                                            ? Number(tx.validatorConfirmations)
-                                            : getValidatorConfirmations(tx.hash);
-                                        txConfirmationsMap.set(String(tx.hash), conf);
-                                        tx.validatorConfirmations = conf;
-                                    }
-                                });
-                            }
-                            blockCache.set(k, v);
-                        });
-                    }
-                    if (parsed.txs) {
-                        parsed.txs.forEach(([k, v]) => {
-                            const conf = (v && v.validatorConfirmations !== undefined)
-                                ? Number(v.validatorConfirmations)
-                                : getValidatorConfirmations(k);
-                            txConfirmationsMap.set(String(k), conf);
-                            v.validatorConfirmations = conf;
-                            txCache.set(k, v);
-                        });
-                    }
-                    if (parsed.hashes) parsed.hashes.forEach(h => globalTxHashes.add(h));
-                    return true;
+                const raw = sessionStorage.getItem('nexusScanSession') || localStorage.getItem('nexusScanCacheV2');
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (Date.now() - parsed.timestamp > 86400000) {
+                    sessionStorage.removeItem('nexusScanSession');
+                    localStorage.removeItem('nexusScanCacheV2');
+                    return false;
                 }
+                latestBlockNum = parsed.latestBlockNum || 0;
+                totalTxGlobal = parsed.totalTxGlobal || 0;
+                if (parsed.confirmations) {
+                    parsed.confirmations.forEach(([k, v]) => txConfirmationsMap.set(String(k), Number(v)));
+                }
+                if (parsed.blocks) {
+                    parsed.blocks.forEach(([k, v]) => {
+                        if (v && v.transactions && Array.isArray(v.transactions)) {
+                            v.transactions.forEach(tx => {
+                                if (tx && typeof tx === 'object' && tx.hash) {
+                                    const conf = tx.validatorConfirmations !== undefined
+                                        ? Number(tx.validatorConfirmations)
+                                        : getValidatorConfirmations(tx.hash);
+                                    txConfirmationsMap.set(String(tx.hash), conf);
+                                    tx.validatorConfirmations = conf;
+                                }
+                            });
+                        }
+                        blockCache.set(k, v);
+                    });
+                }
+                if (parsed.txs) {
+                    parsed.txs.forEach(([k, v]) => {
+                        const conf = (v && v.validatorConfirmations !== undefined)
+                            ? Number(v.validatorConfirmations)
+                            : getValidatorConfirmations(k);
+                        txConfirmationsMap.set(String(k), conf);
+                        v.validatorConfirmations = conf;
+                        txCache.set(k, v);
+                    });
+                }
+                if (parsed.hashes) parsed.hashes.forEach(h => globalTxHashes.add(h));
+                return true;
             } catch (e) {}
             return false;
         }
@@ -1009,7 +1034,7 @@
         async function rpcCall(method, params = []) {
             const t0 = performance.now();
             try {
-                const res = await fetch(RPC_URL, {
+                const res = await fetchWithTimeout(RPC_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ jsonrpc: "2.0", method: method, params: params, id: Date.now() })
@@ -1023,6 +1048,61 @@
             } catch (e) {
                 return null;
             }
+        }
+
+        async function fetchSingleBlockFast(target) {
+            let bData = await rpcCall("nexus_getBlockByNumber", ["0x" + target.toString(16), true]);
+            if (!bData) {
+                bData = await rpcCall("nexus_getBlockByNumber", [target, true]);
+            }
+            return bData ? { target, bData } : null;
+        }
+
+        function ingestBlock(target, bData, nowMs, window24hMs) {
+            const bIndex = bData.index !== undefined ? Number(bData.index) : target;
+            bData.decNumber = bIndex;
+            bData.hexNumber = toHexFormat(bIndex);
+            bData.validatorConfirmations = getValidatorConfirmations('BLK_' + bIndex);
+            blockCache.set(bIndex.toString(), bData);
+            const bTs = parseTimestamp(bData.timestamp);
+            let volMicro = 0;
+
+            if (bData.transactions && Array.isArray(bData.transactions)) {
+                bData.transactions.forEach(tx => {
+                    if (tx && typeof tx === 'object') {
+                        globalTxHashes.add(tx.hash);
+                        const txTs = tx.timestamp ? parseTimestamp(tx.timestamp) : bTs;
+                        if (!tx.timestamp) tx.timestamp = txTs;
+                        if ((nowMs - txTs) <= window24hMs) {
+                            volMicro += getDecAmount(tx.amountMicro || tx.value);
+                        }
+                        tx.blockNumberDec = bIndex;
+                        tx.blockNumberHex = bData.hexNumber;
+                        tx.blockHash = bData.hash;
+                        const existingTx = txCache.get(tx.hash);
+                        const fixedConf = (existingTx && existingTx.validatorConfirmations !== undefined)
+                            ? existingTx.validatorConfirmations
+                            : getValidatorConfirmations(tx.hash);
+                        tx.validatorConfirmations = fixedConf;
+                        txCache.set(tx.hash, tx);
+                    }
+                });
+            }
+            return volMicro;
+        }
+
+        async function fetchTargetsInParallel(targets, concurrency, nowMs, window24hMs) {
+            let volumeMicro = 0;
+            for (let i = 0; i < targets.length; i += concurrency) {
+                const slice = targets.slice(i, i + concurrency);
+                const results = await Promise.all(slice.map(t => fetchSingleBlockFast(t)));
+                results.forEach(item => {
+                    if (item && item.bData) {
+                        volumeMicro += ingestBlock(item.target, item.bData, nowMs, window24hMs);
+                    }
+                });
+            }
+            return volumeMicro;
         }
 
         function extractBlockIndex(blockResult) {
@@ -1039,9 +1119,6 @@
             return NaN;
         }
 
-        // =====================================================================
-        // CALCUL RÉEL & TEMPS RÉEL DU VOLUME SUR 24 HEURES (SANS ARTIFICES EXAGÉRÉS)
-        // =====================================================================
         async function computeRealVolumeDisplay(recentVolumeMicro) {
             const nowMs = Date.now();
             const window24hMs = 24 * 60 * 60 * 1000;
@@ -1114,112 +1191,7 @@
             } catch (e) {}
         }
 
-        async function manualResync() {
-            const icon = document.getElementById('syncSpinIcon');
-            if (icon) icon.classList.add('fa-spin');
-            latestBlockNum = 0;
-            await syncNetworkData();
-            await fetchEcosystemMetrics();
-            if (icon) setTimeout(() => icon.classList.remove('fa-spin'), 400);
-        }
-
-        async function syncNetworkData() {
-            const pb = document.getElementById('syncProgressBar');
-            pb.style.opacity = '1';
-            pb.style.width = '30%';
-
-            const blockRes = await rpcCall("nexus_blockNumber");
-            const currentBlockNum = extractBlockIndex(blockRes);
-
-            if (isNaN(currentBlockNum)) {
-                document.getElementById('networkStatusIndicator').innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-red-500"></div><span class="text-[0.58rem] font-bold text-red-500 uppercase tracking-widest">Hors Ligne</span>`;
-                pb.style.opacity = '0';
-                return;
-            }
-
-            document.getElementById('networkStatusIndicator').innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-indSuccess live-pulse"></div><span class="text-[0.58rem] font-black text-indSuccess uppercase tracking-widest">L1 Live #9012</span>`;
-
-            if (currentBlockNum <= latestBlockNum && latestBlockNum !== 0 && blockCache.size > 0) {
-                const resolvedTotal = Math.max(totalTxGlobal, globalTxHashes.size);
-                document.getElementById('statTotalTx').innerText = resolvedTotal.toLocaleString('fr-FR') + " Txns";
-                pb.style.width = '100%';
-                setTimeout(() => { pb.style.opacity = '0'; pb.style.width = '0%'; }, 300);
-                return;
-            }
-
-            latestBlockNum = currentBlockNum;
-            document.getElementById('statLatestBlock').innerText = `${toHexFormat(currentBlockNum)} (#${currentBlockNum.toLocaleString('fr-FR')})`;
-            pb.style.width = '60%';
-
-            const nowMs = Date.now();
-            const window24hMs = 24 * 60 * 60 * 1000;
-            let recentVolumeMicro = 0;
-
-            for (let i = 0; i < BLOCKS_TO_FETCH; i++) {
-                const target = currentBlockNum - i;
-                if (target < 0) break;
-
-                if (blockCache.has(target.toString()) && i > 5) {
-                    const cachedB = blockCache.get(target.toString());
-                    const bTs = parseTimestamp(cachedB.timestamp);
-                    if (cachedB.transactions && Array.isArray(cachedB.transactions)) {
-                        cachedB.transactions.forEach(tx => {
-                            const txTs = tx.timestamp ? parseTimestamp(tx.timestamp) : bTs;
-                            if ((nowMs - txTs) <= window24hMs) {
-                                recentVolumeMicro += getDecAmount(tx.amountMicro || tx.value);
-                            }
-                            if (tx && typeof tx === 'object' && tx.hash) {
-                                tx.validatorConfirmations = getValidatorConfirmations(tx.hash);
-                            }
-                        });
-                    }
-                    continue;
-                }
-
-                let bData = await rpcCall("nexus_getBlockByNumber", ["0x" + target.toString(16), true]);
-                if (!bData) {
-                    bData = await rpcCall("nexus_getBlockByNumber", [target, true]);
-                }
-                if (bData) {
-                    const bIndex = bData.index !== undefined ? Number(bData.index) : target;
-                    bData.decNumber = bIndex;
-                    bData.hexNumber = toHexFormat(bIndex);
-                    bData.validatorConfirmations = getValidatorConfirmations('BLK_' + bIndex);
-                    blockCache.set(bIndex.toString(), bData);
-                    const bTs = parseTimestamp(bData.timestamp);
-
-                    if (bData.transactions && Array.isArray(bData.transactions)) {
-                        bData.transactions.forEach(tx => {
-                            if (tx && typeof tx === 'object') {
-                                globalTxHashes.add(tx.hash);
-                                const txTs = tx.timestamp ? parseTimestamp(tx.timestamp) : bTs;
-                                if (!tx.timestamp) tx.timestamp = txTs;
-                                if ((nowMs - txTs) <= window24hMs) {
-                                    recentVolumeMicro += getDecAmount(tx.amountMicro || tx.value);
-                                }
-                                tx.blockNumberDec = bIndex;
-                                tx.blockNumberHex = bData.hexNumber;
-                                tx.blockHash = bData.hash;
-                                const existingTx = txCache.get(tx.hash);
-                                const fixedConf = (existingTx && existingTx.validatorConfirmations !== undefined)
-                                    ? existingTx.validatorConfirmations
-                                    : getValidatorConfirmations(tx.hash);
-                                tx.validatorConfirmations = fixedConf;
-                                txCache.set(tx.hash, tx);
-                            }
-                        });
-                    }
-                }
-            }
-
-            await hydrateHistoricalTransactionsIfNeeded();
-
-            pb.style.width = '85%';
-            await updateTotalTransactions();
-
-            const volDisplay = await computeRealVolumeDisplay(recentVolumeMicro);
-            document.getElementById('statVolume24h').innerText = volDisplay;
-
+        function refreshPanelsUI() {
             const sortedBlocks = Array.from(blockCache.values()).sort((a, b) => b.decNumber - a.decNumber);
             const sortedTxs = Array.from(txCache.values()).sort((a, b) => parseTimestamp(b.timestamp) - parseTimestamp(a.timestamp));
 
@@ -1232,10 +1204,108 @@
             renderTxsPreview(sortedTxs);
             updateBlockModalView();
             updateTxModalView();
-            saveSessionData();
+        }
 
-            pb.style.width = '100%';
-            setTimeout(() => { pb.style.opacity = '0'; pb.style.width = '0%'; }, 300);
+        async function manualResync() {
+            const icon = document.getElementById('syncSpinIcon');
+            if (icon) icon.classList.add('fa-spin');
+            latestBlockNum = 0;
+            await Promise.all([syncNetworkData(), fetchEcosystemMetrics()]);
+            if (icon) setTimeout(() => icon.classList.remove('fa-spin'), 400);
+        }
+
+        async function syncNetworkData() {
+            if (isSyncing) return;
+            isSyncing = true;
+
+            const pb = document.getElementById('syncProgressBar');
+            pb.style.opacity = '1';
+            pb.style.width = '25%';
+
+            try {
+                const blockRes = await rpcCall("nexus_blockNumber");
+                const currentBlockNum = extractBlockIndex(blockRes);
+
+                if (isNaN(currentBlockNum)) {
+                    document.getElementById('networkStatusIndicator').innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-red-500"></div><span class="text-[0.58rem] font-bold text-red-500 uppercase tracking-widest">Hors Ligne</span>`;
+                    pb.style.opacity = '0';
+                    return;
+                }
+
+                document.getElementById('networkStatusIndicator').innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-indSuccess live-pulse"></div><span class="text-[0.58rem] font-black text-indSuccess uppercase tracking-widest">L1 Live #9012</span>`;
+
+                if (currentBlockNum <= latestBlockNum && latestBlockNum !== 0 && blockCache.size > 0) {
+                    const resolvedTotal = Math.max(totalTxGlobal, globalTxHashes.size);
+                    document.getElementById('statTotalTx').innerText = resolvedTotal.toLocaleString('fr-FR') + " Txns";
+                    pb.style.width = '100%';
+                    setTimeout(() => { pb.style.opacity = '0'; pb.style.width = '0%'; }, 250);
+                    return;
+                }
+
+                latestBlockNum = currentBlockNum;
+                document.getElementById('statLatestBlock').innerText = `${toHexFormat(currentBlockNum)} (#${currentBlockNum.toLocaleString('fr-FR')})`;
+                pb.style.width = '45%';
+
+                const nowMs = Date.now();
+                const window24hMs = 24 * 60 * 60 * 1000;
+                let recentVolumeMicro = 0;
+
+                const immediateTargets = [];
+                const backfillTargets = [];
+
+                for (let i = 0; i < BLOCKS_TO_FETCH; i++) {
+                    const target = currentBlockNum - i;
+                    if (target < 0) break;
+
+                    if (blockCache.has(target.toString()) && i > 4) {
+                        const cachedB = blockCache.get(target.toString());
+                        const bTs = parseTimestamp(cachedB.timestamp);
+                        if (cachedB.transactions && Array.isArray(cachedB.transactions)) {
+                            cachedB.transactions.forEach(tx => {
+                                const txTs = tx.timestamp ? parseTimestamp(tx.timestamp) : bTs;
+                                if ((nowMs - txTs) <= window24hMs) {
+                                    recentVolumeMicro += getDecAmount(tx.amountMicro || tx.value);
+                                }
+                                if (tx && typeof tx === 'object' && tx.hash) {
+                                    tx.validatorConfirmations = getValidatorConfirmations(tx.hash);
+                                }
+                            });
+                        }
+                        continue;
+                    }
+
+                    if (i < FIRST_PAINT_BLOCKS) immediateTargets.push(target);
+                    else backfillTargets.push(target);
+                }
+
+                // 1) Chargement prioritaire ultra-rapide des blocs visibles
+                if (immediateTargets.length > 0) {
+                    recentVolumeMicro += await fetchTargetsInParallel(immediateTargets, BLOCK_CONCURRENCY, nowMs, window24hMs);
+                    refreshPanelsUI();
+                }
+
+                pb.style.width = '75%';
+
+                // 2) Chargement parallèle du reste de l'historique + total transactions
+                const [backfillVol] = await Promise.all([
+                    backfillTargets.length > 0 ? fetchTargetsInParallel(backfillTargets, BLOCK_CONCURRENCY, nowMs, window24hMs) : Promise.resolve(0),
+                    updateTotalTransactions()
+                ]);
+                recentVolumeMicro += backfillVol;
+
+                await hydrateHistoricalTransactionsIfNeeded();
+
+                const volDisplay = await computeRealVolumeDisplay(recentVolumeMicro);
+                document.getElementById('statVolume24h').innerText = volDisplay;
+
+                refreshPanelsUI();
+                saveSessionData();
+
+                pb.style.width = '100%';
+                setTimeout(() => { pb.style.opacity = '0'; pb.style.width = '0%'; }, 250);
+            } finally {
+                isSyncing = false;
+            }
         }
 
         async function updateTotalTransactions() {
@@ -1261,14 +1331,14 @@
                 return;
             }
 
-            c.innerHTML = '';
+            let html = '';
             blocks.slice(0, 14).forEach(b => {
                 const decNum = b.decNumber;
                 const txCount = b.transactions ? b.transactions.length : 0;
                 const valAddr = b.validator || b.miner || "ADC_AuthorityNode";
                 const confCount = getValidatorConfirmations('BLK_' + decNum);
 
-                const html = `
+                html += `
                     <div onclick="openBlockDetail(${decNum})" class="flex items-center justify-between px-2.5 py-1.5 mb-1 rounded-md border bg-white hover:bg-slate-50 border-slate-100 hover:border-indAccent/50 cursor-pointer transition-colors">
                         <div class="flex items-center gap-2">
                             <div class="w-6 h-6 rounded bg-slate-100 flex items-center justify-center border border-slate-200 text-indAccent font-extrabold shrink-0"><span class="font-mono text-[0.6rem]">BK</span></div>
@@ -1285,8 +1355,8 @@
                             <span class="text-[0.58rem] font-bold px-1.5 py-0.5 rounded ${txCount > 0 ? 'bg-emerald-50 text-indSuccess border border-emerald-200' : 'bg-slate-100 text-slate-500'}">${txCount} Tx${txCount > 1 ? 's' : ''}</span>
                         </div>
                     </div>`;
-                c.insertAdjacentHTML('beforeend', html);
             });
+            c.innerHTML = html;
         }
 
         function renderTxsPreview(txs) {
@@ -1297,12 +1367,12 @@
                 return;
             }
 
-            c.innerHTML = '';
+            let html = '';
             txs.slice(0, 14).forEach(tx => {
                 const amt = formatAmount(tx.amountMicro !== undefined ? tx.amountMicro : tx.value);
                 const toDisplay = tx.to ? formatHash(tx.to, 4) : 'Déploiement NVM';
                 const confCount = getValidatorConfirmations(tx.hash);
-                const html = `
+                html += `
                     <div onclick="openTxDetail('${tx.hash}')" class="flex items-center justify-between px-2.5 py-1.5 mb-1 rounded-md border bg-white hover:bg-slate-50 border-slate-100 hover:border-indSuccess/50 cursor-pointer transition-colors">
                         <div class="flex items-center gap-2 min-w-0">
                             <div class="w-6 h-6 rounded bg-emerald-50 flex items-center justify-center border border-emerald-200 text-indSuccess font-extrabold shrink-0"><span class="font-mono text-[0.6rem]">TX</span></div>
@@ -1323,8 +1393,8 @@
                             <span class="font-black text-[0.7rem] text-indSuccess font-mono bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">${amt} ₳</span>
                         </div>
                     </div>`;
-                c.insertAdjacentHTML('beforeend', html);
             });
+            c.innerHTML = html;
         }
 
         function openFullModal(modalId) {
@@ -1391,24 +1461,23 @@
             const paginated = allBlocks.slice(start, start + ITEMS_PER_PAGE);
             const tb = document.getElementById('allBlocksTable');
             if (!tb) return;
-            tb.innerHTML = '';
 
             if (paginated.length === 0) {
                 tb.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 font-medium">Aucun bloc correspondant</td></tr>`;
                 return;
             }
 
-            paginated.forEach(b => {
+            tb.innerHTML = paginated.map(b => {
                 const valAddr = b.validator || b.miner || "ADC_AuthorityNode";
-                tb.insertAdjacentHTML('beforeend', `
+                return `
                     <tr class="hover:bg-slate-50 cursor-pointer transition-colors border-b border-slate-100 last:border-0" onclick="openBlockDetail(${b.decNumber})">
                         <td class="font-bold text-indAccent">${b.hexNumber} <span class="text-slate-400 font-normal">(#${b.decNumber})</span></td>
                         <td class="text-slate-500">${timeAgo(parseTimestamp(b.timestamp))}</td>
                         <td class="text-center ${b.transactions && b.transactions.length > 0 ? 'text-indSuccess font-bold' : 'text-slate-400'}">${b.transactions ? b.transactions.length : 0}</td>
                         <td class="text-slate-600">${formatHash(valAddr, 8)}</td>
                         <td class="text-right text-slate-500">${b.gasUsed ? getDecAmount(b.gasUsed).toLocaleString('fr-FR') : "0"}</td>
-                    </tr>`);
-            });
+                    </tr>`;
+            }).join('');
         }
 
         function handleTxModalSearch() {
@@ -1462,16 +1531,15 @@
             const paginated = allTxs.slice(start, start + ITEMS_PER_PAGE);
             const tb = document.getElementById('allTxsTable');
             if (!tb) return;
-            tb.innerHTML = '';
 
             if (paginated.length === 0) {
                 tb.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400 font-medium">Aucune transaction correspondante</td></tr>`;
                 return;
             }
 
-            paginated.forEach(tx => {
+            tb.innerHTML = paginated.map(tx => {
                 const confCount = getValidatorConfirmations(tx.hash);
-                tb.insertAdjacentHTML('beforeend', `
+                return `
                     <tr class="hover:bg-slate-50 cursor-pointer transition-colors border-b border-slate-100 last:border-0" onclick="openTxDetail('${tx.hash}')">
                         <td class="font-bold text-slate-700">${formatHash(tx.hash, 8)}</td>
                         <td class="text-indAccent hover:underline" onclick="event.stopPropagation(); openBlockDetail(${tx.blockNumberDec})">${tx.blockNumberHex || toHexFormat(tx.blockNumberDec)}</td>
@@ -1480,8 +1548,8 @@
                         <td class="text-indAccent hover:underline" onclick="event.stopPropagation(); if('${tx.to || ''}') openAddressDetail('${tx.to}')">${tx.to ? formatHash(tx.to, 6) : 'Déploiement NVM'}</td>
                         <td class="text-center"><span class="bg-slate-100 text-premiumDark border border-slate-200 px-2 py-0.5 rounded text-[0.65rem] font-bold">${confCount} / ${TOTAL_VALIDATOR_NODES}</span></td>
                         <td class="text-right font-bold text-indSuccess">${formatAmount(tx.amountMicro !== undefined ? tx.amountMicro : tx.value)} ₳</td>
-                    </tr>`);
-            });
+                    </tr>`;
+            }).join('');
         }
 
         function closeModal(id) {
@@ -1890,9 +1958,6 @@
         });
 
         document.addEventListener('DOMContentLoaded', () => {
-            fetchEcosystemMetrics();
-            setInterval(fetchEcosystemMetrics, 45000);
-
             const hasSession = loadSessionData();
 
             if (hasSession && latestBlockNum > 0) {
@@ -1917,13 +1982,20 @@
 
                 renderBlocksPreview(cachedBlocks);
                 renderTxsPreview(cachedTxs);
+                const bBadge = document.getElementById('blocksLoadedBadge');
+                if (bBadge) bBadge.textContent = cachedBlocks.length;
+                const tBadge = document.getElementById('txsLoadedBadge');
+                if (tBadge) tBadge.textContent = cachedTxs.length;
             } else {
                 document.getElementById('blocksContainerPreview').innerHTML = `<div class="p-2"><div class="skeleton h-7 w-full mb-1.5 rounded"></div><div class="skeleton h-7 w-full rounded"></div></div>`;
                 document.getElementById('txsContainerPreview').innerHTML = `<div class="p-2"><div class="skeleton h-7 w-full mb-1.5 rounded"></div><div class="skeleton h-7 w-full rounded"></div></div>`;
             }
 
+            // Lancement simultané des métriques et de la synchronisation L1
+            fetchEcosystemMetrics();
             syncNetworkData();
             setInterval(syncNetworkData, 4000);
+            setInterval(fetchEcosystemMetrics, 45000);
         });
     </script>
 </body>
