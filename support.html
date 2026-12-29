@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Support B2B, NOC L1 & Tickets Temps Réel | Atlas & Duc Corporation (₳)</title>
+    <title>Support Technique & Tickets L1 | Nexus Core Layer-1 — Atlas &amp; Duc Corporation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -14,18 +14,15 @@
             theme: {
                 extend: {
                     colors: {
-                        premiumDark: '#0B1120',
-                        premiumNavy: '#0F172A',
-                        indAccent: '#0EA5E9',
-                        indGold: '#D4AF37',
-                        indGoldLight: '#FEF3C7',
-                        indSuccess: '#10B981',
-                        indWarning: '#F59E0B',
-                        indDanger: '#EF4444',
-                        indBg: '#F8FAFC',
-                        indCard: '#FFFFFF',
-                        indBorder: '#E2E8F0',
-                        indTextMuted: '#64748B'
+                        hydraDark: '#0B1120',
+                        hydraNavy: '#0F172A',
+                        hydraOrange: '#EA580C',
+                        hydraOrangeLight: '#F97316',
+                        hydraOrangeSoft: '#FFF7ED',
+                        hydraBorder: '#E2E8F0',
+                        hydraBg: '#F8FAFC',
+                        hydraCard: '#FFFFFF',
+                        hydraMuted: '#475569'
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -36,260 +33,235 @@
         }
     </script>
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        html, body {
-            max-width: 100vw;
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-        }
-        .safe-wrap {
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-        .fade-in { animation: fadeIn 0.35s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+        .safe-wrap { overflow-wrap: anywhere; word-break: break-word; }
+        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
         .live-pulse { animation: pulseGreen 2s infinite; }
-        @keyframes pulseGreen { 
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); } 
-            70% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); } 
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } 
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            70% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: #F1F5F9; }
-        ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 8px; }
-        .faq-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease-out; }
+        ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #EA580C; }
+        .faq-content { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease-out; }
         .faq-content > div { overflow: hidden; }
         .faq-item.active .faq-content { grid-template-rows: 1fr; }
         .faq-item.active .faq-icon { transform: rotate(180deg); }
-        .faq-item.active { border-color: #0EA5E9; background-color: #F0F9FF; }
+        .faq-item.active { border-color: #EA580C; background-color: #FFFBF7; }
     </style>
 </head>
-<body class="bg-indBg text-premiumDark font-sans antialiased flex flex-col min-h-screen text-[11.5px] selection:bg-indAccent selection:text-white">
+<body class="bg-hydraBg text-hydraDark font-sans antialiased flex flex-col min-h-screen text-[11.5px] leading-relaxed selection:bg-hydraOrange selection:text-white">
 
-    <!-- Bouton Flottant Bilingue -->
-    <button onclick="toggleLang()" class="fixed bottom-4 right-4 z-50 bg-premiumDark text-white px-3.5 h-9 rounded-full shadow-xl border border-indGold/60 flex items-center gap-1.5 hover:bg-indAccent transition-all group focus:outline-none">
-        <i class="fa-solid fa-globe text-indGold group-hover:text-white text-xs"></i>
-        <span id="floatingLangLabel" class="font-mono font-extrabold text-[9.5px] tracking-wider">FR / EN</span>
-    </button>
-
-    <!-- Header Institutionnel -->
-    <header class="bg-indCard/95 backdrop-blur-md border-b border-indBorder sticky top-0 z-40 shadow-sm w-full">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6">
-            <div class="flex justify-between items-center h-13 py-2 gap-2">
-                <a href="NexusScan.html" class="flex items-center gap-2 min-w-0">
-                    <img src="https://i.imgur.com/W632hIe.jpeg" alt="Logo Atlas & Duc" class="h-8 w-8 rounded-lg border border-indBorder object-cover shrink-0">
+    <!-- Header Institutionnel Aligné -->
+    <header class="bg-hydraCard/95 backdrop-blur-md border-b border-hydraBorder sticky top-0 z-40 shadow-sm w-full">
+        <div class="max-w-[96rem] mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-14">
+                <a href="NexusScan.html" class="flex items-center gap-2.5 group min-w-0">
+                    <img src="https://i.imgur.com/W632hIe.jpeg" alt="Nexus Core L1" class="h-8 w-8 rounded-lg border border-hydraBorder object-cover group-hover:border-hydraOrange transition-colors shrink-0">
                     <div class="flex flex-col min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <span class="font-black text-sm sm:text-base tracking-tight text-premiumDark leading-none truncate">NEXUS<span class="text-indAccent">SCAN</span></span>
-                            <span class="bg-premiumDark text-indGold border border-indGold/40 text-[7.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">SUPPORT B2B</span>
-                        </div>
-                        <span class="text-[8px] font-bold text-slate-500 uppercase tracking-widest mt-0.5 truncate">Atlas & Duc Corporation</span>
+                        <span class="font-black text-sm tracking-tight text-hydraDark leading-none">NEXUS<span class="text-hydraOrange">SUPPORT</span></span>
+                        <span class="text-[8px] font-bold text-slate-500 uppercase tracking-widest mt-0.5 truncate">Atlas &amp; Duc Corporation</span>
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex space-x-5 items-center">
-                    <a href="NexusScan.html" data-key="nav_home" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors"><i class="fa-solid fa-house mr-1 text-[10px]"></i> Accueil</a>
-                    <a href="documentation.html" data-key="nav_doc" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors"><i class="fa-solid fa-book-open mr-1 text-[10px]"></i> Livre Blanc</a>
-                    <a href="api.html" data-key="nav_api" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors"><i class="fa-solid fa-server mr-1 text-[10px]"></i> API RPC</a>
-                    <a href="support.html" data-key="nav_support" class="text-indAccent font-extrabold text-[11px] border-b-2 border-indAccent pb-0.5"><i class="fa-solid fa-headset mr-1 text-[10px]"></i> Support B2B</a>
-                    <a href="privacy.html" data-key="nav_privacy" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors"><i class="fa-solid fa-shield-halved mr-1 text-[10px]"></i> Confidentialité</a>
-                    <a href="wallet_cgu.html" data-key="nav_cgu" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors"><i class="fa-solid fa-gavel mr-1 text-[10px]"></i> Wallet CGU</a>
+                <nav class="hidden lg:flex space-x-6 items-center h-full">
+                    <a href="NexusScan.html" data-key="nav_home" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Accueil</a>
+                    <a href="whitepaper.html" data-key="nav_wp" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Livre Blanc</a>
+                    <a href="documentation.html" data-key="nav_doc" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Documentation</a>
+                    <a href="api.html" data-key="nav_api" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">API RPC</a>
+                    <a href="support.html" data-key="nav_support" class="text-hydraOrange font-bold text-[11px] border-b-2 border-hydraOrange flex items-center h-full">Support</a>
+                    <a href="privacy.html" data-key="nav_privacy" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Confidentialité</a>
+                    <a href="wallet_cgu.html" data-key="nav_cgu" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">CGU Wallet</a>
                 </nav>
 
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="toggleLang()" class="hidden sm:flex items-center gap-1 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-premiumDark px-2 py-1 rounded text-[9.5px] font-bold transition-colors">
-                        <i class="fa-solid fa-language text-indAccent"></i>
-                        <span id="headerLangBadge">FR</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="toggleLang()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-hydraOrangeSoft border border-slate-200 hover:border-hydraOrange/40 text-hydraDark px-2.5 py-1.5 rounded-md text-[10px] font-bold transition-colors">
+                        <i class="fa-solid fa-globe text-hydraOrange"></i>
+                        <span id="headerLangBadge">FR / EN</span>
                     </button>
-                    <div class="flex items-center gap-1.5 bg-premiumDark border border-slate-700 px-2.5 py-1 rounded-full text-white">
-                        <div class="w-1.5 h-1.5 rounded-full bg-indSuccess live-pulse"></div>
-                        <span class="text-[8.5px] font-bold tracking-wider uppercase">Mainnet <span class="text-indGold font-mono">₳</span></span>
+                    <div class="hidden sm:flex items-center gap-1.5 bg-hydraDark border border-slate-700 px-2.5 py-1.5 rounded-md text-white">
+                        <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-pulse"></div>
+                        <span class="text-[9.5px] font-bold tracking-wider uppercase font-mono">L1 #9012 • <span class="text-hydraOrangeLight">₳</span></span>
                     </div>
-                    <button id="mobileMenuBtn" class="lg:hidden text-premiumDark hover:text-indAccent focus:outline-none text-lg p-1.5">
+                    <button type="button" id="mobileMenuBtn" class="lg:hidden text-hydraDark hover:text-hydraOrange text-lg p-1" aria-label="Menu">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobileMenu" class="hidden lg:hidden bg-indCard border-b border-indBorder px-4 pt-2 pb-3 shadow-xl w-full text-[11px]">
-            <a href="NexusScan.html" data-key="nav_home" class="block py-2 text-indTextMuted font-semibold border-b border-indBorder"><i class="fa-solid fa-house w-5 text-center"></i> Accueil</a>
-            <a href="documentation.html" data-key="nav_doc" class="block py-2 text-indTextMuted font-semibold border-b border-indBorder"><i class="fa-solid fa-book-open w-5 text-center"></i> Livre Blanc</a>
-            <a href="api.html" data-key="nav_api" class="block py-2 text-indTextMuted font-semibold border-b border-indBorder"><i class="fa-solid fa-server w-5 text-center"></i> API RPC</a>
-            <a href="support.html" data-key="nav_support" class="block py-2 text-indAccent font-bold bg-sky-50 px-2 rounded mt-1 mb-1"><i class="fa-solid fa-headset w-5 text-center"></i> Support B2B</a>
-            <a href="privacy.html" data-key="nav_privacy" class="block py-2 text-indTextMuted font-semibold border-b border-indBorder"><i class="fa-solid fa-shield-halved w-5 text-center"></i> Confidentialité</a>
-            <a href="wallet_cgu.html" data-key="nav_cgu" class="block py-2 text-indTextMuted font-semibold"><i class="fa-solid fa-gavel w-5 text-center"></i> Wallet CGU</a>
+        <div id="mobileMenu" class="hidden lg:hidden bg-hydraCard border-b border-hydraBorder px-4 pt-2 pb-4 shadow-lg absolute w-full z-50">
+            <a href="NexusScan.html" data-key="nav_home" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Accueil</a>
+            <a href="whitepaper.html" data-key="nav_wp" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Livre Blanc</a>
+            <a href="documentation.html" data-key="nav_doc" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Documentation</a>
+            <a href="api.html" data-key="nav_api" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">API RPC</a>
+            <a href="support.html" data-key="nav_support" class="block py-2 text-hydraOrange font-bold text-[11px] border-b border-slate-100">Support</a>
+            <a href="privacy.html" data-key="nav_privacy" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Confidentialité</a>
+            <a href="wallet_cgu.html" data-key="nav_cgu" class="block py-2 text-hydraMuted font-semibold text-[11px]">CGU Wallet</a>
         </div>
     </header>
 
-    <!-- Hero Section Compacte Sans Débordement -->
-    <section class="bg-premiumDark text-white py-8 px-3 sm:px-6 relative overflow-hidden border-b border-slate-800 w-full">
-        <div class="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#020617] z-0"></div>
-        <div class="max-w-6xl mx-auto relative z-10 text-center fade-in">
-            <div class="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 border border-indSuccess/40 text-indSuccess text-[8.5px] font-black mb-3 uppercase tracking-wider max-w-full">
-                <span class="w-1.5 h-1.5 rounded-full bg-indSuccess live-pulse shrink-0"></span>
-                <span data-key="status" class="truncate">NOC L1 & Support B2B : Assistance Directe 24/7</span>
-            </div>
-            <h1 data-key="title" class="text-xl sm:text-3xl lg:text-4xl font-black mb-2.5 tracking-tight leading-tight">
-                PORTAIL INSTITUTIONNEL DE <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">SUPPORT B2B & TICKETS</span>
+    <!-- Hero Section Alignée -->
+    <section class="bg-hydraDark text-white pt-10 pb-11 px-4 relative overflow-hidden border-b-2 border-hydraOrange">
+        <div class="max-w-5xl mx-auto relative z-10 text-center fade-in">
+            <p data-key="hero_kicker" class="text-hydraOrangeLight text-[10px] font-bold uppercase tracking-[0.2em] mb-2">Atlas &amp; Duc Corporation • Récépissé N° PHUE-3539/2025</p>
+            <h1 data-key="hero_title" class="text-2xl sm:text-4xl font-black mb-3 tracking-tight leading-tight">
+                Support Technique &amp; Tickets <span class="text-hydraOrangeLight">Nexus Core L1</span>
             </h1>
-            <p data-key="subtitle" class="text-slate-300 text-[11px] sm:text-xs max-w-3xl mx-auto font-medium leading-relaxed mb-5">
-                Assistance technique dédiée aux entreprises, commerçants et partenaires du réseau souverain Nexus Core Layer-1 (monnaie native ₳, parité fixe 1 ₳ = 1 XOF), opéré par Atlas & Duc Corporation.
+            <p data-key="hero_subtitle" class="text-slate-300 text-[11.5px] sm:text-xs max-w-3xl mx-auto font-normal leading-relaxed mb-6">
+                Centre officiel d'assistance technique, de diagnostic cryptographique <strong>secp256k1 / Base58</strong> et de suivi des tickets temps réel dédié exclusivement à la blockchain souveraine <strong>Nexus Core Layer-1</strong> (<code>Chain ID 9012</code>, consensus PoA, monnaie native <strong>₳</strong>, parité fixe de référence <code>1 ₳ = 1 XOF</code>).
             </p>
 
-            <!-- Indicateurs Clés Responsives -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-4xl mx-auto text-left mb-5">
-                <div class="bg-slate-900/80 border border-slate-800 p-2.5 rounded-lg min-w-0">
-                    <div data-key="stat1_label" class="text-[8.5px] font-bold text-slate-400 uppercase truncate">Disponibilité SLA</div>
-                    <div class="text-[11px] font-black text-indSuccess font-mono mt-0.5 truncate">99.999% (nBFT)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-4xl mx-auto text-left mb-6">
+                <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                    <div data-key="stat1_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Réseau Souverain</div>
+                    <div class="text-xs font-bold text-white font-mono mt-0.5">Chain ID 9012</div>
                 </div>
-                <div class="bg-slate-900/80 border border-slate-800 p-2.5 rounded-lg min-w-0">
-                    <div data-key="stat2_label" class="text-[8.5px] font-bold text-slate-400 uppercase truncate">Réponse Urgence P1</div>
-                    <div class="text-[11px] font-black text-white font-mono mt-0.5 truncate">&lt; 15 Minutes</div>
+                <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                    <div data-key="stat2_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Monnaie Native</div>
+                    <div class="text-xs font-bold text-hydraOrangeLight font-mono mt-0.5">₳ (1 ₳ = 1 XOF)</div>
                 </div>
-                <div class="bg-slate-900/80 border border-slate-800 p-2.5 rounded-lg min-w-0">
-                    <div data-key="stat3_label" class="text-[8.5px] font-bold text-slate-400 uppercase truncate">Parité Monnaie ₳</div>
-                    <div class="text-[11px] font-black text-indAccent font-mono mt-0.5 truncate">1 ₳ = 1 XOF</div>
+                <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                    <div data-key="stat3_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Précision Atomique</div>
+                    <div class="text-xs font-bold text-white font-mono mt-0.5">10⁶ microA</div>
                 </div>
-                <div class="bg-slate-900/80 border border-indGold/40 p-2.5 rounded-lg min-w-0">
-                    <div data-key="stat4_label" class="text-[8.5px] font-bold text-indGold uppercase truncate">Base Tickets Live</div>
-                    <div id="heroFirebaseBadge" class="text-[11px] font-black text-white font-mono mt-0.5 truncate">Firebase RTDB</div>
+                <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                    <div data-key="stat4_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Tickets Live</div>
+                    <div id="heroFirebaseBadge" class="text-xs font-bold text-emerald-400 font-mono mt-0.5">Firebase RTDB</div>
                 </div>
             </div>
 
-            <!-- Boutons d'accès rapide -->
-            <div class="flex flex-wrap justify-center gap-2">
-                <a href="#ticket_console" class="bg-indAccent hover:bg-sky-500 text-white px-3.5 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all shadow-md">
-                    <i class="fa-solid fa-ticket mr-1"></i> <span data-key="cta_ticket">Ouvrir un Ticket B2B</span>
+            <div class="flex flex-wrap justify-center gap-2.5">
+                <a href="#ticket_console" class="bg-hydraOrange hover:bg-hydraOrangeLight text-white px-4 py-2 rounded-md text-[10.5px] font-bold uppercase tracking-wider transition-colors shadow-sm">
+                    <i class="fa-solid fa-ticket mr-1.5"></i> <span data-key="cta_ticket">Ouvrir un Ticket L1</span>
                 </a>
-                <a href="#corp_dir" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white px-3.5 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all">
-                    <i class="fa-solid fa-address-book mr-1 text-indGold"></i> <span data-key="cta_dir">Annuaire Direct</span>
+                <a href="#corp_dir" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-4 py-2 rounded-md text-[10.5px] font-bold uppercase tracking-wider transition-colors">
+                    <i class="fa-solid fa-address-book mr-1.5 text-hydraOrangeLight"></i> <span data-key="cta_dir">Annuaire Direct</span>
                 </a>
-                <a href="#diag_lab" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-emerald-300 px-3.5 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all">
-                    <i class="fa-solid fa-microchip mr-1"></i> <span data-key="cta_tools">Outils Base58 & ₳</span>
+                <a href="#faq_section" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white px-4 py-2 rounded-md text-[10.5px] font-bold uppercase tracking-wider transition-colors">
+                    <i class="fa-solid fa-circle-question mr-1.5 text-emerald-400"></i> <span data-key="cta_faq">FAQ (20 Questions)</span>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Conteneur Principal -->
-    <main class="max-w-6xl mx-auto w-full flex-grow px-3 sm:px-6 py-6 space-y-6 fade-in">
+    <main class="max-w-[96rem] mx-auto w-full flex-grow px-4 sm:px-6 py-7 space-y-6 fade-in">
 
         <!-- 1. ANNUAIRE CORPORATIF & CANAUX DIRECTS -->
-        <section id="corp_dir" class="scroll-mt-16">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-indBorder pb-1.5">
-                <h2 data-key="corp_dir" class="text-xs font-black text-premiumDark uppercase tracking-wider flex items-center gap-1.5">
-                    <i class="fa-solid fa-building-shield text-indAccent"></i> Annuaire Corporatif Officiel — Atlas & Duc Corporation
+        <section id="corp_dir" class="scroll-mt-20 bg-hydraCard border border-hydraBorder rounded-xl p-4 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                <h2 data-key="corp_dir" class="text-xs sm:text-sm font-extrabold text-hydraDark uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-building-shield text-hydraOrange"></i> Annuaire Officiel — Atlas &amp; Duc Corporation
                 </h2>
-                <span class="text-[9px] font-mono font-bold text-indSuccess bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Récépissé N° PHUE-3539/2025</span>
+                <span class="text-[9.5px] font-mono font-bold text-hydraOrange bg-hydraOrangeSoft border border-hydraOrange/20 px-2.5 py-0.5 rounded-full">Récépissé N° PHUE-3539/2025</span>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3.5">
-                <!-- Carte Présidence -->
-                <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm min-w-0">
-                    <div class="flex items-center gap-2 mb-2.5 border-b border-slate-100 pb-2">
-                        <div class="w-7 h-7 rounded-lg bg-indAccent/10 flex items-center justify-center text-indAccent text-xs shrink-0"><i class="fa-solid fa-building-user"></i></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-4">
+                <div class="bg-hydraBg border border-hydraBorder rounded-lg p-3.5 min-w-0">
+                    <div class="flex items-center gap-2.5 mb-2.5 border-b border-slate-200/70 pb-2">
+                        <div class="w-7 h-7 rounded-md bg-hydraOrangeSoft text-hydraOrange flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-building-user"></i></div>
                         <div class="min-w-0">
-                            <h3 data-key="dir_title" class="font-black text-xs text-premiumDark truncate">Présidence & Direction</h3>
-                            <span class="text-[8.5px] font-bold text-slate-400 uppercase block truncate">Gouvernance Exécutive</span>
+                            <h3 data-key="dir_title" class="font-bold text-xs text-hydraDark truncate">Présidence &amp; Direction</h3>
+                            <span class="text-[8.5px] font-semibold text-slate-500 uppercase block truncate">Gouvernance Exécutive</span>
                         </div>
                     </div>
                     <div class="space-y-2 text-[10.5px]">
-                        <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <div class="bg-white p-2 rounded border border-slate-200/70">
                             <p data-key="dir_pres" class="text-slate-400 font-bold uppercase text-[8px] mb-0.5">Ligne Directe Présidence</p>
-                            <a href="tel:+22676203848" class="font-mono font-black text-[11px] text-premiumDark hover:text-indAccent flex items-center gap-1.5"><i class="fa-solid fa-phone text-indAccent text-[9px] shrink-0"></i> +226 76 20 38 48</a>
+                            <a href="tel:+22676203848" class="font-mono font-bold text-[11px] text-hydraDark hover:text-hydraOrange flex items-center gap-1.5"><i class="fa-solid fa-phone text-hydraOrange text-[9px]"></i> +226 76 20 38 48</a>
                         </div>
-                        <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <div class="bg-white p-2 rounded border border-slate-200/70">
                             <p data-key="dir_email" class="text-slate-400 font-bold uppercase text-[8px] mb-0.5">Courriel Direction</p>
-                            <a href="mailto:mr.yougma@agi-nexus-core.click" class="font-mono font-bold text-[10px] text-indAccent hover:underline flex items-center gap-1.5 safe-wrap"><i class="fa-solid fa-envelope text-[9px] shrink-0"></i> mr.yougma@agi-nexus-core.click</a>
+                            <a href="mailto:mr.yougma@agi-nexus-core.click" class="font-mono font-semibold text-[10px] text-hydraOrange hover:underline flex items-center gap-1.5 safe-wrap"><i class="fa-solid fa-envelope text-[9px]"></i> mr.yougma@agi-nexus-core.click</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Carte CTO & Administration -->
-                <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm min-w-0">
-                    <div class="flex items-center gap-2 mb-2.5 border-b border-slate-100 pb-2">
-                        <div class="w-7 h-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-600 text-xs shrink-0"><i class="fa-solid fa-server"></i></div>
+                <div class="bg-hydraBg border border-hydraBorder rounded-lg p-3.5 min-w-0">
+                    <div class="flex items-center gap-2.5 mb-2.5 border-b border-slate-200/70 pb-2">
+                        <div class="w-7 h-7 rounded-md bg-slate-200/70 text-hydraDark flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-server"></i></div>
                         <div class="min-w-0">
-                            <h3 data-key="admin_title" class="font-black text-xs text-premiumDark truncate">CTO & Administration</h3>
-                            <span class="text-[8.5px] font-bold text-slate-400 uppercase block truncate">Clés API, Nœuds & Juridique</span>
+                            <h3 data-key="admin_title" class="font-bold text-xs text-hydraDark truncate">CTO &amp; Administration</h3>
+                            <span class="text-[8.5px] font-semibold text-slate-500 uppercase block truncate">Nœuds L1, RPC &amp; Juridique</span>
                         </div>
                     </div>
                     <div class="space-y-2 text-[10.5px]">
-                        <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <div class="bg-white p-2 rounded border border-slate-200/70">
                             <p data-key="admin_cto" class="text-slate-400 font-bold uppercase text-[8px] mb-0.5">Direction Technique (CTO)</p>
-                            <a href="tel:+22670873773" class="font-mono font-black text-[11px] text-premiumDark hover:text-amber-600 flex items-center gap-1.5"><i class="fa-solid fa-phone text-amber-600 text-[9px] shrink-0"></i> +226 70 87 37 73</a>
+                            <a href="tel:+22670873773" class="font-mono font-bold text-[11px] text-hydraDark hover:text-hydraOrange flex items-center gap-1.5"><i class="fa-solid fa-phone text-hydraDark text-[9px]"></i> +226 70 87 37 73</a>
                         </div>
-                        <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <div class="bg-white p-2 rounded border border-slate-200/70">
                             <p data-key="admin_email" class="text-slate-400 font-bold uppercase text-[8px] mb-0.5">Courriel Administration</p>
-                            <a href="mailto:administration@agi-nexus-core.click" class="font-mono font-bold text-[10px] text-amber-600 hover:underline flex items-center gap-1.5 safe-wrap"><i class="fa-solid fa-envelope text-[9px] shrink-0"></i> administration@agi-nexus-core.click</a>
+                            <a href="mailto:administration@agi-nexus-core.click" class="font-mono font-semibold text-[10px] text-hydraDark hover:text-hydraOrange hover:underline flex items-center gap-1.5 safe-wrap"><i class="fa-solid fa-envelope text-[9px]"></i> administration@agi-nexus-core.click</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Carte Support B2B -->
-                <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm min-w-0">
-                    <div class="flex items-center gap-2 mb-2.5 border-b border-slate-100 pb-2">
-                        <div class="w-7 h-7 rounded-lg bg-indSuccess/10 flex items-center justify-center text-indSuccess text-xs shrink-0"><i class="fa-solid fa-headset"></i></div>
+                <div class="bg-hydraBg border border-hydraBorder rounded-lg p-3.5 min-w-0">
+                    <div class="flex items-center gap-2.5 mb-2.5 border-b border-slate-200/70 pb-2">
+                        <div class="w-7 h-7 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-headset"></i></div>
                         <div class="min-w-0">
-                            <h3 data-key="tech_title" class="font-black text-xs text-premiumDark truncate">Support & Assistance B2B</h3>
-                            <span class="text-[8.5px] font-bold text-slate-400 uppercase block truncate">Wallets, POS & Passerelles</span>
+                            <h3 data-key="tech_title" class="font-bold text-xs text-hydraDark truncate">Support Nexus Core L1</h3>
+                            <span class="text-[8.5px] font-semibold text-slate-500 uppercase block truncate">Wallets, Nonces &amp; Contrats ADCC</span>
                         </div>
                     </div>
                     <div class="space-y-2 text-[10.5px]">
-                        <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <div class="bg-white p-2 rounded border border-slate-200/70">
                             <p data-key="tech_phone" class="text-slate-400 font-bold uppercase text-[8px] mb-0.5">Assistance Technique 24/7</p>
-                            <a href="tel:+22678370803" class="font-mono font-black text-[11px] text-premiumDark hover:text-indSuccess flex items-center gap-1.5"><i class="fa-solid fa-phone text-indSuccess text-[9px] shrink-0"></i> +226 78 37 08 03</a>
+                            <a href="tel:+22678370803" class="font-mono font-bold text-[11px] text-hydraDark hover:text-emerald-600 flex items-center gap-1.5"><i class="fa-solid fa-phone text-emerald-600 text-[9px]"></i> +226 78 37 08 03</a>
                         </div>
-                        <div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <div class="bg-white p-2 rounded border border-slate-200/70">
                             <p data-key="tech_email" class="text-slate-400 font-bold uppercase text-[8px] mb-0.5">Courriel Support</p>
-                            <a href="mailto:support@agi-nexus-core.click" class="font-mono font-bold text-[10px] text-indSuccess hover:underline flex items-center gap-1.5 safe-wrap"><i class="fa-solid fa-envelope text-[9px] shrink-0"></i> support@agi-nexus-core.click</a>
+                            <a href="mailto:support@agi-nexus-core.click" class="font-mono font-semibold text-[10px] text-emerald-600 hover:underline flex items-center gap-1.5 safe-wrap"><i class="fa-solid fa-envelope text-[9px]"></i> support@agi-nexus-core.click</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Canaux Rapides (Chat Interne & WhatsApp) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a href="discussion.html" class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-2 hover:border-indAccent shadow-sm transition-all group min-w-0">
+                <a href="discussion.html" class="bg-hydraBg border border-hydraBorder rounded-lg p-3 flex items-center justify-between gap-2 hover:border-hydraOrange transition-colors group min-w-0">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-lg bg-indAccent/10 text-indAccent flex items-center justify-center text-sm group-hover:bg-indAccent group-hover:text-white transition-colors shrink-0">
+                        <div class="w-8 h-8 rounded-md bg-hydraOrangeSoft text-hydraOrange flex items-center justify-center text-sm group-hover:bg-hydraOrange group-hover:text-white transition-colors shrink-0">
                             <i class="fa-solid fa-comments"></i>
                         </div>
                         <div class="min-w-0">
-                            <p data-key="label_chat" class="text-[8.5px] font-black text-indTextMuted uppercase tracking-wider truncate">Messagerie Privée Chiffrée</p>
-                            <h3 data-key="val_chat" class="font-black text-xs text-premiumDark truncate">Ouvrir le Chat Direct (discussion.html)</h3>
+                            <p data-key="label_chat" class="text-[8.5px] font-bold text-slate-500 uppercase tracking-wider truncate">Messagerie Directe</p>
+                            <h3 data-key="val_chat" class="font-bold text-xs text-hydraDark truncate">Ouvrir le Chat Interne (discussion.html)</h3>
                         </div>
                     </div>
-                    <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-indAccent text-xs shrink-0"></i>
+                    <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-hydraOrange text-xs shrink-0"></i>
                 </a>
 
-                <a href="https://wa.me/22676167364" target="_blank" rel="noopener noreferrer" class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-2 hover:border-indSuccess shadow-sm transition-all group min-w-0">
+                <a href="https://wa.me/22676167364" target="_blank" rel="noopener noreferrer" class="bg-hydraBg border border-hydraBorder rounded-lg p-3 flex items-center justify-between gap-2 hover:border-emerald-500 transition-colors group min-w-0">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-lg bg-indSuccess/10 text-indSuccess flex items-center justify-center text-base group-hover:bg-indSuccess group-hover:text-white transition-colors shrink-0">
+                        <div class="w-8 h-8 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center text-base group-hover:bg-emerald-600 group-hover:text-white transition-colors shrink-0">
                             <i class="fa-brands fa-whatsapp"></i>
                         </div>
                         <div class="min-w-0">
-                            <p data-key="label_whatsapp" class="text-[8.5px] font-black text-indTextMuted uppercase tracking-wider truncate">Urgence B2B (+226 76 16 73 64)</p>
-                            <h3 data-key="val_whatsapp" class="font-black text-xs text-premiumDark truncate">Liaison Directe WhatsApp</h3>
+                            <p data-key="label_whatsapp" class="text-[8.5px] font-bold text-slate-500 uppercase tracking-wider truncate">Urgence L1 (+226 76 16 73 64)</p>
+                            <h3 data-key="val_whatsapp" class="font-bold text-xs text-hydraDark truncate">Liaison Directe WhatsApp</h3>
                         </div>
                     </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-indSuccess text-xs shrink-0"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-emerald-600 text-xs shrink-0"></i>
                 </a>
             </div>
         </section>
 
-        <!-- 2. CONSOLE TEMPS RÉEL DES TICKETS B2B (FIREBASE REALTIME DATABASE) -->
-        <section id="ticket_console" class="scroll-mt-16 bg-premiumDark border border-indAccent/40 rounded-xl p-4 sm:p-6 text-white shadow-xl w-full">
+        <!-- 2. CONSOLE TEMPS RÉEL DES TICKETS L1 (FIREBASE REALTIME DATABASE) -->
+        <section id="ticket_console" class="scroll-mt-20 bg-hydraDark border border-hydraOrange/40 rounded-xl p-4 sm:p-6 text-white shadow-md w-full">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-slate-800">
                 <div class="min-w-0">
-                    <div class="inline-flex items-center gap-1.5 text-indGold text-[8.5px] font-black uppercase tracking-widest mb-1">
+                    <div class="inline-flex items-center gap-1.5 text-hydraOrangeLight text-[8.5px] font-bold uppercase tracking-widest mb-1">
                         <i class="fa-solid fa-database"></i> Firebase Realtime Database • Live Sync
                     </div>
-                    <h2 data-key="console_ticket_title" class="text-sm sm:text-base font-black text-white">Création & Suivi des Tickets B2B (Base58)</h2>
-                    <p data-key="console_ticket_sub" class="text-[10.5px] text-slate-400 mt-0.5">Soumettez votre requête technique ou demande d'homologation : chaque ticket génère un identifiant Base58 (<code class="text-indGold">ADCT_...</code>) synchronisé en temps réel.</p>
+                    <h2 data-key="console_ticket_title" class="text-sm sm:text-base font-extrabold text-white">Création &amp; Suivi des Tickets Nexus Core L1 (Base58)</h2>
+                    <p data-key="console_ticket_sub" class="text-[10.5px] text-slate-400 mt-0.5">Signalez un incident réseau, un blocage de nonce ou une question sur la monnaie native <strong>₳</strong> : chaque ticket génère un identifiant Base58 (<code class="text-hydraOrangeLight">ADCT_...</code>) synchronisé en temps réel.</p>
                 </div>
                 <div id="firebaseSyncStatus" class="bg-slate-900 border border-slate-700 text-amber-300 font-mono text-[9.5px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 self-start shrink-0">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -297,23 +269,22 @@
                 </div>
             </div>
 
-            <!-- Formulaire de Création de Ticket Réel -->
             <form id="b2bTicketForm" class="space-y-3 mb-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
                     <div class="lg:col-span-4 min-w-0">
-                        <label data-key="lbl_ticket_cat" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">1. Catégorie B2B *</label>
-                        <select id="b2bTicketCategory" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-bold text-white focus:outline-none focus:border-indAccent">
-                            <option value="Quota API RPC (1 500 req/s & mTLS)">Quota API RPC (1 500 req/s & mTLS)</option>
-                            <option value="Déploiement Caisse Roger Service Pro (POS)">Déploiement Caisse Roger Service Pro (POS)</option>
-                            <option value="Passerelle SONABEL / ONEA / Mobile Money">Passerelle SONABEL / ONEA / Mobile Money</option>
-                            <option value="Audit Smart Contract NVM / NCRC-20 (ADCC_)">Audit Smart Contract NVM / NCRC-20 (ADCC_)</option>
-                            <option value="Homologation Marchand Adama Digital / A&D Business">Homologation Marchand Adama Digital / A&D Business</option>
-                            <option value="Guichet Trésorerie Institutionnelle (1 ₳ = 1 XOF)">Guichet Trésorerie Institutionnelle (1 ₳ = 1 XOF)</option>
+                        <label data-key="lbl_ticket_cat" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">1. Catégorie L1 *</label>
+                        <select id="b2bTicketCategory" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-semibold text-white focus:outline-none focus:border-hydraOrange">
+                            <option value="Transaction ₳ en attente / Nonce désynchronisé">Transaction ₳ en attente / Nonce désynchronisé</option>
+                            <option value="Migration d'adresse legacy (nexus_migrateWallet)">Migration d'adresse legacy (nexus_migrateWallet)</option>
+                            <option value="Accès API JSON-RPC &amp; Nœud Nexus Core L1">Accès API JSON-RPC &amp; Nœud Nexus Core L1</option>
+                            <option value="Contrat Intelligent ADCC &amp; Sandbox VM (50ms)">Contrat Intelligent ADCC &amp; Sandbox VM (50ms)</option>
+                            <option value="Parité 1 ₳ = 1 XOF &amp; Calcul atomique microA">Parité 1 ₳ = 1 XOF &amp; Calcul atomique microA</option>
+                            <option value="Vérification KYC Progressif (Gros Montant)">Vérification KYC Progressif (Gros Montant)</option>
                         </select>
                     </div>
                     <div class="lg:col-span-2 min-w-0">
                         <label data-key="lbl_ticket_prio" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">2. Priorité SLA *</label>
-                        <select id="b2bTicketPriority" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-mono font-bold text-indGold focus:outline-none focus:border-indAccent">
+                        <select id="b2bTicketPriority" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-mono font-bold text-hydraOrangeLight focus:outline-none focus:border-hydraOrange">
                             <option value="P1">P1 (&lt; 15 min)</option>
                             <option value="P2">P2 (&lt; 30 min)</option>
                             <option value="P3">P3 (&lt; 2h)</option>
@@ -321,54 +292,50 @@
                         </select>
                     </div>
                     <div class="lg:col-span-3 min-w-0">
-                        <label data-key="lbl_ticket_org" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">3. Entreprise / Entité *</label>
-                        <input type="text" id="b2bTicketOrg" required placeholder="Nom de votre structure" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indAccent">
+                        <label data-key="lbl_ticket_org" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">3. Utilisateur / Entité *</label>
+                        <input type="text" id="b2bTicketOrg" required placeholder="Nom ou organisation" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-hydraOrange">
                     </div>
                     <div class="lg:col-span-3 min-w-0">
                         <label data-key="lbl_ticket_wallet" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">4. Adresse Base58 *</label>
-                        <input type="text" id="b2bTicketWallet" required placeholder="ADC..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-mono text-sky-300 placeholder-slate-500 focus:outline-none focus:border-indAccent">
+                        <input type="text" id="b2bTicketWallet" required placeholder="ADC..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] font-mono text-orange-300 placeholder-slate-500 focus:outline-none focus:border-hydraOrange">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-end">
                     <div class="lg:col-span-9 min-w-0">
-                        <label data-key="lbl_ticket_desc" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">5. Détails de la demande ou Hash Base58 *</label>
-                        <input type="text" id="b2bTicketDesc" required placeholder="Précisez l'objet de votre requête, terminal POS ou hash Base58..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indAccent">
+                        <label data-key="lbl_ticket_desc" class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">5. Détails techniques ou Hash tx Base58 *</label>
+                        <input type="text" id="b2bTicketDesc" required placeholder="Précisez votre demande, code d'erreur RPC (-32000, -32602...) ou txHash Base58..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-hydraOrange">
                     </div>
                     <div class="lg:col-span-3 min-w-0">
-                        <button type="submit" id="createB2bTicketBtn" class="w-full bg-indAccent hover:bg-sky-500 disabled:opacity-50 text-white font-black text-[10px] uppercase tracking-wider py-2.5 px-3 rounded-lg shadow-md transition-all flex items-center justify-center gap-1.5">
+                        <button type="submit" id="createB2bTicketBtn" class="w-full bg-hydraOrange hover:bg-hydraOrangeLight disabled:opacity-50 text-white font-bold text-[10px] uppercase tracking-wider py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-paper-plane"></i> <span data-key="btn_gen_ticket">Enregistrer le Ticket</span>
                         </button>
                     </div>
                 </div>
             </form>
 
-            <!-- Bannière de retour RTDB -->
             <div id="ticketConfirmBanner" class="hidden rounded-lg p-2.5 text-[10px] font-mono mb-4 safe-wrap"></div>
 
-            <!-- Registre Live des Tickets (Affichage adaptatif sans débordement horizontal) -->
             <div id="recent_tickets" class="bg-slate-900/90 border border-slate-800 rounded-lg overflow-hidden w-full">
                 <div class="px-3 py-2 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                    <span data-key="tickets_title" class="text-[9.5px] font-black uppercase tracking-wider text-slate-300">
-                        <i class="fa-solid fa-satellite-dish text-indGold mr-1"></i> Registre Live des Tickets B2B
+                    <span data-key="tickets_title" class="text-[9.5px] font-bold uppercase tracking-wider text-slate-300">
+                        <i class="fa-solid fa-satellite-dish text-hydraOrangeLight mr-1"></i> Registre Live des Tickets L1
                     </span>
-                    <span id="liveTicketsCounter" class="text-[9px] font-mono text-indSuccess font-bold">Synchronisation...</span>
+                    <span id="liveTicketsCounter" class="text-[9px] font-mono text-emerald-400 font-bold">Synchronisation...</span>
                 </div>
 
-                <!-- Vue Cartes Mobile (< md) : Zéro débordement garanti -->
                 <div id="ticketsMobileList" class="md:hidden divide-y divide-slate-800/80 p-2.5 space-y-2.5">
                     <div class="py-5 text-center text-slate-400 text-[11px]">
-                        <i class="fa-solid fa-circle-notch fa-spin text-indAccent mr-1.5"></i> Chargement des tickets en temps réel...
+                        <i class="fa-solid fa-circle-notch fa-spin text-hydraOrangeLight mr-1.5"></i> Chargement des tickets en temps réel...
                     </div>
                 </div>
 
-                <!-- Vue Tableau Desktop (>= md) -->
                 <div class="hidden md:block">
                     <table class="w-full text-left border-collapse text-[10.5px] table-fixed">
                         <thead>
                             <tr class="border-b border-slate-800 text-[8.5px] text-slate-400 uppercase tracking-wider bg-slate-950/50">
                                 <th data-key="th_id" class="py-2 px-3 font-bold w-[17%]">ID Ticket Base58</th>
-                                <th data-key="th_sujet" class="py-2 px-3 font-bold w-[31%]">Catégorie & Détails</th>
+                                <th data-key="th_sujet" class="py-2 px-3 font-bold w-[31%]">Catégorie &amp; Détails</th>
                                 <th class="py-2 px-3 font-bold w-[15%]">Entité</th>
                                 <th class="py-2 px-3 font-bold w-[15%]">Adresse Base58</th>
                                 <th data-key="th_statut" class="py-2 px-3 font-bold w-[11%]">Statut SLA</th>
@@ -378,7 +345,7 @@
                         <tbody id="ticketsTableBody" class="divide-y divide-slate-800/70 font-mono text-[10px]">
                             <tr>
                                 <td colspan="6" class="py-5 px-3 text-center text-slate-400 font-sans">
-                                    <i class="fa-solid fa-circle-notch fa-spin text-indAccent mr-1.5"></i> Synchronisation en cours...
+                                    <i class="fa-solid fa-circle-notch fa-spin text-hydraOrangeLight mr-1.5"></i> Synchronisation en cours...
                                 </td>
                             </tr>
                         </tbody>
@@ -387,95 +354,97 @@
             </div>
         </section>
 
-        <!-- 3. OUTILS DE DIAGNOSTIC B2B (BASE58 & CALCULATEUR ₳ / microA) -->
-        <section id="diag_lab" class="scroll-mt-16 bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm w-full">
-            <div class="mb-4 border-b border-slate-100 pb-3">
-                <span class="text-[8.5px] font-mono font-black uppercase tracking-widest text-indAccent bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">Outils de Vérification B2B</span>
-                <h2 data-key="diag_title" class="text-sm sm:text-base font-black text-premiumDark mt-1">Vérificateur Base58 & Convertisseur Comptable (₳ / microA / XOF)</h2>
+        <!-- 3. OUTILS DE DIAGNOSTIC L1 (BASE58 & CALCULATEUR ₳ / microA) -->
+        <section id="diag_lab" class="scroll-mt-20 bg-hydraCard border border-hydraBorder rounded-xl p-4 sm:p-6 shadow-sm w-full">
+            <div class="mb-4 pb-3 border-b border-slate-100">
+                <span class="text-[8.5px] font-mono font-bold uppercase tracking-widest text-hydraOrange bg-hydraOrangeSoft border border-hydraOrange/20 px-2 py-0.5 rounded">Outils de Vérification L1</span>
+                <h2 data-key="diag_title" class="text-sm sm:text-base font-extrabold text-hydraDark mt-1.5">Vérificateur Base58 &amp; Convertisseur Atomique (₳ / microA / XOF)</h2>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <!-- Vérificateur Base58 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-2.5 min-w-0">
-                    <h3 data-key="diag_box1_title" class="font-black text-xs text-premiumDark flex items-center gap-1.5">
-                        <i class="fa-solid fa-check-double text-indAccent shrink-0"></i> <span>1. Audit d'Identifiant Base58</span>
+                <div class="bg-hydraBg border border-hydraBorder rounded-lg p-3.5 space-y-2.5 min-w-0">
+                    <h3 data-key="diag_box1_title" class="font-bold text-xs text-hydraDark flex items-center gap-1.5">
+                        <i class="fa-solid fa-check-double text-hydraOrange shrink-0"></i> <span>1. Audit d'Identifiant Base58</span>
                     </h3>
                     <div class="flex gap-1.5">
-                        <input type="text" id="base58CheckInput" value="ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-[10.5px] font-mono text-premiumDark focus:outline-none focus:border-indAccent">
-                        <button id="runBase58CheckBtn" class="bg-premiumDark hover:bg-indAccent text-white font-bold text-[10px] px-3 py-1.5 rounded-md transition-colors shrink-0">Vérifier</button>
+                        <input type="text" id="base58CheckInput" value="ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-[10.5px] font-mono text-hydraDark focus:outline-none focus:border-hydraOrange">
+                        <button type="button" id="runBase58CheckBtn" class="bg-hydraDark hover:bg-hydraOrange text-white font-bold text-[10px] px-3 py-1.5 rounded-md transition-colors shrink-0">Vérifier</button>
                     </div>
                     <div id="base58CheckResult" class="bg-white border border-emerald-200 rounded-md p-2.5 text-[10px] font-mono text-emerald-800 safe-wrap">
                         [VALIDE] Alphabet Base58 conforme | Type : Portefeuille (ADC) | Prêt pour Mainnet #9012.
                     </div>
                 </div>
 
-                <!-- Convertisseur Exact -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-2.5 min-w-0">
-                    <h3 data-key="diag_box2_title" class="font-black text-xs text-premiumDark flex items-center gap-1.5">
-                        <i class="fa-solid fa-calculator text-indGold shrink-0"></i> <span>2. Convertisseur Exact ₳ / microA / XOF</span>
+                <div class="bg-hydraBg border border-hydraBorder rounded-lg p-3.5 space-y-2.5 min-w-0">
+                    <h3 data-key="diag_box2_title" class="font-bold text-xs text-hydraDark flex items-center gap-1.5">
+                        <i class="fa-solid fa-calculator text-hydraOrange shrink-0"></i> <span>2. Convertisseur Exact ₳ / microA / XOF</span>
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div class="min-w-0">
-                            <label class="block text-[8.5px] font-black text-slate-400 uppercase mb-1">Montant (₳)</label>
-                            <input type="number" id="calcAmountA" value="25000" min="0" step="0.000001" class="w-full bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-[10.5px] font-mono font-bold text-premiumDark focus:outline-none focus:border-indAccent">
+                            <label class="block text-[8.5px] font-bold text-slate-500 uppercase mb-1">Montant (₳)</label>
+                            <input type="number" id="calcAmountA" value="25000" min="0" step="0.000001" class="w-full bg-white border border-slate-300 rounded-md px-2.5 py-1.5 text-[10.5px] font-mono font-bold text-hydraDark focus:outline-none focus:border-hydraOrange">
                         </div>
                         <div class="min-w-0">
-                            <label class="block text-[8.5px] font-black text-slate-400 uppercase mb-1">Opération</label>
-                            <select id="calcOpType" class="w-full bg-white border border-slate-300 rounded-md px-2 py-1.5 text-[10.5px] font-mono font-bold text-premiumDark focus:outline-none focus:border-indAccent">
+                            <label class="block text-[8.5px] font-bold text-slate-500 uppercase mb-1">Opération</label>
+                            <select id="calcOpType" class="w-full bg-white border border-slate-300 rounded-md px-2 py-1.5 text-[10.5px] font-mono font-bold text-hydraDark focus:outline-none focus:border-hydraOrange">
                                 <option value="1000">transfer (0.001 ₳)</option>
                                 <option value="5000">call_contract (0.005 ₳)</option>
                                 <option value="50000">deploy_contract (0.05 ₳)</option>
                             </select>
                         </div>
                     </div>
-                    <div class="bg-premiumDark text-slate-200 rounded-md p-2.5 text-[10px] font-mono space-y-1 safe-wrap">
-                        <div class="flex justify-between gap-2"><span>amountMicro :</span><span id="outMicroVal" class="text-sky-300 font-bold">25000000000 microA</span></div>
-                        <div class="flex justify-between gap-2"><span>Frais fixes :</span><span id="outFeeVal" class="text-indGold font-bold">1000 microA (0.001000 ₳)</span></div>
-                        <div class="flex justify-between gap-2 border-t border-slate-800 pt-1"><span>Total :</span><span id="outTotalVal" class="text-indSuccess font-bold">25000.001000 ₳ (FCFA)</span></div>
+                    <div class="bg-hydraDark text-slate-200 rounded-md p-2.5 text-[10px] font-mono space-y-1 safe-wrap">
+                        <div class="flex justify-between gap-2"><span>amountMicro :</span><span id="outMicroVal" class="text-orange-300 font-bold">25000000000 microA</span></div>
+                        <div class="flex justify-between gap-2"><span>Frais fixes :</span><span id="outFeeVal" class="text-hydraOrangeLight font-bold">1000 microA (0.001000 ₳)</span></div>
+                        <div class="flex justify-between gap-2 border-t border-slate-800 pt-1"><span>Total :</span><span id="outTotalVal" class="text-emerald-400 font-bold">25000.001000 ₳ (FCFA)</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. FAQ SYNTHÉTIQUE SUPPORT B2B -->
-        <section id="faq_section" class="scroll-mt-16 w-full">
-            <div class="flex items-center justify-between mb-2.5 border-b border-indBorder pb-1.5">
-                <h2 data-key="faq_title" class="text-xs font-black text-premiumDark uppercase tracking-wider flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-question text-indAccent"></i> Questions Fréquentes Support B2B
+        <!-- 4. FOIRE AUX QUESTIONS EXHAUSTIVE (20 QUESTIONS ULTRA-DÉTAILLÉES) -->
+        <section id="faq_section" class="scroll-mt-20 bg-hydraCard border border-hydraBorder rounded-xl p-4 sm:p-6 shadow-sm w-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                <h2 data-key="faq_title" class="text-xs sm:text-sm font-extrabold text-hydraDark uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-hydraOrange"></i> Foire Aux Questions — Nexus Core L1 &amp; Monnaie Native ₳ (20 Questions)
                 </h2>
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-400 text-[10px]"></i>
+                    <input type="text" id="faqSearchInput" placeholder="Filtrer les 20 questions..." class="w-full pl-8 pr-3 py-1 bg-slate-50 border border-slate-200 rounded-md text-[10.5px] text-hydraDark focus:outline-none focus:border-hydraOrange transition-colors">
+                </div>
             </div>
-            <div id="faqListContainer" class="space-y-2"></div>
+            <div id="faqListContainer" class="space-y-2.5"></div>
         </section>
 
     </main>
 
-    <!-- Footer Institutionnel Sobre -->
-    <footer class="bg-premiumDark border-t border-slate-800 mt-auto py-8 px-4 w-full">
-        <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
-            <div class="flex flex-col items-center gap-2 mb-4">
-                <img src="https://i.imgur.com/Tc7Jzx3.jpeg" alt="Logo Atlas & Duc" class="h-12 w-12 rounded-full border-2 border-indGold/60 object-cover">
-                <h4 class="text-white font-black text-xs sm:text-sm tracking-widest uppercase">Atlas & Duc Corporation</h4>
-                <span data-key="footer_infra" class="text-indGold text-[8.5px] font-bold tracking-[0.15em] uppercase">Infrastructure Blockchain Souveraine Layer-1 • Monnaie Native ₳</span>
+    <!-- Footer Institutionnel Aligné -->
+    <footer class="bg-hydraDark border-t border-slate-800 mt-auto py-8 px-4 text-center">
+        <div class="max-w-4xl mx-auto flex flex-col items-center gap-3">
+            <div class="flex items-center gap-2.5">
+                <img src="https://i.imgur.com/Tc7Jzx3.jpeg" alt="Atlas &amp; Duc Corporation" class="h-9 w-9 rounded-full border border-hydraOrange/70 object-cover">
+                <div class="text-left">
+                    <div class="text-white font-black text-xs tracking-wider uppercase">Atlas &amp; Duc Corporation</div>
+                    <div data-key="footer_sub" class="text-hydraOrangeLight text-[9px] font-semibold uppercase tracking-widest">Nexus Core Layer-1 • Monnaie Native ₳ (1 ₳ = 1 XOF)</div>
+                </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-4 text-[10.5px] font-bold text-slate-400 mb-4">
-                <a href="NexusScan.html" data-key="nav_home" class="hover:text-indAccent transition-colors">Accueil</a>
-                <a href="documentation.html" data-key="nav_doc" class="hover:text-indAccent transition-colors">Livre Blanc</a>
-                <a href="api.html" data-key="nav_api" class="hover:text-indAccent transition-colors">API RPC</a>
-                <a href="support.html" data-key="nav_support" class="text-indAccent">Support B2B</a>
-                <a href="privacy.html" data-key="nav_privacy" class="hover:text-indAccent transition-colors">Confidentialité</a>
-                <a href="wallet_cgu.html" data-key="nav_cgu" class="hover:text-indAccent transition-colors">Wallet CGU</a>
+            <div class="flex flex-wrap items-center justify-center gap-5 text-[10.5px] font-semibold text-slate-400 mt-1">
+                <a href="NexusScan.html" data-key="nav_home" class="hover:text-hydraOrangeLight transition-colors">Accueil</a>
+                <a href="whitepaper.html" data-key="nav_wp" class="hover:text-hydraOrangeLight transition-colors">Livre Blanc</a>
+                <a href="documentation.html" data-key="nav_doc" class="hover:text-hydraOrangeLight transition-colors">Documentation</a>
+                <a href="api.html" data-key="nav_api" class="hover:text-hydraOrangeLight transition-colors">API RPC</a>
+                <a href="support.html" data-key="nav_support" class="text-hydraOrangeLight">Support</a>
+                <a href="privacy.html" data-key="nav_privacy" class="hover:text-hydraOrangeLight transition-colors">Confidentialité</a>
+                <a href="wallet_cgu.html" data-key="nav_cgu" class="hover:text-hydraOrangeLight transition-colors">CGU Wallet</a>
             </div>
 
-            <div class="border-t border-slate-800/80 w-full pt-3.5 max-w-md">
-                <p data-key="footer_status" class="text-[8.5px] text-indSuccess font-bold uppercase tracking-widest mb-1">NOC L1 Actif 24/7 • SLA 99.999% • Parité 1 ₳ = 1 XOF</p>
-                <p data-key="footer_copy" class="text-[9px] text-slate-500 font-bold">&copy; 2026 Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025). Koupéla & Bobo-Dioulasso, Burkina Faso.</p>
-            </div>
+            <p data-key="footer_copy" class="text-[9.5px] text-slate-500 mt-2">&copy; 2026 Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025). Bobo-Dioulasso &amp; Koupéla, Burkina Faso.</p>
         </div>
     </footer>
 
-    <!-- Script REST Firebase Realtime Database & Logique Support B2B (Sans clé API) -->
-    <script type="module">
+    <!-- Script REST Firebase Realtime Database & FAQ 20 Questions -->
+    <script>
         'use strict';
 
         const RTDB_TICKETS_URL = 'https://atlasgroupebusiness-default-rtdb.firebaseio.com/nexus_b2b_tickets';
@@ -489,8 +458,8 @@
         function setSyncBadge(state, message) {
             if (!syncStatusEl) return;
             if (state === 'connected') {
-                syncStatusEl.className = 'bg-emerald-950/80 border border-indSuccess/50 text-emerald-300 font-mono text-[9.5px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 self-start shrink-0';
-                syncStatusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-indSuccess live-pulse"></span><span>${message}</span>`;
+                syncStatusEl.className = 'bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-mono text-[9.5px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 self-start shrink-0';
+                syncStatusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 live-pulse"></span><span>${message}</span>`;
                 if (heroBadgeEl) heroBadgeEl.textContent = 'Connecté (Live)';
             } else if (state === 'error') {
                 syncStatusEl.className = 'bg-rose-950/80 border border-rose-500/50 text-rose-300 font-mono text-[9.5px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 self-start shrink-0';
@@ -518,20 +487,13 @@
         function renderRealtimeTickets(ticketsList) {
             if (!ticketsList || ticketsList.length === 0) {
                 if (liveCounterEl) liveCounterEl.textContent = '0 ticket';
-                const emptyMsg = `Aucun ticket B2B enregistré pour le moment. Créez votre premier ticket ci-dessus.`;
-                if (ticketsTbody) {
-                    ticketsTbody.innerHTML = `<tr><td colspan="6" class="py-6 px-3 text-center text-slate-400 font-sans">${emptyMsg}</td></tr>`;
-                }
-                if (ticketsMobileList) {
-                    ticketsMobileList.innerHTML = `<div class="py-5 px-2 text-center text-slate-400 text-[11px]">${emptyMsg}</div>`;
-                }
+                const emptyMsg = `Aucun ticket L1 enregistré pour le moment. Créez votre premier ticket ci-dessus.`;
+                if (ticketsTbody) ticketsTbody.innerHTML = `<tr><td colspan="6" class="py-6 px-3 text-center text-slate-400 font-sans">${emptyMsg}</td></tr>`;
+                if (ticketsMobileList) ticketsMobileList.innerHTML = `<div class="py-5 px-2 text-center text-slate-400 text-[11px]">${emptyMsg}</div>`;
                 return;
             }
 
-            if (liveCounterEl) {
-                liveCounterEl.textContent = `${ticketsList.length} ticket${ticketsList.length > 1 ? 's' : ''} actif${ticketsList.length > 1 ? 's' : ''}`;
-            }
-
+            if (liveCounterEl) liveCounterEl.textContent = `${ticketsList.length} ticket${ticketsList.length > 1 ? 's' : ''} actif${ticketsList.length > 1 ? 's' : ''}`;
             if (ticketsTbody) ticketsTbody.innerHTML = '';
             if (ticketsMobileList) ticketsMobileList.innerHTML = '';
 
@@ -539,52 +501,50 @@
                 const safeId = escapeHtml(item.ticketId || item.key || 'ADCT_UNKNOWN');
                 const safeCat = escapeHtml(item.category || '');
                 const safeDesc = escapeHtml(item.description || '');
-                const safeOrg = escapeHtml(item.organization || 'Partenaire B2B');
+                const safeOrg = escapeHtml(item.organization || 'Utilisateur L1');
                 const safeWallet = escapeHtml(item.walletAddress || '');
                 const shortWallet = safeWallet.length > 16 ? (safeWallet.slice(0, 13) + '...') : safeWallet;
                 const safePrio = escapeHtml(item.priority || 'P1');
                 const safeStatus = escapeHtml(item.status || 'OUVERT');
                 const timeText = formatUtcTimestamp(item.createdAt);
 
-                let statusBadge = `<span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase inline-block">${safeStatus} (${safePrio})</span>`;
+                let statusBadge = `<span class="bg-orange-500/20 text-orange-300 border border-orange-500/40 px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase inline-block">${safeStatus} (${safePrio})</span>`;
                 if (safeStatus === 'RESOLU') {
                     statusBadge = `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase inline-block">Résolu (${safePrio})</span>`;
                 } else if (safeStatus === 'EN_COURS') {
                     statusBadge = `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase inline-block">En cours (${safePrio})</span>`;
                 }
 
-                // Rendu Ligne Desktop
                 if (ticketsTbody) {
                     const tr = document.createElement('tr');
                     tr.className = 'hover:bg-slate-800/60 transition-colors';
                     tr.innerHTML = `
-                        <td class="py-2.5 px-3 font-bold text-indGold safe-wrap">${safeId}</td>
+                        <td class="py-2.5 px-3 font-bold text-hydraOrangeLight safe-wrap">${safeId}</td>
                         <td class="py-2.5 px-3 font-sans safe-wrap">
                             <div class="text-slate-100 font-bold">${safeCat}</div>
                             <div class="text-slate-400 text-[9.5px] mt-0.5">${safeDesc}</div>
                         </td>
                         <td class="py-2.5 px-3 font-sans text-slate-200 font-semibold safe-wrap">${safeOrg}</td>
-                        <td class="py-2.5 px-3 text-sky-400 safe-wrap" title="${safeWallet}">${shortWallet}</td>
+                        <td class="py-2.5 px-3 text-orange-300 safe-wrap" title="${safeWallet}">${shortWallet}</td>
                         <td class="py-2.5 px-3">${statusBadge}</td>
                         <td class="py-2.5 px-3 text-slate-400 text-[9px]">${timeText}</td>
                     `;
                     ticketsTbody.appendChild(tr);
                 }
 
-                // Rendu Carte Mobile (100% fluide, zéro débordement)
                 if (ticketsMobileList) {
                     const card = document.createElement('div');
                     card.className = 'bg-slate-950/70 border border-slate-800 rounded-lg p-3 space-y-1.5';
                     card.innerHTML = `
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-mono font-bold text-indGold text-[10.5px] truncate">${safeId}</span>
+                            <span class="font-mono font-bold text-hydraOrangeLight text-[10.5px] truncate">${safeId}</span>
                             ${statusBadge}
                         </div>
                         <div class="text-slate-100 font-bold text-[11px] safe-wrap">${safeCat}</div>
                         <div class="text-slate-400 text-[10px] safe-wrap">${safeDesc}</div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80 text-[9.5px] font-mono text-slate-400">
                             <span class="text-slate-200 font-sans font-semibold truncate">${safeOrg}</span>
-                            <span class="text-sky-400 truncate">${shortWallet}</span>
+                            <span class="text-orange-300 truncate">${shortWallet}</span>
                         </div>
                         <div class="text-[8.5px] font-mono text-slate-500 text-right">${timeText}</div>
                     `;
@@ -599,9 +559,7 @@
                     method: 'GET',
                     headers: { 'Accept': 'application/json' }
                 });
-                if (!res.ok) {
-                    throw new Error(`HTTP ${res.status}`);
-                }
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 setSyncBadge('connected', 'RTDB Connecté (Live)');
                 const rawData = await res.json();
                 if (!rawData) {
@@ -620,7 +578,6 @@
             }
         }
 
-        // Génération d'identifiants Base58 stricts
         const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 
         function encodeBase58FromBytes(uint8Arr) {
@@ -667,7 +624,6 @@
             return prefix + encodeBase58FromBytes(mixed).slice(0, 12);
         }
 
-        // Soumission de Ticket B2B sur Firebase RTDB via REST
         const ticketForm = document.getElementById('b2bTicketForm');
         const createTicketBtn = document.getElementById('createB2bTicketBtn');
         const ticketCatEl = document.getElementById('b2bTicketCategory');
@@ -694,8 +650,8 @@
                 }
 
                 const ticketId = generateNexusBase58Id(`${category}:${organization}:${walletAddress}:${Date.now()}`, 'ADCT_');
-
                 createTicketBtn.disabled = true;
+
                 try {
                     const res = await fetch(`${RTDB_TICKETS_URL}.json`, {
                         method: 'POST',
@@ -713,11 +669,9 @@
                         })
                     });
 
-                    if (!res.ok) {
-                        throw new Error(`HTTP ${res.status}`);
-                    }
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-                    ticketBanner.className = 'bg-emerald-950/90 border border-indSuccess/50 rounded-lg p-2.5 text-[10px] font-mono text-emerald-300 mb-4 safe-wrap';
+                    ticketBanner.className = 'bg-emerald-950/90 border border-emerald-500/50 rounded-lg p-2.5 text-[10px] font-mono text-emerald-300 mb-4 safe-wrap';
                     ticketBanner.classList.remove('hidden');
                     ticketBanner.textContent = `[SUCCÈS] Ticket ${ticketId} enregistré en temps réel pour ${organization} (Priorité ${priority}).`;
                     ticketDescEl.value = '';
@@ -732,22 +686,17 @@
             });
         }
 
-        // Menu Mobile
         const mobileBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         if (mobileBtn && mobileMenu) {
             mobileBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
                 const icon = mobileBtn.querySelector('i');
-                if (mobileMenu.classList.contains('hidden')) {
-                    icon.classList.replace('fa-xmark', 'fa-bars');
-                } else {
-                    icon.classList.replace('fa-bars', 'fa-xmark');
-                }
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
             });
         }
 
-        // Audit Base58
         const base58CheckInput = document.getElementById('base58CheckInput');
         const runBase58CheckBtn = document.getElementById('runBase58CheckBtn');
         const base58CheckResult = document.getElementById('base58CheckResult');
@@ -769,8 +718,8 @@
                     }
                 }
                 let entityType = 'Hash Base58';
-                if (val.startsWith('ADCC_')) entityType = 'Contrat NVM (ADCC_)';
-                else if (val.startsWith('ADCT_')) entityType = 'Ticket Support B2B (ADCT_)';
+                if (val.startsWith('ADCC_')) entityType = 'Contrat Intelligent (ADCC_)';
+                else if (val.startsWith('ADCT_')) entityType = 'Ticket Support L1 (ADCT_)';
                 else if (val.startsWith('ADC')) entityType = 'Portefeuille (ADC)';
 
                 base58CheckResult.className = 'bg-emerald-50 border border-emerald-200 rounded-md p-2.5 text-[10px] font-mono text-emerald-800 safe-wrap';
@@ -778,7 +727,6 @@
             });
         }
 
-        // Convertisseur Exact ₳ / microA
         const calcAmountA = document.getElementById('calcAmountA');
         const calcOpType = document.getElementById('calcOpType');
         const outMicroVal = document.getElementById('outMicroVal');
@@ -805,46 +753,206 @@
             updateMicroCalculator();
         }
 
-        // FAQ B2B Synthétique
+        // Foire Aux Questions — 20 Questions Exhaustives Nexus Core L1 & Monnaie Native ₳
         const faqData = [
             {
                 fr: {
-                    q: "1. Comment est garantie la parité 1 ₳ = 1 XOF ?",
-                    a: "Chaque unité de la monnaie native ₳ est adossée à parité fixe de 1 ₳ = 1 Franc CFA (XOF) via les réserves auditées d'Atlas & Duc Corporation. Les montants techniques sont traités en entiers microA (1 ₳ = 1 000 000 microA)."
+                    q: "1. Qu'est-ce que la blockchain souveraine Nexus Core Layer-1 et quel est le rôle exact de la monnaie native ₳ ?",
+                    a: "Nexus Core Layer-1 (Chain ID 9012) est une infrastructure blockchain propriétaire de première couche conçue, développée et opérée par Atlas & Duc Corporation (récépissé officiel N° PHUE-3539/2025, Bobo-Dioulasso & BP 131 Koupéla, Burkina Faso). Contrairement aux jetons déployés sur des réseaux tiers (ERC-20 ou BEP-20), ₳ est une monnaie native (Layer-1 coin) directement intégrée dans le moteur de consensus Proof of Authority (PoA) et dans la couche d'état NexusLedgerState. Elle assure simultanément la fonction d'unité de compte interne, de moyen de règlement instantané de pair à pair, de carburant pour le paiement déterministe des frais de réseau (transferts, déploiements et appels de contrats intelligents ADCC) et de référence de liquidité pour l'ensemble de l'écosystème. Toutes les transactions sont signées en local sur la courbe elliptique secp256k1 et identifiées par un encodage Base58 canonique sans jamais exposer les clés privées aux serveurs RPC."
                 },
                 en: {
-                    q: "1. How is the 1 ₳ = 1 XOF parity guaranteed?",
-                    a: "Every unit of the native coin ₳ is pegged at a strict 1 ₳ = 1 CFA Franc (XOF) parity backed by Atlas & Duc Corporation's audited reserves. Technical amounts are processed in atomic microA integers (1 ₳ = 1,000,000 microA)."
+                    q: "1. What is the sovereign Nexus Core Layer-1 blockchain and what is the exact role of the native coin ₳?",
+                    a: "Nexus Core Layer-1 (Chain ID 9012) is a proprietary Layer-1 blockchain infrastructure engineered and operated by Atlas & Duc Corporation (official receipt N° PHUE-3539/2025, Bobo-Dioulasso & BP 131 Koupéla, Burkina Faso). Unlike tokens deployed on third-party chains (ERC-20 or BEP-20), ₳ is a true native Layer-1 coin baked directly into the Proof of Authority (PoA) consensus engine and the NexusLedgerState runtime. It acts simultaneously as the internal unit of account, peer-to-peer settlement asset, deterministic network fee medium (transfers, smart contract deployments, and ADCC calls), and liquidity anchor across the ecosystem. Every transaction is signed locally over the secp256k1 elliptic curve and identified via canonical Base58 encoding without ever exposing private keys to RPC nodes."
                 }
             },
             {
                 fr: {
-                    q: "2. Comment obtenir une clé API B2B ou déployer Roger Service Pro POS ?",
-                    a: "Créez un ticket B2B dans la console ci-dessus ou contactez directement la Direction Technique (+226 70 87 37 73 / administration@agi-nexus-core.click) ou le Support (+226 78 37 08 03)."
+                    q: "2. Comment fonctionne la parité fixe 1 ₳ = 1 XOF et pourquoi n'y a-t-il ni inflation ni destruction (burn) de pièces ?",
+                    a: "L'architecture monétaire de Nexus Core Layer-1 repose sur un principe de stabilité comptable absolue : l'offre totale maximale forgée au bloc Genesis (index 0, identifiant NEXUS_GENESIS) est immuablement plafonnée à exactement 100 000 000 000 ₳ (cent milliards d'unités), soit 100 000 000 000 000 000 microA. Il n'existe aucune fonction de création monétaire (minting) post-Genesis et aucune destruction définitive (zero coin burning). Tous les frais de transaction prélevés sur le réseau retournent en boucle fermée vers le nœud de trésorerie centrale afin d'assurer la pérennité opérationnelle des validateurs. La parité fixe de référence interne 1 ₳ = 1 XOF (Franc CFA) offre aux utilisateurs et aux partenaires de la zone UEMOA une lisibilité immédiate de chaque montant affiché dans Nexus Wallet et sur NexusScan, tout en éliminant la volatilité spéculative propre aux jetons cotés sur des bourses externes."
                 },
                 en: {
-                    q: "2. How do we request a B2B API key or deploy Roger Service Pro POS?",
-                    a: "Submit a B2B ticket in the console above or contact the Technical Directorate (+226 70 87 37 73 / administration@agi-nexus-core.click) or Support (+226 78 37 08 03)."
+                    q: "2. How does the fixed 1 ₳ = 1 XOF parity work and why is there zero inflation and zero coin burning?",
+                    a: "Nexus Core Layer-1's monetary design rests on absolute accounting stability: total maximum supply forged inside the Genesis block (index 0, ID NEXUS_GENESIS) is permanently capped at exactly 100,000,000,000 ₳ (one hundred billion units), equal to 100,000,000,000,000,000 microA. There is no post-Genesis minting and zero permanent coin burning. All network fees recirculate inside a closed loop back to the central treasury node to sustain validator infrastructure. The fixed internal reference parity of 1 ₳ = 1 XOF (CFA Franc) provides users and WAEMU partners with immediate clarity over every balance inside Nexus Wallet and NexusScan, free from external exchange volatility."
                 }
             },
             {
                 fr: {
-                    q: "3. Le Support peut-il demander ma phrase mnémonique ou ma clé privée ?",
-                    a: "Non, jamais. L'architecture est 100 % Non-Custodial : nos agents diagnostiquent uniquement à partir de votre adresse publique Base58 (ADC...) ou de l'identifiant du ticket (ADCT_...)."
+                    q: "3. Quelle est la différence entre ₳ et microA et comment les calculs sont-ils exécutés sans erreur d'arrondi ?",
+                    a: "La monnaie native ₳ est divisible jusqu'à exactement six décimales (DECIMALS = 6). Sa plus petite fraction indivisible s'appelle le « microA », avec la constante invariable ONE_A_IN_MICRO = 1_000_000n (1 ₳ = 1 000 000 microA). Dans les moteurs de nœuds Node.js, la machine virtuelle des contrats et les clients mobiles Kotlin (Nexus Wallet), l'intégralité des soldes, transferts, vérifications de provision et frais est traitée exclusivement en arithmétique entière exacte (BigInt en JavaScript / BigInteger ou Long en Kotlin). Ce choix d'ingénierie élimine définitivement les anomalies de virgule flottante binaire (standard IEEE 754) où des opérations telles que 0.1 + 0.2 peuvent produire des dérives résiduelles. L'affichage lisible formaté sur six décimales (formatted) n'est calculé qu'en toute fin de chaîne pour l'interface utilisateur."
                 },
                 en: {
-                    q: "3. Will Support ever ask for my recovery phrase or private key?",
-                    a: "No, never. Our architecture is 100% Non-Custodial: our agents troubleshoot exclusively using your public Base58 address (ADC...) or ticket ID (ADCT_...)."
+                    q: "3. What is the difference between ₳ and microA and how are rounding errors eliminated?",
+                    a: "The native coin ₳ is divisible down to exactly six decimal places (DECIMALS = 6). Its smallest indivisible unit is called 'microA', governed by the immutable constant ONE_A_IN_MICRO = 1_000_000n (1 ₳ = 1,000,000 microA). Across Node.js validator nodes, the contract virtual machine, and Kotlin mobile clients (Nexus Wallet), every balance, transfer, solvency check, and fee runs exclusively in exact integer arithmetic (BigInt in JS / BigInteger or Long in Kotlin). This eliminates floating-point IEEE 754 drift where expressions like 0.1 + 0.2 produce residual decimals. Human-readable 6-decimal formatting is computed strictly at the presentation layer."
                 }
             },
             {
                 fr: {
-                    q: "4. Quels sont les délais de prise en charge (SLA) ?",
-                    a: "Les urgences critiques P1 sont prises en charge en moins de 15 minutes 24h/24 et 7j/7. Les demandes P2 sont traitées sous 30 minutes."
+                    q: "4. Pourquoi mes adresses et identifiants commencent-ils par ADC, ADCC ou ADCT_ et jamais par 0x ?",
+                    a: "Nexus Core Layer-1 utilise un encodage propriétaire strictement basé sur l'alphabet Base58 canonique (123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz), qui exclut volontairement les quatre caractères visuellement ambigus : le zéro (0), la lettre O majuscule, la lettre I majuscule et la lettre l minuscule. Ce choix réduit considérablement le risque d'erreur humaine lors de la lecture ou de la saisie d'une adresse. Les préfixes permettent d'identifier instantanément la nature de chaque objet : « ADC » sur exactement 44 caractères désigne un portefeuille utilisateur dérivé d'une clé publique secp256k1 compressée ; « ADCC » désigne un contrat intelligent déployé dans la sandbox VM ; et « ADCT_ » désigne un ticket officiel du centre de support technique enregistré dans Firebase RTDB. Le format hexadécimal préfixé 0x est strictement rejeté par les validateurs L1."
                 },
                 en: {
-                    q: "4. What are the SLA response times?",
-                    a: "Critical P1 emergencies are acknowledged within 15 minutes 24/7. P2 requests are handled within 30 minutes."
+                    q: "4. Why do Nexus Core addresses and IDs start with ADC, ADCC, or ADCT_ instead of 0x?",
+                    a: "Nexus Core Layer-1 enforces strict canonical Base58 encoding (123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz), intentionally removing the four visually ambiguous characters: zero (0), uppercase O, uppercase I, and lowercase l. This drastically reduces human transcription errors. Prefixes instantaneously denote entity types: 'ADC' (44 characters) marks a user wallet derived from a compressed secp256k1 public key; 'ADCC' marks a sandboxed smart contract; and 'ADCT_' marks an official support ticket synchronized via Firebase RTDB. Hexadecimal 0x-prefixed addresses are strictly rejected by L1 validators."
+                }
+            },
+            {
+                fr: {
+                    q: "5. Que signifie l'erreur JSON-RPC -32000 « Transaction désynchronisée » et comment résoudre un blocage de nonce ?",
+                    a: "L'erreur JSON-RPC -32000 survient lorsque le nonce séquentiel attaché à votre transaction signée (tx.nonce) ne correspond pas exactement au compteur attendu par le moteur d'état ledger.nonces pour votre adresse expéditrice. Ce mécanisme de sécurité empêche formellement les attaques par rejeu (replay attacks) et les doubles dépenses simultanées. Ce blocage arrive le plus souvent lorsqu'un utilisateur soumet deux transferts coup sur coup depuis deux appareils différents ou avant la confirmation de la première opération dans la mempool. Pour résoudre le problème : rafraîchissez complètement votre solde et votre nonce dans Nexus Wallet via nexus_getBalance / nexus_getNonce, attendez la confirmation du transfert en cours sur NexusScan, puis signez de nouveau votre transaction avec le nonce exact retourné par le nœud synchronisé."
+                },
+                en: {
+                    q: "5. What does JSON-RPC error -32000 'Desynchronized transaction' mean and how do I fix a nonce stall?",
+                    a: "JSON-RPC error -32000 triggers whenever the sequential nonce embedded in your signed payload (tx.nonce) does not match the exact integer tracked by ledger.nonces for your sender address. This safeguard strictly blocks replay attacks and concurrent double-spends. It typically happens when two transfers are sent back-to-back from separate devices or before the previous transaction clears mempool. To resolve it: refresh your balance and nonce inside Nexus Wallet via nexus_getBalance / nexus_getNonce, wait for the pending transfer to finalize on NexusScan, and re-sign your transfer using the exact expected nonce reported by the synchronized node."
+                }
+            },
+            {
+                fr: {
+                    q: "6. Le support technique Atlas & Duc Corporation peut-il me demander ma clé privée ou ma phrase de récupération ?",
+                    a: "Non, absolument jamais, sous aucun prétexte. Nexus Wallet et l'écosystème Nexus Core Layer-1 reposent sur une architecture cryptographique 100 % non dépositaire (self-custody). Votre clé privée secp256k1 et votre phrase mnémonique ne quittent jamais le stockage sécurisé local de votre appareil Android et ne sont connues d'aucun administrateur, développeur ou validateur d'Atlas & Duc Corporation. Pour diagnostiquer un incident, nos équipes techniques n'ont besoin que de votre adresse publique Base58 (ADC...), du hash de la transaction (txHash Base58) ou de l'identifiant du ticket (ADCT_...). Toute personne qui vous demande votre clé privée ou votre phrase secrète par email, WhatsApp, téléphone ou formulaire web est un fraudeur."
+                },
+                en: {
+                    q: "6. Will Atlas & Duc Corporation support ever ask for my private key or recovery phrase?",
+                    a: "No, never, under any circumstance. Nexus Wallet and the Nexus Core Layer-1 ecosystem operate under a strict 100% non-custodial (self-custody) paradigm. Your secp256k1 private key and recovery mnemonic never leave your Android device's private local storage and are invisible to every Atlas & Duc Corporation administrator, engineer, or validator. To troubleshoot any issue, our staff only ever need your public Base58 address (ADC...), transaction hash (Base58 txHash), or ticket ID (ADCT_...). Anyone asking for your private key or seed phrase over email, WhatsApp, phone, or web form is a scammer."
+                }
+            },
+            {
+                fr: {
+                    q: "7. Comment effectuer une migration d'une ancienne adresse SHA-256 vers le nouveau format secp256k1 (ADC) ?",
+                    a: "Afin de bénéficier de la sécurité optimale des clés publiques compressées secp256k1, la blockchain Nexus Core L1 intègre la méthode RPC dédiée nexus_migrateWallet([privateKeyHex]). Lors de son exécution, le nœud dérive simultanément l'ancienne adresse (oldAddress) et la nouvelle adresse canonique (newAddress). Si les deux identifiants sont distincts et que le solde atomique de oldAddress est strictement supérieur à zéro (balanceMicro > 0n), le protocole forge automatiquement une transaction interne de type « migration » qui transfère la totalité du solde vers newAddress. La réponse précise « already_migrated » si votre compte est déjà au nouveau standard, « empty » si le solde est nul, ou « success » accompagné du txHash Base58 vérifiable sur NexusScan. Effectuez toujours cette opération depuis un appareil sain et sauvegardez immédiatement la nouvelle adresse hors ligne."
+                },
+                en: {
+                    q: "7. How do I migrate a legacy SHA-256 address to the new compressed secp256k1 (ADC) format?",
+                    a: "To upgrade accounts to compressed secp256k1 security, Nexus Core L1 provides the dedicated RPC method nexus_migrateWallet([privateKeyHex]). When invoked, the node derives both oldAddress and canonical newAddress. If they differ and oldAddress carries a strictly positive balance (balanceMicro > 0n), the protocol automatically forges an internal 'migration' transfer sweeping the entire balance into newAddress. The response returns 'already_migrated' if already compliant, 'empty' if balance is zero, or 'success' alongside the Base58 txHash verifiable on NexusScan. Always perform migrations on a malware-free device and immediately back up your new credentials offline."
+                }
+            },
+            {
+                fr: {
+                    q: "8. Combien de temps prend la confirmation d'une transaction ₳ sur le consensus Proof of Authority (PoA) ?",
+                    a: "Grâce au consensus souverain Proof of Authority (PoA) de Nexus Core Layer-1, le scellage des blocs est déterministe, rapide et économe en énergie. Dès qu'une transaction signée est acceptée dans la mempool (plafonnée à MAX_MEMPOOL_SIZE = 50 000 transactions en attente), elle est validée et incluse dans le bloc suivant produit par forgeBlock(). En conditions normales de connectivité, la finalité de règlement est atteinte en quelques secondes seulement. Chaque bloc scellé reçoit un identifiant cryptographique lié au bloc précédent jusqu'au bloc Genesis (index 0, NEXUS_GENESIS). Vous pouvez suivre le statut « pending » puis « confirmed » en temps réel dans l'onglet historique de Nexus Wallet ou via l'explorateur public NexusScan."
+                },
+                en: {
+                    q: "8. How long does it take to confirm a ₳ transfer under Proof of Authority (PoA) consensus?",
+                    a: "Through Nexus Core Layer-1's sovereign Proof of Authority (PoA) consensus, block sealing is deterministic, fast, and energy-efficient. Once a signed transaction passes validation and enters mempool (capped at MAX_MEMPOOL_SIZE = 50,000 pending entries), it is included inside the very next block produced by forgeBlock(). Under normal network conditions, settlement finality occurs within seconds. Every sealed block links cryptographically back to Genesis (index 0, NEXUS_GENESIS). You can monitor 'pending' and 'confirmed' states live inside Nexus Wallet's history tab or via the public NexusScan explorer."
+                }
+            },
+            {
+                fr: {
+                    q: "9. Quels sont les frais exacts appliqués pour un transfert simple, un appel ou un déploiement de contrat intelligent ?",
+                    a: "Nexus Core Layer-1 applique une grille tarifaire fixe, prévisible et ultra-économique exprimée en microA afin que les utilisateurs n'aient jamais à subir d'enchères de frais (gas wars) imprévisibles. Un transfert standard de monnaie native ₳ (« transfer ») coûte exactement 1 000 microA (soit 0,001000 ₳ ou 0,001 FCFA). Un appel d'exécution vers un contrat intelligent existant (« call_contract ») coûte 5 000 microA (0,005000 ₳). Le déploiement initial d'un nouveau contrat intelligent (« deploy_contract ») coûte 50 000 microA (0,050000 ₳). Avant d'approuver toute opération dans Nexus Wallet, vous pouvez vérifier le total exact amountMicro + feeMicro à l'aide du convertisseur atomique intégré ci-dessus."
+                },
+                en: {
+                    q: "9. What are the exact fees for a standard transfer, contract call, or smart contract deployment?",
+                    a: "Nexus Core Layer-1 enforces a fixed, predictable, ultra-low fee schedule denominated in microA so users never face unpredictable gas wars. A standard native ₳ transfer ('transfer') costs exactly 1,000 microA (0.001000 ₳ or 0.001 FCFA). Invoking an existing smart contract ('call_contract') costs 5,000 microA (0.005000 ₳). Deploying a new smart contract ('deploy_contract') costs 50,000 microA (0.050000 ₳). Before signing inside Nexus Wallet, you can inspect exact amountMicro + feeMicro totals using the built-in atomic converter above."
+                }
+            },
+            {
+                fr: {
+                    q: "10. Est-il possible d'annuler ou d'inverser une transaction ₳ déjà confirmée sur Nexus Core Layer-1 ?",
+                    a: "Non. Comme toute blockchain de première couche authentiquement immuable, une transaction ₳ signée localement par ECDSA, vérifiée par isValidTransaction() et scellée dans un bloc Proof of Authority est définitive et irrévocable. Atlas & Duc Corporation ne dispose d'aucun mécanisme technique de rétrofacturation (chargeback) ni d'annulation rétroactive. En conséquence, il est impératif de vérifier minutieusement l'adresse Base58 complète du destinataire (particulièrement la casse des lettres ainsi que les premiers et derniers caractères), le montant exact en ₳ / microA et l'équivalent indicatif en XOF avant d'appuyer sur le bouton de signature. Pour les sommes importantes, effectuez toujours un transfert de test modique au préalable."
+                },
+                en: {
+                    q: "10. Can a confirmed ₳ transaction be reversed or canceled on Nexus Core Layer-1?",
+                    a: "No. Like every genuinely immutable Layer-1 blockchain, a ₳ transaction signed locally via ECDSA, validated by isValidTransaction(), and sealed inside a Proof of Authority block is final and irreversible. Atlas & Duc Corporation possesses no technical chargeback or rollback mechanism. Therefore, users must carefully verify the full Base58 recipient address (especially uppercase/lowercase letters and leading/trailing characters), the exact amount in ₳ / microA, and the indicative XOF equivalent before signing. For high-value sums, always send a small test transfer first."
+                }
+            },
+            {
+                fr: {
+                    q: "11. Comment fonctionne la politique de vérification KYC progressif pour les transactions de gros montant ?",
+                    a: "La politique de conformité d'Atlas & Duc Corporation vise à concilier inclusion financière fluide et respect des normes de lutte contre le blanchiment de capitaux (LBC/FT). L'utilisation quotidienne de Nexus Wallet et les transferts de faible montant ne nécessitent aucune étape KYC bloquante préalable. En revanche, dès qu'une transaction unique ou cumulée franchit les seuils de vigilance définis pour les gros montants, le flux peut déclencher une exigence obligatoire de vérification d'identité (KYC) consistant à fournir un justificatif officiel en cours de validité. Ce contrôle porte uniquement sur la conformité réglementaire du compte et n'expose jamais votre clé privée secp256k1 qui reste confinée sur votre smartphone."
+                },
+                en: {
+                    q: "11. How does the tiered KYC verification policy work for high-value transactions?",
+                    a: "Atlas & Duc Corporation's compliance framework balances frictionless financial inclusion with anti-money laundering (AML/CFT) obligations. Everyday usage of Nexus Wallet and small-value transfers require no upfront KYC barrier. However, whenever a single or cumulative transfer exceeds defined high-value vigilance thresholds, the workflow may trigger mandatory identity verification (KYC) requesting a valid official ID document. This check applies strictly to regulatory compliance status and never exposes your local secp256k1 private key."
+                }
+            },
+            {
+                fr: {
+                    q: "12. Comment sont exécutés et sécurisés les contrats intelligents ADCC dans la sandbox VM de Nexus Core L1 ?",
+                    a: "Chaque contrat intelligent déployé sur Nexus Core Layer-1 reçoit une adresse unique préfixée « ADCC » et voit son état JSON persistant stocké dans contractsState. Lorsqu'un utilisateur émet un appel « call_contract » depuis Nexus Wallet ou un client RPC, le validateur exécute le code dans une sandbox strictement isolée (isolated-vm plafonnée à 128 Mo de RAM ou repli vm) soumise à un timeout maximal impératif de 50 millisecondes. Cette barrière empêche toute boucle infinie ou attaque par déni de service d'immobiliser le réseau. En cas d'exception ou de dépassement des 50 ms, l'ensemble des modifications de l'appel est annulé atomiquement et la transaction est enregistrée avec le statut « failed »."
+                },
+                en: {
+                    q: "12. How are ADCC smart contracts executed and sandboxed inside the Nexus Core L1 VM?",
+                    a: "Every smart contract deployed on Nexus Core Layer-1 receives a unique 'ADCC'-prefixed address with persistent JSON state stored inside contractsState. Whenever a user submits a 'call_contract' transaction via Nexus Wallet or RPC, the validator runs execution inside a tightly isolated sandbox (isolated-vm capped at 128 MB RAM or vm fallback) constrained by a strict 50-millisecond timeout. This prevents infinite loops or denial-of-service payloads from stalling consensus. If an exception occurs or execution exceeds 50 ms, all pending state mutations roll back atomically and the transaction is marked 'failed'."
+                }
+            },
+            {
+                fr: {
+                    q: "13. Comment interroger mon solde et mon historique via l'API JSON-RPC officielle de Nexus Core L1 ?",
+                    a: "Les développeurs et partenaires techniques peuvent interroger directement le réseau en envoyant des requêtes HTTP POST JSON-RPC 2.0 vers les points de terminaison officiels documentés sur api.html (taille maximale stricte de 1 Mo par corps de requête). Les méthodes essentielles incluent : nexus_getBalance([address]) qui renvoie le solde exact en microA, formatted et parityXOF ; nexus_getCoinBalance pour les requêtes par lots ; nexus_getTransactionHistory([address, limit]) pour parcourir les opérations scellées ; nexus_getContractState([contractAddress]) pour lire l'état d'un contrat ADCC ; et nexus_sendRawTransaction pour diffuser un payload signé localement. Toute méthode HTTP autre que POST retourne le code d'erreur standard 405."
+                },
+                en: {
+                    q: "13. How do I query balances and history using the official Nexus Core L1 JSON-RPC API?",
+                    a: "Developers and technical partners can query the chain directly via HTTP POST JSON-RPC 2.0 requests sent to official endpoints listed on api.html (strict 1 MB POST payload limit). Core methods include: nexus_getBalance([address]) returning exact microA, formatted string, and parityXOF; nexus_getCoinBalance for batched lookups; nexus_getTransactionHistory([address, limit]) to inspect sealed transfers; nexus_getContractState([contractAddress]) for read-only ADCC contract inspection; and nexus_sendRawTransaction to broadcast locally signed payloads. Non-POST HTTP methods return status 405."
+                }
+            },
+            {
+                fr: {
+                    q: "14. Que faire si j'ai perdu mon téléphone ou désinstallé Nexus Wallet par erreur ?",
+                    a: "Si vous avez conservé votre phrase mnémonique de récupération ou votre clé privée hexadécimale hors ligne comme recommandé dans l'Article 2 des CGU (wallet_cgu.html), vos avoirs en ₳ ne sont absolument pas perdus. Il vous suffit de réinstaller l'application officielle Nexus Wallet sur un nouveau smartphone Android sécurisé, de choisir l'option d'importation de portefeuille et de restaurer vos identifiants secrets. L'application resynchronisera immédiatement votre solde exact et votre historique depuis Nexus Core Layer-1. En revanche, si aucune sauvegarde n'a été conservée, Atlas & Duc Corporation ne possède techniquement aucun moyen de restaurer l'accès au compte."
+                },
+                en: {
+                    q: "14. What should I do if I lose my smartphone or accidentally uninstall Nexus Wallet?",
+                    a: "If you kept an offline backup of your recovery mnemonic or hex private key as instructed in Article 2 of the Terms (wallet_cgu.html), your ₳ assets are completely safe. Simply install the official Nexus Wallet app on a new secure Android device, choose wallet import, and restore your secret credentials. The app will immediately resync your exact balance and history from Nexus Core Layer-1. However, if no backup exists, Atlas & Duc Corporation technically cannot restore account access."
+                }
+            },
+            {
+                fr: {
+                    q: "15. Pourquoi mon ticket de support affiche-t-il un préfixe ADCT_ et comment suivre sa résolution en temps réel ?",
+                    a: "Chaque demande enregistrée via la console officielle de cette page génère de façon cryptographique un identifiant unique Base58 préfixé « ADCT_ » (ex. ADCT_9xKpL4mQw2Tr). Ce ticket est écrit directement dans le nœud sécurisé /nexus_b2b_tickets de Firebase Realtime Database via API REST. La grille de suivi située juste sous le formulaire se rafraîchit automatiquement toutes les 5 secondes afin d'afficher l'évolution du statut : « OUVERT » (enregistré et en attente d'attribution), « EN_COURS » (pris en charge par l'équipe technique L1) et « RESOLU » (incident traité). Vous pouvez mentionner cet identifiant ADCT_ dans vos échanges email ou WhatsApp avec le support."
+                },
+                en: {
+                    q: "15. Why does my support ticket carry an ADCT_ prefix and how do I track it in real time?",
+                    a: "Every request submitted via the official console on this page cryptographically generates a unique Base58 identifier prefixed with 'ADCT_' (e.g., ADCT_9xKpL4mQw2Tr). The ticket persists directly inside the /nexus_b2b_tickets node of Firebase Realtime Database via REST API. The live registry directly beneath the form auto-refreshes every 5 seconds to reflect live status transitions: 'OUVERT' (queued), 'EN_COURS' (under L1 engineering review), and 'RESOLU' (resolved). Always quote your ADCT_ ID when following up via email or WhatsApp."
+                }
+            },
+            {
+                fr: {
+                    q: "16. Quels sont les délais garantis (SLA) pour les priorités P1, P2, P3 et P4 sur le support L1 ?",
+                    a: "Afin d'assurer une réactivité adaptée à la criticité de chaque incident sur Nexus Core Layer-1, le support classe chaque ticket selon quatre niveaux de priorité SLA : la priorité P1 (incident critique bloquant une opération de production ou un nœud validateur) bénéficie d'une prise en charge en moins de 15 minutes 24h/24 et 7j/7. La priorité P2 (anomalie RPC répétée ou blocage de nonce persistant) est traitée sous 30 minutes. La priorité P3 (question technique sur un contrat ADCC ou migration legacy) est traitée sous 2 heures. Enfin, la priorité P4 (demande d'information générale ou documentation) reçoit une réponse sous 12 heures ouvrables."
+                },
+                en: {
+                    q: "16. What are the SLA response times for priorities P1, P2, P3, and P4 on L1 support?",
+                    a: "To align engineering speed with incident severity on Nexus Core Layer-1, tickets follow four SLA priority tiers: P1 (critical incident halting production or validator operation) targets acknowledgment in under 15 minutes 24/7. P2 (repeated RPC anomalies or persistent nonce stalls) targets under 30 minutes. P3 (technical questions regarding ADCC contracts or legacy migration) targets under 2 hours. Finally, P4 (general inquiries or documentation requests) receives a reply within 12 business hours."
+                }
+            },
+            {
+                fr: {
+                    q: "17. Comment fonctionnent les notifications push en temps réel (FCM) et compromettent-elles ma vie privée ?",
+                    a: "Nexus Wallet propose des alertes push optionnelles en temps réel via Google Firebase Cloud Messaging (FCM) pour vous informer instantanément dès qu'une transaction entrante ou sortante est scellée par forgeBlock(). Ce mécanisme enregistre uniquement un jeton technique anonyme d'appareil (fcm_token) associé à votre adresse publique ADC sous users/{address}/fcm_token. Aucune clé privée, aucune phrase secrète et aucun mot de passe ne sont jamais transmis à FCM. Les alertes passent sur le canal Android nexus_node_alerts_v1 et peuvent être activées ou désactivées à tout moment dans les paramètres système de votre smartphone."
+                },
+                en: {
+                    q: "17. How do real-time FCM push alerts work and do they compromise my privacy?",
+                    a: "Nexus Wallet supports optional real-time push alerts via Google Firebase Cloud Messaging (FCM) to notify you immediately when an incoming or outgoing transfer is sealed by forgeBlock(). This registers solely an anonymous device token (fcm_token) mapped to your public ADC address under users/{address}/fcm_token. Zero private keys, recovery phrases, or passwords are ever sent to FCM. Alerts arrive on Android channel nexus_node_alerts_v1 and may be toggled off anytime in Android system settings."
+                }
+            },
+            {
+                fr: {
+                    q: "18. Que faire si le badge « RTDB Connecté (Live) » passe en rouge « Erreur Connexion RTDB » ?",
+                    a: "Si l'indicateur de statut en haut à droite de la console des tickets passe au rouge, cela signifie que votre navigateur n'a pas pu joindre l'API REST de Firebase Realtime Database à l'instant T (souvent à cause d'une micro-coupure de votre connexion mobile, d'un pare-feu d'entreprise ou d'un bloqueur de requêtes tiers). La blockchain Nexus Core Layer-1 et vos fonds en ₳ ne sont absolument pas affectés par cette erreur d'affichage. Vérifiez votre connexion Internet, rechargez la page et si l'indisponibilité persiste, envoyez directement votre requête par email à support@agi-nexus-core.click ou via WhatsApp au +226 76 16 73 64."
+                },
+                en: {
+                    q: "18. What should I do if the 'RTDB Connected (Live)' badge turns red 'RTDB Connection Error'?",
+                    a: "If the status pill at the top-right of the ticket console turns red, your browser temporarily could not reach the Firebase Realtime Database REST endpoint (typically due to a mobile data drop, corporate firewall, or aggressive privacy blocker). The Nexus Core Layer-1 chain and your ₳ balances remain completely unaffected. Check your internet connection, refresh the page, and if the issue persists, email support@agi-nexus-core.click or message WhatsApp +226 76 16 73 64 directly."
+                }
+            },
+            {
+                fr: {
+                    q: "19. Comment signaler une vulnérabilité de sécurité ou un bug critique sur Nexus Core Layer-1 ?",
+                    a: "Atlas & Duc Corporation encourage la divulgation responsable de toute faille potentielle affectant les nœuds PoA, les méthodes JSON-RPC, la sandbox VM des contrats ADCC ou l'application mobile Nexus Wallet. Si vous identifiez un comportement anormal ou une vulnérabilité, nous vous remercions de ne pas l'exploiter publiquement et de transmettre immédiatement un rapport technique reproductible (étapes exactes, hash Base58 ou logs sans exposer de clés privées) à la Direction Technique à administration@agi-nexus-core.click ou mr.yougma@agi-nexus-core.click en ouvrant un ticket de priorité P1."
+                },
+                en: {
+                    q: "19. How do I report a security vulnerability or critical bug on Nexus Core Layer-1?",
+                    a: "Atlas & Duc Corporation welcomes responsible disclosure of any potential vulnerability affecting PoA validators, JSON-RPC methods, the ADCC contract VM sandbox, or the Nexus Wallet mobile app. If you uncover abnormal behavior or a security flaw, please refrain from exploiting it publicly and promptly send a reproducible technical report (exact steps, Base58 hashes, or sanitized logs without private keys) to our Technical Directorate at administration@agi-nexus-core.click or mr.yougma@agi-nexus-core.click alongside a P1 ticket."
+                }
+            },
+            {
+                fr: {
+                    q: "20. Quelle est l'identité légale de l'opérateur et quel droit s'applique en cas de litige ?",
+                    a: "L'ensemble de la blockchain souveraine Nexus Core Layer-1, de la monnaie native ₳ et de l'application Nexus Wallet est édité et administré par Atlas & Duc Corporation (anciennement Atlas Groupe International), légalement déclarée au Burkina Faso sous le récépissé officiel N° PHUE-3539/2025 délivré le 11 juillet 2025. Le siège social est établi à Bobo-Dioulasso (Secteur 20) avec adresse postale BP 131 Koupéla, province du Kouritenga, sous la présidence de Yougma Thierry Joël. Tout différend relève exclusivement du droit positif en vigueur au Burkina Faso et des Actes uniformes OHADA applicables, avec une phase obligatoire de règlement amiable de 45 jours ouvrables avant toute saisine judiciaire."
+                },
+                en: {
+                    q: "20. What is the legal identity of the operator and what governing law applies to disputes?",
+                    a: "The sovereign Nexus Core Layer-1 blockchain, native coin ₳, and Nexus Wallet app are published and administered by Atlas & Duc Corporation (formerly Atlas Groupe International), legally registered in Burkina Faso under official receipt N° PHUE-3539/2025 issued July 11, 2025. Headquarters are in Bobo-Dioulasso (Sector 20) with postal address BP 131 Koupéla, Kouritenga province, led by President Yougma Thierry Joël. Any dispute is governed exclusively by Burkina Faso law and applicable OHADA Uniform Acts, requiring a mandatory 45-business-day amicable resolution notice prior to litigation."
                 }
             }
         ];
@@ -853,108 +961,110 @@
 
         const uiStrings = {
             fr: {
-                nav_home: '<i class="fa-solid fa-house mr-1 text-[10px]"></i> Accueil',
-                nav_doc: '<i class="fa-solid fa-book-open mr-1 text-[10px]"></i> Livre Blanc',
-                nav_api: '<i class="fa-solid fa-server mr-1 text-[10px]"></i> API RPC',
-                nav_support: '<i class="fa-solid fa-headset mr-1 text-[10px]"></i> Support B2B',
-                nav_privacy: '<i class="fa-solid fa-shield-halved mr-1 text-[10px]"></i> Confidentialité',
-                nav_cgu: '<i class="fa-solid fa-gavel mr-1 text-[10px]"></i> Wallet CGU',
-                status: 'NOC L1 & Support B2B : Assistance Directe 24/7',
-                title: 'PORTAIL INSTITUTIONNEL DE <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">SUPPORT B2B & TICKETS</span>',
-                subtitle: 'Assistance technique dédiée aux entreprises, commerçants et partenaires du réseau souverain Nexus Core Layer-1 (monnaie native ₳, parité fixe 1 ₳ = 1 XOF), opéré par Atlas & Duc Corporation.',
-                stat1_label: 'Disponibilité SLA',
-                stat2_label: 'Réponse Urgence P1',
-                stat3_label: 'Parité Monnaie ₳',
-                stat4_label: 'Base Tickets Live',
-                cta_ticket: 'Ouvrir un Ticket B2B',
+                nav_home: 'Accueil',
+                nav_wp: 'Livre Blanc',
+                nav_doc: 'Documentation',
+                nav_api: 'API RPC',
+                nav_support: 'Support',
+                nav_privacy: 'Confidentialité',
+                nav_cgu: 'CGU Wallet',
+                hero_kicker: 'Atlas & Duc Corporation • Récépissé N° PHUE-3539/2025',
+                hero_title: 'Support Technique &amp; Tickets <span class="text-hydraOrangeLight">Nexus Core L1</span>',
+                hero_subtitle: 'Centre officiel d\'assistance technique, de diagnostic cryptographique <strong>secp256k1 / Base58</strong> et de suivi des tickets temps réel dédié exclusivement à la blockchain souveraine <strong>Nexus Core Layer-1</strong> (<code>Chain ID 9012</code>, consensus PoA, monnaie native <strong>₳</strong>, parité fixe de référence <code>1 ₳ = 1 XOF</code>).',
+                stat1_label: 'Réseau Souverain',
+                stat2_label: 'Monnaie Native',
+                stat3_label: 'Précision Atomique',
+                stat4_label: 'Tickets Live',
+                cta_ticket: 'Ouvrir un Ticket L1',
                 cta_dir: 'Annuaire Direct',
-                cta_tools: 'Outils Base58 & ₳',
-                corp_dir: '<i class="fa-solid fa-building-shield text-indAccent"></i> Annuaire Corporatif Officiel — Atlas & Duc Corporation',
-                dir_title: 'Présidence & Direction',
+                cta_faq: 'FAQ (20 Questions)',
+                corp_dir: '<i class="fa-solid fa-building-shield text-hydraOrange"></i> Annuaire Officiel — Atlas &amp; Duc Corporation',
+                dir_title: 'Présidence &amp; Direction',
                 dir_pres: 'Ligne Directe Présidence',
                 dir_email: 'Courriel Direction',
-                admin_title: 'CTO & Administration',
+                admin_title: 'CTO &amp; Administration',
                 admin_cto: 'Direction Technique (CTO)',
                 admin_email: 'Courriel Administration',
-                tech_title: 'Support & Assistance B2B',
+                tech_title: 'Support Nexus Core L1',
                 tech_phone: 'Assistance Technique 24/7',
                 tech_email: 'Courriel Support',
-                label_chat: 'Messagerie Privée Chiffrée',
-                val_chat: 'Ouvrir le Chat Direct (discussion.html)',
-                label_whatsapp: 'Urgence B2B (+226 76 16 73 64)',
+                label_chat: 'Messagerie Directe',
+                val_chat: 'Ouvrir le Chat Interne (discussion.html)',
+                label_whatsapp: 'Urgence L1 (+226 76 16 73 64)',
                 val_whatsapp: 'Liaison Directe WhatsApp',
-                console_ticket_title: 'Création & Suivi des Tickets B2B (Base58)',
-                console_ticket_sub: 'Soumettez votre requête technique ou demande d\'homologation : chaque ticket génère un identifiant Base58 (<code class="text-indGold">ADCT_...</code>) synchronisé en temps réel.',
-                lbl_ticket_cat: '1. Catégorie B2B *',
+                console_ticket_title: 'Création &amp; Suivi des Tickets Nexus Core L1 (Base58)',
+                console_ticket_sub: 'Signalez un incident réseau, un blocage de nonce ou une question sur la monnaie native <strong>₳</strong> : chaque ticket génère un identifiant Base58 (<code class="text-hydraOrangeLight">ADCT_...</code>) synchronisé en temps réel.',
+                lbl_ticket_cat: '1. Catégorie L1 *',
                 lbl_ticket_prio: '2. Priorité SLA *',
-                lbl_ticket_org: '3. Entreprise / Entité *',
+                lbl_ticket_org: '3. Utilisateur / Entité *',
                 lbl_ticket_wallet: '4. Adresse Base58 *',
-                lbl_ticket_desc: '5. Détails de la demande ou Hash Base58 *',
+                lbl_ticket_desc: '5. Détails techniques ou Hash tx Base58 *',
                 btn_gen_ticket: 'Enregistrer le Ticket',
-                tickets_title: '<i class="fa-solid fa-satellite-dish text-indGold mr-1"></i> Registre Live des Tickets B2B',
+                tickets_title: '<i class="fa-solid fa-satellite-dish text-hydraOrangeLight mr-1"></i> Registre Live des Tickets L1',
                 th_id: 'ID Ticket Base58',
-                th_sujet: 'Catégorie & Détails',
+                th_sujet: 'Catégorie &amp; Détails',
                 th_statut: 'Statut SLA',
                 th_date: 'Date UTC',
-                diag_title: 'Vérificateur Base58 & Convertisseur Comptable (₳ / microA / XOF)',
-                diag_box1_title: '<i class="fa-solid fa-check-double text-indAccent shrink-0"></i> <span>1. Audit d\'Identifiant Base58</span>',
-                diag_box2_title: '<i class="fa-solid fa-calculator text-indGold shrink-0"></i> <span>2. Convertisseur Exact ₳ / microA / XOF</span>',
-                faq_title: '<i class="fa-solid fa-circle-question text-indAccent"></i> Questions Fréquentes Support B2B',
-                footer_infra: 'Infrastructure Blockchain Souveraine Layer-1 • Monnaie Native ₳',
-                footer_status: 'NOC L1 Actif 24/7 • SLA 99.999% • Parité 1 ₳ = 1 XOF',
-                footer_copy: '&copy; 2026 Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025). Koupéla & Bobo-Dioulasso, Burkina Faso.'
+                diag_title: 'Vérificateur Base58 &amp; Convertisseur Atomique (₳ / microA / XOF)',
+                diag_box1_title: '<i class="fa-solid fa-check-double text-hydraOrange shrink-0"></i> <span>1. Audit d\'Identifiant Base58</span>',
+                diag_box2_title: '<i class="fa-solid fa-calculator text-hydraOrange shrink-0"></i> <span>2. Convertisseur Exact ₳ / microA / XOF</span>',
+                faq_title: '<i class="fa-solid fa-circle-question text-hydraOrange"></i> Foire Aux Questions — Nexus Core L1 &amp; Monnaie Native ₳ (20 Questions)',
+                faq_placeholder: 'Filtrer les 20 questions...',
+                footer_sub: 'Nexus Core Layer-1 • Monnaie Native ₳ (1 ₳ = 1 XOF)',
+                footer_copy: '&copy; 2026 Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025). Bobo-Dioulasso &amp; Koupéla, Burkina Faso.'
             },
             en: {
-                nav_home: '<i class="fa-solid fa-house mr-1 text-[10px]"></i> Home',
-                nav_doc: '<i class="fa-solid fa-book-open mr-1 text-[10px]"></i> White Paper',
-                nav_api: '<i class="fa-solid fa-server mr-1 text-[10px]"></i> RPC API',
-                nav_support: '<i class="fa-solid fa-headset mr-1 text-[10px]"></i> B2B Support',
-                nav_privacy: '<i class="fa-solid fa-shield-halved mr-1 text-[10px]"></i> Privacy',
-                nav_cgu: '<i class="fa-solid fa-gavel mr-1 text-[10px]"></i> Wallet ToS',
-                status: 'L1 NOC & B2B Support: Direct 24/7 Assistance',
-                title: 'INSTITUTIONAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">B2B SUPPORT & TICKETS</span> PORTAL',
-                subtitle: 'Dedicated technical support for enterprises, merchants, and partners of the sovereign Nexus Core Layer-1 network (native currency ₳, fixed parity 1 ₳ = 1 XOF), operated by Atlas & Duc Corporation.',
-                stat1_label: 'SLA Availability',
-                stat2_label: 'P1 Emergency Response',
-                stat3_label: 'Native Coin ₳ Peg',
-                stat4_label: 'Live Ticket DB',
-                cta_ticket: 'Open B2B Ticket',
+                nav_home: 'Home',
+                nav_wp: 'Whitepaper',
+                nav_doc: 'Documentation',
+                nav_api: 'RPC API',
+                nav_support: 'Support',
+                nav_privacy: 'Privacy Policy',
+                nav_cgu: 'Wallet Terms',
+                hero_kicker: 'Atlas & Duc Corporation • Receipt N° PHUE-3539/2025',
+                hero_title: 'Technical Support &amp; Tickets <span class="text-hydraOrangeLight">Nexus Core L1</span>',
+                hero_subtitle: 'Official technical support, <strong>secp256k1 / Base58</strong> diagnostic tools, and real-time ticketing portal dedicated exclusively to the sovereign <strong>Nexus Core Layer-1</strong> blockchain (<code>Chain ID 9012</code>, PoA consensus, native coin <strong>₳</strong>, fixed reference parity <code>1 ₳ = 1 XOF</code>).',
+                stat1_label: 'Sovereign Network',
+                stat2_label: 'Native Coin',
+                stat3_label: 'Atomic Precision',
+                stat4_label: 'Live Tickets',
+                cta_ticket: 'Open L1 Ticket',
                 cta_dir: 'Direct Directory',
-                cta_tools: 'Base58 & ₳ Tools',
-                corp_dir: '<i class="fa-solid fa-building-shield text-indAccent"></i> Official Corporate Directory — Atlas & Duc Corporation',
-                dir_title: 'Presidency & Executive',
+                cta_faq: 'FAQ (20 Questions)',
+                corp_dir: '<i class="fa-solid fa-building-shield text-hydraOrange"></i> Official Directory — Atlas &amp; Duc Corporation',
+                dir_title: 'Presidency &amp; Executive',
                 dir_pres: 'Presidency Direct Line',
                 dir_email: 'Executive Email',
-                admin_title: 'CTO & Administration',
+                admin_title: 'CTO &amp; Administration',
                 admin_cto: 'Technical Directorate (CTO)',
                 admin_email: 'Administration Email',
-                tech_title: 'B2B Support & Assistance',
+                tech_title: 'Nexus Core L1 Support',
                 tech_phone: '24/7 Technical Assistance',
                 tech_email: 'Support Email',
-                label_chat: 'Encrypted Private Messaging',
-                val_chat: 'Open Direct Chat (discussion.html)',
-                label_whatsapp: 'B2B Emergency (+226 76 16 73 64)',
+                label_chat: 'Direct Messaging',
+                val_chat: 'Open Internal Chat (discussion.html)',
+                label_whatsapp: 'L1 Emergency (+226 76 16 73 64)',
                 val_whatsapp: 'Direct WhatsApp Liaison',
-                console_ticket_title: 'B2B Ticket Creation & Real-Time Tracking (Base58)',
-                console_ticket_sub: 'Submit your technical inquiry or homologation request: each ticket generates a Base58 ID (<code class="text-indGold">ADCT_...</code>) synchronized in real time.',
-                lbl_ticket_cat: '1. B2B Category *',
+                console_ticket_title: 'Nexus Core L1 Ticket Creation &amp; Live Tracking (Base58)',
+                console_ticket_sub: 'Report a network incident, nonce stall, or native coin <strong>₳</strong> inquiry: every ticket generates a Base58 ID (<code class="text-hydraOrangeLight">ADCT_...</code>) synced in real time.',
+                lbl_ticket_cat: '1. L1 Category *',
                 lbl_ticket_prio: '2. SLA Priority *',
-                lbl_ticket_org: '3. Company / Entity *',
+                lbl_ticket_org: '3. User / Entity *',
                 lbl_ticket_wallet: '4. Base58 Address *',
-                lbl_ticket_desc: '5. Request Details or Base58 Hash *',
+                lbl_ticket_desc: '5. Technical Details or Base58 txHash *',
                 btn_gen_ticket: 'Submit Ticket',
-                tickets_title: '<i class="fa-solid fa-satellite-dish text-indGold mr-1"></i> Live B2B Ticket Registry',
+                tickets_title: '<i class="fa-solid fa-satellite-dish text-hydraOrangeLight mr-1"></i> Live L1 Ticket Registry',
                 th_id: 'Base58 Ticket ID',
-                th_sujet: 'Category & Details',
+                th_sujet: 'Category &amp; Details',
                 th_statut: 'SLA Status',
                 th_date: 'UTC Date',
-                diag_title: 'Base58 Verifier & Accounting Converter (₳ / microA / XOF)',
-                diag_box1_title: '<i class="fa-solid fa-check-double text-indAccent shrink-0"></i> <span>1. Base58 Identifier Audit</span>',
-                diag_box2_title: '<i class="fa-solid fa-calculator text-indGold shrink-0"></i> <span>2. Exact ₳ / microA / XOF Converter</span>',
-                faq_title: '<i class="fa-solid fa-circle-question text-indAccent"></i> B2B Support Frequently Asked Questions',
-                footer_infra: 'Sovereign Layer-1 Blockchain Infrastructure • Native Currency ₳',
-                footer_status: 'L1 NOC Active 24/7 • 99.999% SLA • Parity 1 ₳ = 1 XOF',
-                footer_copy: '&copy; 2026 Atlas & Duc Corporation (Receipt N° PHUE-3539/2025). Koupéla & Bobo-Dioulasso, Burkina Faso.'
+                diag_title: 'Base58 Verifier &amp; Atomic Converter (₳ / microA / XOF)',
+                diag_box1_title: '<i class="fa-solid fa-check-double text-hydraOrange shrink-0"></i> <span>1. Base58 Identifier Audit</span>',
+                diag_box2_title: '<i class="fa-solid fa-calculator text-hydraOrange shrink-0"></i> <span>2. Exact ₳ / microA / XOF Converter</span>',
+                faq_title: '<i class="fa-solid fa-circle-question text-hydraOrange"></i> Frequently Asked Questions — Nexus Core L1 &amp; Native Coin ₳ (20 Questions)',
+                faq_placeholder: 'Filter all 20 questions...',
+                footer_sub: 'Nexus Core Layer-1 • Native Coin ₳ (1 ₳ = 1 XOF)',
+                footer_copy: '&copy; 2026 Atlas &amp; Duc Corporation (Receipt N° PHUE-3539/2025). Bobo-Dioulasso &amp; Koupéla, Burkina Faso.'
             }
         };
 
@@ -967,19 +1077,25 @@
 
         function renderFaqList() {
             const faqContainer = document.getElementById('faqListContainer');
+            const faqSearchInput = document.getElementById('faqSearchInput');
+            const query = faqSearchInput ? faqSearchInput.value.toLowerCase().trim() : '';
             if (!faqContainer) return;
             faqContainer.innerHTML = '';
+
             faqData.forEach((item, idx) => {
                 const langItem = item[currentLang];
+                const matches = !query || `${langItem.q} ${langItem.a}`.toLowerCase().includes(query);
+                if (!matches) return;
+
                 const div = document.createElement('div');
-                div.className = `faq-item ${idx === 0 ? 'active ' : ''}bg-white border border-indBorder rounded-lg transition-colors`;
+                div.className = `faq-item ${idx === 0 && !query ? 'active ' : ''}bg-white border border-hydraBorder rounded-lg transition-colors`;
                 div.innerHTML = `
-                    <button class="w-full text-left p-3 flex justify-between items-center gap-2 outline-none rounded-lg" onclick="toggleFaq(this)">
-                        <span class="font-extrabold text-[11.5px] text-premiumDark">${langItem.q}</span>
-                        <i class="fa-solid fa-chevron-down text-indAccent faq-icon transition-transform duration-200 text-[10px] shrink-0"></i>
+                    <button type="button" class="w-full text-left p-3.5 flex justify-between items-center gap-3 outline-none rounded-lg" onclick="toggleFaq(this)">
+                        <span class="font-extrabold text-[11.5px] text-hydraDark leading-snug">${langItem.q}</span>
+                        <i class="fa-solid fa-chevron-down text-hydraOrange faq-icon transition-transform duration-200 text-[10px] shrink-0"></i>
                     </button>
                     <div class="faq-content">
-                        <div class="px-3 pb-3 pt-0 text-[11px] text-slate-600 leading-relaxed font-medium">
+                        <div class="px-3.5 pb-3.5 pt-0 text-[11px] text-slate-700 leading-relaxed font-normal border-t border-slate-100/80 mt-1 pt-2.5">
                             ${langItem.a}
                         </div>
                     </div>
@@ -989,17 +1105,16 @@
         }
 
         function applyLanguage() {
+            const t = uiStrings[currentLang];
             renderFaqList();
             document.querySelectorAll('[data-key]').forEach(el => {
                 const key = el.getAttribute('data-key');
-                if (uiStrings[currentLang][key]) {
-                    el.innerHTML = uiStrings[currentLang][key];
-                }
+                if (t[key]) el.innerHTML = t[key];
             });
+            const faqSearchInput = document.getElementById('faqSearchInput');
+            if (faqSearchInput) faqSearchInput.placeholder = t.faq_placeholder;
             const headerBadge = document.getElementById('headerLangBadge');
-            if (headerBadge) headerBadge.textContent = currentLang.toUpperCase();
-            const floatingLabel = document.getElementById('floatingLangLabel');
-            if (floatingLabel) floatingLabel.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
+            if (headerBadge) headerBadge.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
             document.documentElement.lang = currentLang;
         }
 
@@ -1010,10 +1125,10 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             applyLanguage();
+            const faqSearchInput = document.getElementById('faqSearchInput');
+            if (faqSearchInput) faqSearchInput.addEventListener('input', renderFaqList);
             loadRecentTickets();
-            setInterval(() => {
-                loadRecentTickets();
-            }, 5000);
+            setInterval(loadRecentTickets, 5000);
         });
     </script>
 </body>
