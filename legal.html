@@ -1,892 +1,982 @@
 <!DOCTYPE html>
-<html lang="fr" id="html-root">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MENTIONS LÉGALES ÉTENDUES - ATLAS & DUC CORPORATION</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mentions Légales Institutionnelles | A&amp;D Business Pro — Atlas &amp; Duc Corporation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
     <style>
-        /* Définition des variables - Thème Ciel-Clair */
-        :root {
-            --adc-navy: #0c4a6e;
-            --adc-gold: #0284c7;
-            --adc-emerald: #059669;
-            --adc-slate: #334155;
-            --adc-light: #f0f9ff;
-            --adc-dark: #075985;
-            --glass-bg: #ffffff;
-            --border-color: #bae6fd;
-            --text-main: #1e293b;
-        }
-
-        /* Anti-débordement global */
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background-color: var(--adc-light); 
-            color: var(--text-main);
-            line-height: 1.7;
-            font-size: 11.5px; /* Taille de police réduite pour un aspect plus premium */
-            margin: 0;
-            padding: 0;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden; /* Empêche tout débordement horizontal */
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --dark: #0b1120;
+            --navy: #0f172a;
+            --hydra: #ea580c;
+            --hydra-light: #f97316;
+            --hydra-soft: #fff7ed;
+            --text-main: #0f172a;
+            --text-dim: #475569;
+            --text-muted: #64748b;
+            --success: #059669;
         }
 
-        .legal-container { 
+        html, body {
+            overflow-x: hidden;
             width: 100%;
-            max-width: 1000px; 
-            margin: 0 auto; 
-            padding: 2.5rem 1.2rem; 
+            scroll-behavior: smooth;
         }
 
-        .header-section { text-align: center; margin-bottom: 3.5rem; }
-        .logo-img { 
-            width: 70px; 
-            height: 70px; 
-            margin: 0 auto 1.2rem auto; 
-            border-radius: 16px; 
-            box-shadow: 0 20px 40px -10px rgba(2, 132, 199, 0.2); 
-            border: 2px solid var(--adc-gold); 
-            display: block;
-        }
-        .main-title { 
-            font-size: 2.2rem; 
-            font-weight: 900; 
-            font-style: italic; 
-            text-transform: uppercase; 
-            letter-spacing: -0.05em; 
-            color: var(--adc-navy); 
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 36px 18px;
+            line-height: 1.75;
+            font-size: 13px;
             margin: 0;
-        }
-        .main-title span { color: var(--adc-gold); }
-        .subtitle { 
-            color: var(--adc-slate); 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            letter-spacing: 0.25em; 
-            font-size: 0.7rem; 
-            margin-top: 0.75rem; 
+            transition: all 0.25s ease;
         }
 
-        .glass-card { 
-            background: var(--glass-bg); 
-            border: 1px solid var(--border-color); 
-            border-radius: 20px; 
-            padding: 2.5rem; 
-            box-shadow: 0 15px 35px -5px rgba(12, 74, 110, 0.08);
+        .action-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 9999;
         }
 
-        section { 
-            margin-bottom: 3rem; 
-        }
-        h2 { 
-            color: var(--adc-navy); 
-            font-weight: 900; 
-            text-transform: uppercase; 
-            font-size: 1.15rem;
-            margin-top: 0;
-            margin-bottom: 1.25rem;
+        .action-btn {
+            background: var(--dark);
+            color: #ffffff;
+            border: 1px solid rgba(234, 88, 12, 0.45);
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(11, 17, 32, 0.14);
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            border-bottom: 2px solid var(--adc-gold);
-            padding-bottom: 0.5rem;
-            width: fit-content;
-            max-width: 100%;
-            page-break-after: avoid;
-        }
-        h2 i { color: var(--adc-gold); }
-        h3 { 
-            font-weight: 800; 
-            color: var(--adc-gold); 
-            font-size: 0.9rem; 
-            margin-top: 1.75rem; 
-            margin-bottom: 0.75rem;
-            text-transform: uppercase; 
-            page-break-after: avoid;
-        }
-        .legal-text { 
-            font-size: 0.9rem; 
-            color: var(--text-main); 
-            text-align: justify; 
-            margin-bottom: 1rem;
+            gap: 8px;
+            letter-spacing: 0.3px;
+            font-family: inherit;
         }
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.25rem;
-            margin: 1.5rem 0;
-            background: var(--adc-light);
-            padding: 1.5rem;
+        .action-btn:hover {
+            background: var(--hydra);
+            border-color: var(--hydra);
+            transform: translateY(-1px);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .legal-box {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--hydra);
+            padding: 52px;
             border-radius: 12px;
-            border: 1px solid var(--border-color);
-            page-break-inside: avoid;
+            box-shadow: 0 14px 48px rgba(15, 23, 42, 0.06);
         }
-        .info-grid div { display: flex; flex-direction: column; gap: 0.25rem; }
-        .label { 
-            font-weight: 800; 
-            color: var(--adc-slate); 
-            text-transform: uppercase; 
-            font-size: 0.65rem; 
-            letter-spacing: 0.08em; 
-        }
-        .value { color: var(--adc-navy); font-weight: 700; font-size: 0.85rem; line-height: 1.4; }
 
-        .bullet-list { list-style-type: none; padding-left: 0; margin-top: 1rem; }
-        .bullet-list li { 
-            position: relative; 
-            padding-left: 1.5rem; 
-            margin-bottom: 0.85rem; 
-            font-size: 0.9rem; 
+        .header-legal {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .kicker {
+            font-family: 'Fira Code', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--hydra);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 10px;
+        }
+
+        .header-legal h1 {
+            color: var(--dark);
+            font-size: 27px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 8px 0 12px 0;
+            font-weight: 900;
+        }
+
+        .header-legal h1 span {
+            color: var(--hydra);
+        }
+
+        .header-subtitle {
+            margin: 0 auto;
+            max-width: 780px;
+            color: var(--text-dim);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 26px;
+            text-align: left;
+        }
+
+        .meta-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+
+        .meta-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+        }
+
+        .meta-val {
+            font-family: 'Fira Code', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-top: 4px;
+        }
+
+        .article {
+            margin-bottom: 30px;
+            background: #ffffff;
+            padding: 26px 28px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--hydra);
+        }
+
+        .art-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .art-num {
+            background: var(--hydra);
+            color: #ffffff;
+            font-family: 'Fira Code', monospace;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            flex-shrink: 0;
+        }
+
+        .art-title {
+            color: var(--dark);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 13.5px;
+            letter-spacing: 0.4px;
+        }
+
+        .art-content {
+            font-size: 13px;
+            color: var(--text-dim);
             text-align: justify;
         }
-        .bullet-list li::before { 
-            content: "\f061"; 
-            font-family: "Font Awesome 6 Free"; 
-            font-weight: 900;
-            position: absolute; 
-            left: 0; 
-            color: var(--adc-gold); 
-            font-size: 0.8rem;
-            top: 2px;
-        }
-        .alert-box { 
-            background: #e0f2fe; 
-            border: 1px solid #bae6fd; 
-            border-left: 4px solid var(--adc-gold); 
-            padding: 1.25rem; 
-            border-radius: 8px; 
-            margin: 1.5rem 0; 
-            font-size: 0.85rem;
-            font-style: italic;
-            page-break-inside: avoid;
-        }
-        .mono { 
-            font-family: 'JetBrains Mono', monospace; 
-            font-size: 0.8rem; 
-            background: #e0f2fe; 
-            padding: 2px 6px; 
-            border-radius: 4px; 
-            color: var(--adc-navy);
-            font-weight: bold;
+
+        .art-content p {
+            margin: 0 0 14px 0;
         }
 
-        hr { border: 0; border-top: 1px solid var(--border-color); margin: 2.5rem 0; }
-        .contact-card {
-            background-color: var(--adc-dark);
-            color: white;
-            padding: 2rem;
-            border-radius: 16px;
-            box-shadow: 0 15px 25px -5px rgba(12, 74, 110, 0.15);
+        .art-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--hydra);
+            font-weight: 700;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 11.5px;
+            background: #f1f5f9;
+            color: var(--dark);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 18px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 640px;
+        }
+
+        .data-table th, .data-table td {
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .data-table th:last-child, .data-table td:last-child {
+            border-right: none;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table th {
+            background: var(--dark);
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            font-size: 10.5px;
+        }
+
+        .data-table tr:hover td {
+            background: var(--hydra-soft);
+        }
+
+        .dictionary-section {
+            margin-top: 48px;
+            padding: 30px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--dark);
+            border-radius: 10px;
+        }
+
+        .dict-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
+            margin-bottom: 20px;
             flex-wrap: wrap;
-            gap: 1.5rem;
-            page-break-inside: avoid;
+            gap: 12px;
         }
-        .contact-title { color: #38bdf8; font-weight: 900; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
-        .contact-info { font-size: 0.8rem; opacity: 0.95; font-weight: 600; display: flex; flex-direction: column; gap: 0.6rem; }
-        .contact-info p { margin: 0; display: flex; align-items: flex-start; gap: 0.5rem; }
-        .contact-info i { color: #38bdf8; margin-top: 3px; }
-        .cert-section { text-align: right; }
-        .cert-text { display: block; font-size: 0.6rem; text-transform: uppercase; opacity: 0.8; margin-bottom: 0.5rem; }
-        .cert-icons { display: flex; gap: 0.75rem; justify-content: flex-end; color: #38bdf8; font-size: 1.2rem; }
 
-        .action-buttons { text-align: center; margin-top: 2.5rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
-        .btn-primary {
-            background: white;
-            border: 2px solid var(--border-color);
-            color: var(--adc-navy);
-            padding: 0.6rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 900;
-            text-transform: uppercase;
-            font-size: 0.7rem;
-            letter-spacing: 0.08em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 15px -3px rgba(12, 74, 110, 0.08);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .btn-primary:hover { background: var(--adc-light); border-color: var(--adc-gold); }
-        .btn-export {
-            background: var(--adc-navy);
-            color: white;
-            border: 2px solid var(--adc-navy);
-        }
-        .btn-export:hover { background: var(--adc-dark); border-color: var(--adc-gold); color: white; }
-        .btn-export.loading { pointer-events: none; opacity: 0.7; }
-        
-        .fixed-btn {
-            position: fixed;
-            background: var(--adc-navy);
-            color: white;
-            border: 2px solid var(--adc-gold);
-            padding: 0.6rem 1rem;
-            border-radius: 50px;
+        .dict-title {
+            color: var(--dark);
+            font-size: 15px;
             font-weight: 800;
-            font-size: 0.7rem;
-            cursor: pointer;
-            z-index: 1000;
-            box-shadow: 0 10px 20px rgba(12, 74, 110, 0.2);
-            transition: transform 0.2s, background 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .fixed-btn:hover { transform: translateY(-2px); background: var(--adc-dark); }
-        #lang-btn { top: 15px; right: 15px; }
-        #dict-btn { bottom: 15px; right: 15px; background: var(--adc-gold); border-color: var(--adc-navy); color: white; }
-        #dict-btn:hover { background: #0369a1; }
-
-        .main-footer { margin-top: 3.5rem; text-align: center; font-style: italic; }
-        .footer-slogan { font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3em; color: var(--adc-slate); margin-bottom: 0.5rem; }
-        .footer-date { font-size: 0.6rem; color: var(--adc-slate); text-transform: uppercase; opacity: 0.7; }
-
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(12, 74, 110, 0.7); backdrop-filter: blur(4px);
-            display: none; justify-content: center; align-items: center; z-index: 2000;
-        }
-        .modal-content {
-            background: white; width: 90%; max-width: 500px;
-            border-radius: 16px; padding: 1.5rem; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.25);
-            max-height: 80vh; display: flex; flex-direction: column;
-            border: 1px solid var(--border-color);
-        }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
-        .modal-title { font-size: 1.15rem; font-weight: 900; color: var(--adc-navy); margin: 0; }
-        .close-modal { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--adc-slate); }
-        .search-input {
-            width: 100%; padding: 0.8rem; border: 2px solid var(--border-color); border-radius: 8px;
-            font-family: inherit; font-size: 0.85rem; margin-bottom: 1.25rem; box-sizing: border-box; outline: none;
-        }
-        .search-input:focus { border-color: var(--adc-gold); }
-        .dict-results { overflow-y: auto; flex-grow: 1; padding-right: 0.5rem; }
-        .dict-term { font-weight: 900; color: var(--adc-gold); margin-bottom: 0.2rem; font-size: 0.9rem; }
-        .dict-def { font-size: 0.85rem; color: var(--text-main); margin-bottom: 1.25rem; line-height: 1.5; }
-
-        @media print { 
-            .no-print, .fixed-btn { display: none !important; } 
-            .glass-card { box-shadow: none; border: none; padding: 0; }
-            body { font-size: 10px; background: white; }
-            .legal-container { padding: 0; max-width: 100%; }
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
-        /* Responsive design additions */
+        .dict-title i {
+            color: var(--hydra);
+            margin-right: 6px;
+        }
+
+        .dict-search {
+            padding: 10px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 6px;
+            width: 100%;
+            max-width: 300px;
+            font-family: inherit;
+            font-size: 12.5px;
+            transition: all 0.2s ease;
+        }
+
+        .dict-search:focus {
+            outline: none;
+            border-color: var(--hydra);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+        }
+
+        .dict-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-height: 440px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .dict-item {
+            background: var(--surface);
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--hydra);
+            border-radius: 6px;
+        }
+
+        .dict-term {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .dict-def {
+            color: var(--text-dim);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.75;
+        }
+
+        .pdf-avoid-break {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .legal-box { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+            .action-buttons { display: none !important; }
+            .dict-list { max-height: none; overflow: visible; }
+        }
+
         @media (max-width: 768px) {
-            .glass-card { padding: 1.5rem; }
-            .main-title { font-size: 1.75rem; }
-            .info-grid { grid-template-columns: 1fr; }
-            .contact-card { flex-direction: column; text-align: left; }
-            .cert-section { text-align: left; }
-            .cert-icons { justify-content: flex-start; }
-            .legal-container { padding: 1.5rem 1rem; }
+            body { padding: 18px 10px; }
+            .legal-box { padding: 24px 18px; margin-top: 56px; }
+            .action-buttons { top: 12px; right: 12px; }
+            .action-btn { padding: 8px 11px; font-size: 11px; }
+            .header-legal h1 { font-size: 20px; }
+            .meta-grid { grid-template-columns: repeat(2, 1fr); }
+            .article { padding: 18px 16px; }
+            .dict-search { max-width: 100%; }
         }
 
-        .en-text { display: none; }
-        .lang-en .fr-text { display: none; }
-        .lang-en .en-text { display: inline-block; }
+        .en { display: none; }
+        span.en { display: none; }
+        body.lang-en .fr { display: none; }
+        body.lang-en .en { display: block; }
+        body.lang-en span.en, body.lang-en i.en { display: inline; }
     </style>
 </head>
 <body>
 
-    <button id="lang-btn" class="fixed-btn no-print" onclick="toggleLanguage()">
-        <i class="fas fa-language"></i> <span id="lang-label">EN / FR</span>
-    </button>
-    <button id="dict-btn" class="fixed-btn no-print" onclick="openDictionary()">
-        <i class="fas fa-book"></i> <span class="fr-text">Lexique Atlas & Duc</span><span class="en-text">Atlas & Duc Glossary</span>
-    </button>
+    <div class="action-buttons" data-html2canvas-ignore="true">
+        <button class="action-btn" id="pdf-btn" onclick="exportPDF()" title="Exporter en PDF">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span class="fr">Exporter PDF</span>
+            <span class="en">Export PDF</span>
+        </button>
+        <button class="action-btn" onclick="toggleLanguage()">
+            <i class="fa-solid fa-globe"></i>
+            <span id="lang-label">FR / EN</span>
+        </button>
+    </div>
 
-    <div class="legal-container" id="pdf-export-content">
-        <div class="header-section">
-            <img src="https://i.imgur.com/M1q5o2c.jpeg" class="logo-img" alt="Atlas & Duc Logo">
-            <h1 class="main-title">
-                <span class="fr-text">Charte Légale <span>&</span> Conformité</span>
-                <span class="en-text">Legal Charter <span>&</span> Compliance</span>
-            </h1>
-            <p class="subtitle">
-                <span class="fr-text">Atlas & Duc Corporation | Écosystème Nexus Core V4.5</span>
-                <span class="en-text">Atlas & Duc Corporation | Nexus Core Ecosystem V4.5</span>
-            </p>
-        </div>
+    <div class="legal-box" id="pdf-content">
+        <div class="header-legal">
+            <div class="kicker">Atlas &amp; Duc Corporation • Récépissé N° PHUE-3539/2025 • Document Institutionnel v6.0</div>
+            <h1 class="fr">Mentions Légales <span>A&amp;D Business Pro</span></h1>
+            <h1 class="en">Legal Notice <span>A&amp;D Business Pro</span></h1>
+            <p class="header-subtitle fr">Charte institutionnelle complète d’identification de l’éditeur, de propriété intellectuelle, de responsabilité applicative et d’encadrement juridique des modules serveur (Firebase RTDB, Trading côté serveur, Cloud Mining &amp; Nexus Vault) — 20 Articles.</p>
+            <p class="header-subtitle en">Comprehensive institutional charter for publisher identification, intellectual property, application liability, and legal governance of server-side modules (Firebase RTDB, Server-side Trading, Cloud Mining &amp; Nexus Vault) — 20 Articles.</p>
 
-        <div class="glass-card">
-            
-            <section>
-                <h2><i class="fas fa-building"></i> 
-                    <span class="fr-text">1. Identification de l'Entité et Cadre Légal</span>
-                    <span class="en-text">1. Entity Identification and Legal Framework</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        Le présent document constitue la charte légale absolue et contraignante régissant l'intégralité des interactions, transactions et opérations algorithmiques effectuées au sein de l'écosystème numérique édité, opéré et maintenu par <strong>ATLAS & DUC CORPORATION</strong>. Cette organisation, dotée d'une personnalité juridique pleine et entière, opère à l'intersection critique de l'innovation technologique décentralisée et du développement industriel multisectoriel. Atlas & Duc Corporation est formellement enregistrée et exerce ses prérogatives depuis son siège social stratégiquement établi à <strong>Koupéla, Province du Kouritenga, 131 Koupéla, Burkina Faso</strong>.
-                    </p>
-                    <p class="legal-text">
-                        Conformément aux exigences de transparence institutionnelle et aux directives internationales de gouvernance d'entreprise, les informations structurelles de la société sont mises à la disposition du public et des autorités de régulation compétentes. L'architecture de l'organisation est conçue pour garantir une traçabilité totale des responsabilités, depuis la prise de décision au niveau du directoire jusqu'à l'exécution automatisée des contrats intelligents sur notre réseau propriétaire. Toute modification de ces statuts fait l'objet d'un processus de validation cryptographique rigoureux.
-                    </p>
+            <div class="meta-grid">
+                <div class="meta-card">
+                    <div class="meta-label fr">Éditeur Officiel</div>
+                    <div class="meta-label en">Official Publisher</div>
+                    <div class="meta-val">Atlas &amp; Duc Corp.</div>
                 </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        This document constitutes the absolute and binding legal charter governing all interactions, transactions, and algorithmic operations performed within the digital ecosystem published, operated, and maintained by <strong>ATLAS & DUC CORPORATION</strong>. This organization operates at the critical intersection of decentralized technological innovation and multisectoral industrial development. Atlas & Duc Corporation is formally registered and exercises its prerogatives from its strategic headquarters established at <strong>Koupéla, Province du Kouritenga, 131 Koupéla, Burkina Faso</strong>.
-                    </p>
-                    <p class="legal-text">
-                        In accordance with institutional transparency requirements and international corporate governance directives, structural company information is made available to the public and competent regulatory authorities. The organization's architecture is designed to ensure total traceability of responsibilities, from board-level decision-making to the automated execution of smart contracts on our proprietary network.
-                    </p>
+                <div class="meta-card">
+                    <div class="meta-label fr">Récépissé</div>
+                    <div class="meta-label en">Registration</div>
+                    <div class="meta-val">PHUE-3539/2025</div>
                 </div>
-                
-                <div class="info-grid">
-                    <div><span class="label"><span class="fr-text">Dénomination</span><span class="en-text">Denomination</span></span><span class="value">ATLAS & DUC CORPORATION</span></div>
-                    <div><span class="label"><span class="fr-text">Président Fondateur</span><span class="en-text">Founding President</span></span><span class="value">Thierry Joël YOUGMA</span></div>
-                    <div><span class="label"><span class="fr-text">Localisation</span><span class="en-text">Location</span></span><span class="value">Koupéla, Province du Kouritenga, 131 Koupéla, Burkina Faso</span></div>
+                <div class="meta-card">
+                    <div class="meta-label fr">Siège Social</div>
+                    <div class="meta-label en">Headquarters</div>
+                    <div class="meta-val">Bobo-Dioulasso S20</div>
                 </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-microchip"></i> 
-                    <span class="fr-text">2. Propriété Intellectuelle et Actifs Numériques</span>
-                    <span class="en-text">2. Intellectual Property and Digital Assets</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        Atlas & Duc Corporation conserve de manière exclusive, irrévocable et inaliénable l'intégralité des droits de propriété intellectuelle, industrielle et commerciale afférents à son écosystème technologique. Cette protection juridique s'étend, sans limitation aucune, au code source originel, aux algorithmes de consensus, aux interfaces graphiques utilisateurs (GUI), ainsi qu'à l'ensemble des modules logiciels interopérables développés en interne. Le concept même de décentralisation tel qu'appliqué dans nos protocoles ne constitue en aucun cas une renonciation à nos droits de créateurs et d'éditeurs initiaux.
-                    </p>
-                    <p class="legal-text">
-                        La structuration de nos actifs numériques repose sur des fondations techniques brevetées ou soumises à des secrets d'affaires strictement défendus :
-                    </p>
-                    <ul class="bullet-list">
-                        <li><strong>Nexus Core Engine :</strong> Une architecture de registre distribué (blockchain) fonctionnant sous un protocole hybride de Proof-of-Authority (PoA), optimisé pour des temps de latence minimaux et une scalabilité industrielle.</li>
-                        <li><strong>AG-COIN (₳) :</strong> Le jeton utilitaire natif exclusif au réseau d'Atlas & Duc Corporation, dont la politique monétaire interne est rigoureusement ancrée sur une parité mathématique inaltérable (1 ₳ = 1 XOF), isolant ainsi nos membres de la volatilité spéculative des marchés externes.</li>
-                        <li><strong>Standard Base58 ID :</strong> Un algorithme d'encodage cryptographique générant des identifiants alphanumériques exempts de caractères visuellement ambigus, minimisant de fait les erreurs humaines lors des transferts peer-to-peer.</li>
-                    </ul>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        Atlas & Duc Corporation exclusively, irrevocably, and inalienably retains all intellectual, industrial, and commercial property rights relating to its technological ecosystem. This legal protection extends without limitation to the original source code, consensus algorithms, graphical user interfaces (GUI), and all interoperable software modules developed internally.
-                    </p>
-                    <ul class="bullet-list">
-                        <li><strong>Nexus Core Engine:</strong> A distributed ledger architecture operating under a hybrid Proof-of-Authority (PoA) protocol, optimized for minimal latency.</li>
-                        <li><strong>AG-COIN (₳):</strong> The exclusive native utility token, firmly anchored on an unalterable mathematical parity (1 ₳ = 1 XOF).</li>
-                        <li><strong>Standard Base58 ID:</strong> A cryptographic encoding algorithm generating unique IDs to minimize human error during transfers.</li>
-                    </ul>
-                </div>
-                <div class="alert-box">
-                    <span class="fr-text">Toute tentative d'ingénierie inverse, de duplication non autorisée, de forking sauvage de notre blockchain ou d'utilisation abusive de nos marques déposées déclenchera des procédures contentieuses immédiates, incluant des demandes de dommages-intérêts compensatoires proportionnels au préjudice économique subi.</span>
-                    <span class="en-text">Any attempt at reverse engineering, unauthorized duplication, unauthorized forking of our blockchain, or misuse of our registered trademarks will trigger immediate litigation procedures.</span>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-university"></i> 
-                    <span class="fr-text">3. Politique Économique, Transactionnelle et Fiscale</span>
-                    <span class="en-text">3. Economic, Transactional and Tax Policy</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        Le modèle économique de l'écosystème Nexus Core est fondamentalement conçu pour favoriser l'inclusion financière, l'échange de valeurs sans friction et le soutien direct à l'économie réelle. À cet effet, <strong>il est statué de manière irrévocable qu'il n'y aura pas de frais pour les transactions</strong> inter-membres réalisées sur le réseau principal. Cette politique de "Zero-Fee Transaction" est subventionnée et maintenue par la viabilité de nos secteurs de production tangibles (agro-industrie, énergie, commerce global) qui injectent continuellement de la liquidité dans nos réserves de stabilisation.
-                    </p>
-                    <h3>3.1. Gestion du Pool de Liquidité (HDI)</h3>
-                    <p class="legal-text">
-                        La parité stricte de l'AG-COIN n'est pas une simple déclaration d'intention algorithmique, mais une réalité financière adossée au fonds de réserve HDI (High Dividend Investment). Ce fonds est régulièrement audité et collatéralisé par des actifs physiques appartenant à Atlas & Duc Corporation. L'organisation s'engage à maintenir un ratio de couverture supérieur ou égal à 1:1 pour chaque AG-COIN émis en circulation, prévenant ainsi tout risque d'insolvabilité systémique ou de bank run virtuel.
-                    </p>
-                    <h3>3.2. Mécanismes d'Incitation et Staking</h3>
-                    <p class="legal-text">
-                        En dépit de l'absence de frais de transactions, le réseau récompense activement les participants contribuant à sa sécurité via un systeme de "Minage Cloud Délégué". Ce processus, entièrement dématérialisé pour l'utilisateur final, s'appuie sur la mise en séquestre volontaire de liquidités (Staking). En immobilisant leurs fonds pour des cycles prédéterminés (par exemple 90, 180 ou 365 jours), les membres sécurisent la capacité de prêt interne de l'organisation et perçoivent en retour un dividende calculé par le contrat intelligent Nucleus, versé de manière déterministe.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        The economic model of the Nexus Core ecosystem is fundamentally designed to promote financial inclusion. To this end, <strong>it is irrevocably established that there will be no fees for transactions</strong> carried out between members on the main network. This "Zero-Fee Transaction" policy is subsidized and maintained by the viability of our tangible production sectors.
-                    </p>
-                    <h3>3.1. Liquidity Pool Management (HDI)</h3>
-                    <p class="legal-text">
-                        The strict parity of the AG-COIN is a financial reality backed by the HDI (High Dividend Investment) reserve fund. The organization is committed to maintaining a coverage ratio greater than or equal to 1:1 for every AG-COIN issued in circulation.
-                    </p>
-                    <h3>3.2. Incentive Mechanisms and Staking</h3>
-                    <p class="legal-text">
-                        Despite the absence of transaction fees, the network actively rewards participants contributing to its security via a "Delegated Cloud Mining" system (Staking). By locking up funds, members secure the organization's internal lending capacity and receive a dividend calculated by the Nucleus smart contract.
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-fingerprint"></i> 
-                    <span class="fr-text">4. Cryptographie, Routage Intou et Sécurité Globale</span>
-                    <span class="en-text">4. Cryptography, Intou Routing and Global Security</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        La protection absolue des données personnelles, financières et comportementales de nos utilisateurs n'est pas considérée comme une option, mais comme la clé de voûte de notre architecture réseau. Pour assurer une communication infaillible et résiliente face aux menaces cybernétiques modernes, <strong>le script principal du système communique systématiquement avec "intou"</strong>. Ce protocole de routage interne crypté agit comme un middleware de haute sécurité, orchestrant les validations de nœuds en fraction de seconde tout en masquant la topologie réelle de nos serveurs centraux aux observateurs extérieurs.
-                    </p>
-                    <p class="legal-text">
-                        L'intégration du protocole "intou" garantit que chaque paquet de données transféré entre l'interface client (Atlas & Duc Pay-Station, Atlas & Duc Wallet) et la blockchain subit un processus de sanitation rigoureux. Les standards de sécurité applicables obligent Atlas & Duc Corporation à implémenter les mesures suivantes :
-                    </p>
-                    <ul class="bullet-list">
-                        <li><strong>Chiffrement Multi-Couches :</strong> Utilisation exclusive du standard <span class="mono">AES-256-GCM</span> combiné à des échanges de clés asymétriques ECDSA (Elliptic Curve Digital Signature Algorithm) pour la signature numérique des transactions.</li>
-                        <li><strong>Anonymisation Structurelle :</strong> Le grand livre distribué (ledger) n'enregistre aucune donnée d'état civil. Les relations financières sont établies de point à point via les identifiants pseudo-anonymes Base58.</li>
-                        <li><strong>Gestion Non-Custodial :</strong> Les clés privées et les phrases mnémoniques de restauration (seed phrases) sont générées et stockées localement sur l'appareil sécurisé du membre. Atlas & Duc Corporation ne possède techniquement aucun moyen de récupérer une clé perdue, transférant ainsi la responsabilité souveraine de la conservation des fonds à l'utilisateur.</li>
-                    </ul>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        The absolute protection of personal and financial data is the keystone of our network architecture. To ensure resilient communication against modern cyber threats, <strong>the main system script systematically communicates with "intou"</strong>. This encrypted internal routing protocol acts as high-security middleware, masking the real topology of our central servers.
-                    </p>
-                    <ul class="bullet-list">
-                        <li><strong>Multi-Layer Encryption:</strong> Exclusive use of the <span class="mono">AES-256-GCM</span> standard combined with ECDSA asymmetric key exchanges.</li>
-                        <li><strong>Structural Anonymization:</strong> The distributed ledger does not record civil status data. Transactions use pseudo-anonymous Base58 identifiers.</li>
-                        <li><strong>Non-Custodial Management:</strong> Private keys and mnemonic seed phrases are generated and stored locally on the member's device.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-user-shield"></i> 
-                    <span class="fr-text">5. Responsabilités et Obligations Contraignantes de l'Utilisateur</span>
-                    <span class="en-text">5. User Responsibilities and Binding Obligations</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        L'accès aux services, infrastructures et applications de l'écosystème Atlas & Duc Nexus Core est un privilège accordé sous réserve du strict respect d'un code de conduite irréprochable. En créant un portefeuille ou en initiant une transaction, l'utilisateur s'engage formellement, sous peine d'exclusion immédiate et de gel temporaire de ses avoirs pour enquête, à ne participer directement ou indirectement à aucune des activités proscrites listées ci-après. Cette liste est non exhaustive et s'adapte à l'évolution des réglementations internationales en matière de criminalité financière.
-                    </p>
-                    <p class="legal-text">
-                        Sont catégoriquement interdites :
-                    </p>
-                    <ul class="bullet-list">
-                        <li><strong>Financement Illicite et Blanchiment :</strong> Toute utilisation du réseau pour occulter l'origine de fonds issus d'activités criminelles, de trafics, ou visant à financer des organisations illégales. Le protocole intègre des algorithmes d'analyse heuristique capables de signaler les flux financiers atypiques.</li>
-                        <li><strong>Atteintes à l'Integrité du Réseau :</strong> Toute tentative de saturation de la bande passante par des attaques par déni de service distribué (DDoS), l'injection de code malveillant, ou l'exploitation de failles zero-day potentielles dans les contrats intelligents.</li>
-                        <li><strong>Ingénierie Sociale et Manipulation :</strong> La création de schémas de Ponzi internes, la diffusion de fausses informations (FUD) visant à déstabiliser la confiance communautaire dans la parité de l'AG-COIN, ou l'usurpation d'identité des cadres d'Atlas & Duc Corporation.</li>
-                    </ul>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        Access to the services and applications of the Atlas & Duc Nexus Core ecosystem is a privilege granted subject to strict compliance with an impeccable code of conduct. By creating a wallet, the user formally agrees not to participate in any proscribed activities, under penalty of immediate exclusion and temporary freezing of assets.
-                    </p>
-                    <ul class="bullet-list">
-                        <li><strong>Illicit Financing and Laundering:</strong> Any use of the network to hide the origin of funds from criminal activities.</li>
-                        <li><strong>Network Integrity Violations:</strong> Any attempt to saturate bandwidth via DDoS attacks, malicious code injection, or vulnerability exploitation.</li>
-                        <li><strong>Social Engineering:</strong> The creation of Ponzi schemes, spreading false information (FUD), or impersonating Atlas & Duc Corporation executives.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-balance-scale"></i> 
-                    <span class="fr-text">6. Droit Applicable, Juridiction et Résolution des Litiges</span>
-                    <span class="en-text">6. Applicable Law, Jurisdiction and Dispute Resolution</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        L'architecture juridique globale encadrant l'existence d'Atlas & Duc Corporation, la distribution de ses jetons numériques, ainsi que les relations contractuelles liant la plateforme à ses utilisateurs, est exclusivement soumise au droit matériel et processuel en vigueur au <strong>Burkina Faso</strong>, complété par les dispositions pertinentes de l'Acte uniforme de l'OHADA (Organisation pour l'Harmonisation en Afrique du Droit des Affaires) relatif au droit commercial général et aux sociétés commerciales.
-                    </p>
-                    <p class="legal-text">
-                        Conscient que la technologie blockchain transcende les frontières physiques, Atlas & Duc Corporation impose une clause d'élection de for stricte. En cas de litige, de controverse ou de réclamation découlant de l'utilisation des services, ou lié à la validité, l'interprétation ou la violation des présentes mentions légales, les parties s'engagent à rechercher prioritairement une résolution amiable via le Comité de Médiation Interne d'Atlas & Duc Corporation. Ce n'est qu'en cas d'échec avéré de cette conciliation préalable, d'une durée minimale de soixante (60) jours, que le différend sera soumis à la compétence exclusive des Tribunaux de Commerce du ressort de Ouagadougou ou de Bobo Dioulasso, nonobstant la pluralité de défendeurs ou les appels en garantie.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        The global legal architecture governing Atlas & Duc Corporation, the distribution of its digital tokens, and the contractual relations linking the platform to its users, is exclusively subject to the substantive and procedural law in force in <strong>Burkina Faso</strong>, supplemented by the relevant provisions of the OHADA Uniform Act.
-                    </p>
-                    <p class="legal-text">
-                        In the event of a dispute, controversy, or claim arising from the use of the services, the parties agree to primarily seek an amicable resolution via the Atlas & Duc Corporation Internal Mediation Committee. Only in the event of failure of this conciliation will the dispute be submitted to the exclusive jurisdiction of the Commercial Courts of Ouagadougou or Bobo Dioulasso.
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-server"></i> 
-                    <span class="fr-text">7. Architecture Réseau et Résilience des Nœuds</span>
-                    <span class="en-text">7. Network Architecture and Node Resilience</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        La robustesse de l'écosystème Nexus Core repose sur une topologie de réseau distribuée méticuleusement orchestrée. Contrairement aux blockchains publiques totalement ouvertes où l'incertitude quant à la validation des blocs peut ralentir l'économie, notre modèle Proof-of-Authority (PoA) s'appuie sur des "Nœuds Mètres" (Master Nodes) physiquement hébergés dans des centres de données hautement sécurisés, répartis sur de multiples zones géographiques pour prévenir tout point de défaillance unique (Single Point of Failure).
-                    </p>
-                    <p class="legal-text">
-                        Chaque nœud de validation doit maintenir un temps de disponibilité (uptime) contractuel de 99.99%. Ils sont équipés de systèmes de basculement redondants (failover), d'alimentations électriques de secours et de connexions fibres multi-opérateurs. Le mécanisme de consensus exige que la majorité absolue (51%+) de ces nœuds cryptographiquement identifiés valide la cohérence temporelle et mathématique d'une transaction avant son inscription définitive et immuable dans le grand livre. Cette infrastructure de niveau institutionnel permet au réseau de traiter des milliers de transactions par seconde (TPS) sans congestion.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        The robustness of the Nexus Core ecosystem relies on a meticulously orchestrated distributed network topology. Our Proof-of-Authority (PoA) model relies on "Master Nodes" physically hosted in highly secure data centers, distributed across multiple geographical zones to prevent any Single Point of Failure.
-                    </p>
-                    <p class="legal-text">
-                        Each validation node must maintain a contractual uptime of 99.99%. The consensus mechanism requires that an absolute majority of these cryptographically identified nodes validate a transaction's mathematical consistency before its final entry into the ledger, allowing thousands of transactions per second (TPS).
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-users-cog"></i> 
-                    <span class="fr-text">8. Mécanismes de Gouvernance Participative</span>
-                    <span class="en-text">8. Participatory Governance Mechanisms</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        Bien que le développement technique soit assuré par le bureau central, Atlas & Duc Corporation s'engage dans une trajectoire de décentralisation progressive de sa gouvernance. Ce processus est facilité par l'implémentation de contrats intelligents spécifiques dédiés au vote décentralisé (DAO - Decentralized Autonomous Organization). Les membres détenant un statut de "Stakeholder" (participants au programme HDI) se voient accorder des droits de vote proportionnels à leur engagement temporel et financier au sein du protocole.
-                    </p>
-                    <p class="legal-text">
-                        Ces droits de vote permettent à la communauté de s'exprimer sur des propositions d'amélioration du système (Atlas & Duc Improvement Proposals - ADIPs), telles que l'ajustement des taux de rendement du minage cloud, la priorisation des prochaines intégrations d'applications tierces, ou la validation des audits financiers trimestriels. Toute modification critique du code source requiert un quorum de participation minimal et une supermajorité algorithmique pour être déployée sur le Mainnet, assurant ainsi que les évolutions technologiques reflètent la volonté collective et les intérêts à long terme de l'organisation.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        Although technical development is handled centrally, Atlas & Duc Corporation is committed to progressive governance decentralization via Decentralized Autonomous Organization (DAO) smart contracts. Members with "Stakeholder" status are granted voting rights proportional to their protocol engagement.
-                    </p>
-                    <p class="legal-text">
-                        These rights allow the community to vote on Atlas & Duc Improvement Proposals (ADIPs), such as yield rate adjustments or prioritizing integrations. Critical source code modifications require a minimum participation quorum and an algorithmic supermajority to be deployed.
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-file-contract"></i> 
-                    <span class="fr-text">9. Politique de Confidentialité et Traitement des Données</span>
-                    <span class="en-text">9. Privacy Policy and Data Processing</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        La conformité à la législation sur la protection des données est une priorité. Bien que la blockchain elle-même ne stocke que des hachages cryptographiques (données offusquées), les interfaces de surface telles que l'Atlas & Duc Pay-Station ou le portail de gestion Web peuvent requérir la collecte de données minimales à des fins fonctionnelles ou de lutte anti-fraude (adresses IP de connexion, métadonnées d'appareils). Atlas & Duc Corporation s'engage à ne collecter que les données strictement nécessaires au maintien du service (principe de minimisation).
-                    </p>
-                    <p class="legal-text">
-                        Les utilisateurs disposent d'un droit inaliénable d'accès, de rectification et d'effacement de leurs données hébergées sur nos serveurs centralisés auxiliaires. Il est toutefois impératif de comprendre que la nature immuable de la blockchain rend techniquement impossible l'altération ou la suppression des historiques de transactions validées sur le réseau Nexus Core. Cette permanence cryptographique est consentie par l'utilisateur lors de l'acceptation de la présente charte et constitue la garantie même de l'intégrité du registre comptable décentralisé.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        Compliance with data protection legislation is a priority. While the blockchain stores only cryptographic hashes, surface interfaces may require minimal data collection for functional or anti-fraud purposes. Atlas & Duc Corporation commits to data minimization principles.
-                    </p>
-                    <p class="legal-text">
-                        Users have an inalienable right to access, rectify, and erase data on our auxiliary servers. However, the immutable nature of the blockchain makes it technically impossible to alter or delete validated transaction histories on the Nexus Core network. This cryptographic permanence is a fundamental feature of the ledger.
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-clipboard-check"></i> 
-                    <span class="fr-text">10. Audits Continus, Transparence et Conformité Fiscale</span>
-                    <span class="en-text">10. Continuous Audits, Transparency and Tax Compliance</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        Pour asseoir la légitimité de l'écosystème d'Atlas & Duc Corporation auprès des institutions financières classiques et des partenaires industriels mondiaux, la plateforme est soumise à un régime d'audits algorithmiques et financiers stricts. Les contrats intelligents régissant la distribution monétaire de l'AG-COIN et les mécanismes de staking du fonds HDI sont périodiquement examinés par des firmes indépendantes de cybersécurité afin de déceler toute vulnérabilité potentielle avant son exploitation en milieu réel.
-                    </p>
-                    <p class="legal-text">
-                        Sur le plan fiscal, bien que le réseau opère dans une sphère décentralisée, Atlas & Duc Corporation encourage activement ses utilisateurs à se conformer aux obligations fiscales de leurs juridictions de résidence respectives concernant les plus-values éventuelles issues du minage ou du staking. Le système est conçu pour générer, à la demande, des relevés de comptes détaillés et des certificats de possession cryptographique facilitant les déclarations patrimoniales légales. L'organisation collabore de plein droit avec les autorités judiciaires sur présentation de mandats officiels conformes au droit international.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        To establish legitimacy, the Atlas & Duc Corporation ecosystem undergoes strict algorithmic and financial audits. Smart contracts are periodically examined by independent cybersecurity firms to detect vulnerabilities.
-                    </p>
-                    <p class="legal-text">
-                        Fiscally, Atlas & Duc Corporation actively encourages users to comply with tax obligations in their respective jurisdictions regarding mining or staking yields. The system can generate detailed account statements to facilitate legal asset declarations. The organization cooperates fully with judicial authorities upon presentation of official warrants.
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-plug"></i> 
-                    <span class="fr-text">11. Intégrations Tierces, API et Interopérabilité</span>
-                    <span class="en-text">11. Third-Party Integrations, APIs and Interoperability</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        L'écosystème Nexus Core n'a pas vocation à fonctionner en vase clos. Au contraire, son architecture est conçue autour d'API (Interfaces de Programmation d'Application) ouvertes et documentées, permettant à des développeurs tiers, des commerçants ou des entreprises partenaires d'intégrer nativement l'AG-COIN comme moyen de paiement au sein de leurs propres infrastructures de vente au détail ou de services en ligne. Cette interopérabilité est le moteur de l'adoption massive de notre standard monétaire.
-                    </p>
-                    <p class="legal-text">
-                        Néanmoins, Atlas & Duc Corporation décline toute responsabilité juridique, financière ou technique quant aux défaillances, piratages ou pratiques frauduleuses survenant sur des plateformes tierces connectées à notre API. Les entreprises intégrant nos modules de paiement doivent signer une convention de partenariat distincte, se soumettre à un audit de sécurité de leurs terminaux, et garantir un support client adéquat. Le label "Atlas & Duc Verified" n'est octroyé qu'à l'issue de ce processus d'habilitation rigoureux.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        The Nexus Core ecosystem is designed around open APIs, allowing third-party developers, merchants, or corporate partners to natively integrate the AG-COIN as a payment method. This interoperability drives the mass adoption of our monetary standard.
-                    </p>
-                    <p class="legal-text">
-                        However, Atlas & Duc Corporation declines all legal, financial, or technical responsibility for failures or fraudulent practices on third-party platforms connected to our API. Companies integrating our payment modules must sign a distinct partnership agreement and pass a security audit to earn the "Atlas & Duc Verified" label.
-                    </p>
-                </div>
-            </section>
-
-            <section>
-                <h2><i class="fas fa-sync-alt"></i> 
-                    <span class="fr-text">12. Évolution, Hard Forks et Force Majeure</span>
-                    <span class="en-text">12. Evolution, Hard Forks and Force Majeure</span>
-                </h2>
-                <div class="fr-text">
-                    <p class="legal-text">
-                        Le domaine de la cryptographie et de la blockchain évoluant à un rythme soutenu, Atlas & Duc Corporation se réserve le droit unilatéral, bien que tempéré par les processus de gouvernance communautaire, de mettre à jour le protocole Nexus Core. En cas de nécessité absolue (correction de faille critique, changement de standard cryptographique), l'organisation peut initier un "Hard Fork" (séparation de la chaîne de blocs). Dans un tel scénario, Atlas & Duc Corporation garantit la migration intégrale des soldes légitimes sur la nouvelle chaîne principale, mais cessera tout support officiel de l'ancienne version obsolète.
-                    </p>
-                    <p class="legal-text">
-                        Par ailleurs, Atlas & Duc Corporation ne saurait être tenue pour responsable d'une interruption temporaire ou prolongée de ses services résultant d'un cas de Force Majeure tel que défini par la jurisprudence applicable. Cela inclut, sans s'y limiter : les catastrophes naturelles majeures détruisant l'infrastructure des centres de données, les pannes généralisées de l'internet mondial, les actes de guerre, les pandémies paralysantes, ou des réglementations étatiques soudaines et coercitives interdisant l'utilisation de la cryptographie sur le territoire d'opération.
-                    </p>
-                </div>
-                <div class="en-text">
-                    <p class="legal-text">
-                        As blockchain technology evolves rapidly, Atlas & Duc Corporation reserves the right to update the Nexus Core protocol. In cases of absolute necessity, the organization may initiate a "Hard Fork". Atlas & Duc Corporation guarantees the full migration of legitimate balances to the new main chain but will cease support for the obsolete version.
-                    </p>
-                    <p class="legal-text">
-                        Furthermore, Atlas & Duc Corporation cannot be held responsible for temporary or prolonged service interruptions resulting from Force Majeure events, including major natural disasters destroying data center infrastructure, global internet outages, acts of war, or sudden coercive state regulations prohibiting cryptography.
-                    </p>
-                </div>
-            </section>
-
-            <hr>
-
-            <div class="contact-card no-print">
-                <div style="flex: 1; min-width: 200px;">
-                    <h4 class="contact-title">
-                        <span class="fr-text">Bureau d'Exécution Stratégique Atlas & Duc</span>
-                        <span class="en-text">Atlas & Duc Strategic Execution Office</span>
-                    </h4>
-                    <div class="contact-info">
-                        <p><i class="fas fa-envelope"></i> Thierryjoel.yougma@hotmail.com</p>
-                        <p><i class="fas fa-phone-alt"></i> +226 76 20 38 48 / +226 70 87 37 73 / +226 78 37 08 03</p>
-                        <p><i class="fas fa-map-marker-alt"></i> Koupéla, Province du Kouritenga, 131 Koupéla, Burkina Faso</p>
-                    </div>
-                </div>
-                <div class="cert-section">
-                    <span class="cert-text">
-                        <span class="fr-text">Certifié par Nucleus Core Build 4.5</span>
-                        <span class="en-text">Certified by Nucleus Core Build 4.5</span>
-                    </span>
-                    <div class="cert-icons">
-                        <i class="fas fa-qrcode"></i>
-                        <i class="fas fa-shield-alt"></i>
-                        <i class="fas fa-check-circle"></i>
-                    </div>
+                <div class="meta-card">
+                    <div class="meta-label fr">Juridiction</div>
+                    <div class="meta-label en">Jurisdiction</div>
+                    <div class="meta-val">Burkina Faso • OHADA</div>
                 </div>
             </div>
         </div>
 
-        <div class="action-buttons no-print">
-            <button onclick="exportToPDF()" class="btn-primary btn-export" id="btn-export-pdf">
-                <i class="fas fa-file-pdf"></i> 
-                <span class="fr-text">Télécharger en PDF (Nexus Bridge)</span>
-                <span class="en-text">Download PDF (Nexus Bridge)</span>
-            </button>
-            <button onclick="window.print()" class="btn-primary">
-                <i class="fas fa-print"></i> 
-                <span class="fr-text">Imprimer</span>
-                <span class="en-text">Print</span>
-            </button>
+        <!-- ARTICLE 01 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">01</span>
+                <span class="art-title fr">Identification Légale de l’Éditeur</span>
+                <span class="art-title en">Legal Identification of the Publisher</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’application mobile <strong>A&amp;D Business Pro</strong> ainsi que l’ensemble des interfaces web, API et services numériques qui y sont rattachés sont édités, exploités et maintenus par <strong>Atlas &amp; Duc Corporation</strong>, société régulièrement déclarée sous le <strong>Récépissé N° PHUE-3539/2025</strong> délivré le 11 juillet 2025 au Burkina Faso. Le siège social de l’entité est établi à <strong>Bobo-Dioulasso, Secteur 20</strong>, avec adresse postale administrative fixée au <strong>BP 131 Koupéla, Province du Kouritenga, Burkina Faso</strong>.</p>
+                <p>La direction de la publication et la représentation légale de l’organisation sont assurées par son Président Fondateur et Directeur Général, Monsieur <strong>Yougma Thierry Joël</strong>. Toute correspondance institutionnelle, notification légale ou demande officielle peut être adressée par voie électronique à l’adresse : <span class="highlight">administration@agi-nexus-core.click</span>.</p>
+            </div>
+            <div class="art-content en">
+                <p>The <strong>A&amp;D Business Pro</strong> mobile application, along with all connected web interfaces, APIs, and digital services, is published, operated, and maintained by <strong>Atlas &amp; Duc Corporation</strong>, legally registered under <strong>Receipt N° PHUE-3539/2025</strong> issued on July 11, 2025 in Burkina Faso. Corporate headquarters are established in <strong>Bobo-Dioulasso, Sector 20</strong>, with administrative postal address at <strong>BP 131 Koupéla, Kouritenga Province, Burkina Faso</strong>.</p>
+                <p>Publication oversight and legal representation are exercised by President Founder and CEO Mr. <strong>Yougma Thierry Joël</strong>. All institutional correspondence, legal notices, or official inquiries may be directed electronically to: <span class="highlight">administration@agi-nexus-core.click</span>.</p>
+            </div>
         </div>
 
-        <footer class="main-footer">
-            <p class="footer-slogan">
-                <span class="fr-text">Souveraineté Numérique - Progrès - Solidarité</span>
-                <span class="en-text">Digital Sovereignty - Progress - Solidarity</span>
-            </p>
-            <p class="footer-date">
-                <span class="fr-text">Document officiellement mis à jour le 31 Mai 2026</span>
-                <span class="en-text">Document officially updated on May 31, 2026</span>
-            </p>
+        <!-- ARTICLE 02 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">02</span>
+                <span class="art-title fr">Fiche Signalétique Institutionnelle</span>
+                <span class="art-title en">Institutional Corporate Profile</span>
+            </div>
+            <div class="art-content fr">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Paramètre Légal</th>
+                                <th>Information Officielle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="highlight">Dénomination Sociale</td><td><strong>Atlas &amp; Duc Corporation</strong></td></tr>
+                            <tr><td class="highlight">Déclaration d’Existence</td><td>Récépissé N° <code>PHUE-3539/2025</code> du 11 juillet 2025</td></tr>
+                            <tr><td class="highlight">Directeur de Publication</td><td>Yougma Thierry Joël (Président Fondateur &amp; Directeur Général)</td></tr>
+                            <tr><td class="highlight">Siège Social</td><td>Bobo-Dioulasso, Secteur 20, Burkina Faso</td></tr>
+                            <tr><td class="highlight">Adresse Postale</td><td>BP 131 Koupéla, Province du Kouritenga, Burkina Faso</td></tr>
+                            <tr><td class="highlight">Contact Institutionnel</td><td><span class="highlight">administration@agi-nexus-core.click</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="art-content en">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Legal Field</th>
+                                <th>Official Information</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="highlight">Corporate Name</td><td><strong>Atlas &amp; Duc Corporation</strong></td></tr>
+                            <tr><td class="highlight">Registration</td><td>Receipt N° <code>PHUE-3539/2025</code> dated July 11, 2025</td></tr>
+                            <tr><td class="highlight">Publication Director</td><td>Yougma Thierry Joël (President Founder &amp; CEO)</td></tr>
+                            <tr><td class="highlight">Headquarters</td><td>Bobo-Dioulasso, Sector 20, Burkina Faso</td></tr>
+                            <tr><td class="highlight">Postal Address</td><td>BP 131 Koupéla, Kouritenga Province, Burkina Faso</td></tr>
+                            <tr><td class="highlight">Institutional Contact</td><td><span class="highlight">administration@agi-nexus-core.click</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ARTICLE 03 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">03</span>
+                <span class="art-title fr">Objet du Service et Périmètre d’A&amp;D Business Pro</span>
+                <span class="art-title en">Purpose of the Service and Scope of A&amp;D Business Pro</span>
+            </div>
+            <div class="art-content fr">
+                <p><strong>A&amp;D Business Pro</strong> est une plateforme applicative de pilotage opérationnel et de gestion de compte synchronisée en temps réel via <strong>Firebase Realtime Database</strong>. Elle regroupe des tableaux de bord de suivi des soldes applicatifs, un module de <strong>trading géré côté serveur</strong>, un espace de supervision de <strong>cloud mining</strong> et un coffre-fort applicatif interne nommé <strong>Nexus Vault</strong>.</p>
+                <p>L’accès à l’application est régi par les présentes Mentions Légales, la Politique de Confidentialité Institutionnelle v6.0 ainsi que les Conditions Générales d’Utilisation en vigueur.</p>
+            </div>
+            <div class="art-content en">
+                <p><strong>A&amp;D Business Pro</strong> is an operational and account-management application synchronized in real time via <strong>Firebase Realtime Database</strong>. It brings together real-time balance dashboards, a <strong>server-side trading</strong> module, a <strong>cloud mining</strong> monitoring workspace, and an internal in-app vault named <strong>Nexus Vault</strong>.</p>
+                <p>Access to the application is governed by this Legal Notice, the Institutional Privacy Policy v6.0, and the applicable Terms of Use.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 04 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">04</span>
+                <span class="art-title fr">Séparation Juridique et Technique avec Nexus Wallet</span>
+                <span class="art-title en">Legal and Technical Separation from Nexus Wallet</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation établit une distinction formelle entre <strong>A&amp;D Business Pro</strong> et <strong>Nexus Wallet</strong>. Alors que <em>Nexus Wallet</em> constitue un portefeuille non dépositaire autonome directement connecté à la blockchain Layer-1 propriétaire Nexus Core, <strong>A&amp;D Business Pro</strong> fonctionne exclusivement sur sa couche serveur et base de données temps réel dédiée (Firebase Realtime Database).</p>
+                <p>Les soldes applicatifs, ordres de trading côté serveur et réserves Nexus Vault gérés dans A&amp;D Business Pro ne constituent pas un stockage de clés privées Layer-1 et obéissent aux règles opérationnelles propres à la couche serveur.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation establishes a formal distinction between <strong>A&amp;D Business Pro</strong> and <strong>Nexus Wallet</strong>. While <em>Nexus Wallet</em> is a standalone non-custodial wallet directly connected to the proprietary Nexus Core Layer-1 blockchain, <strong>A&amp;D Business Pro</strong> operates strictly on its dedicated server and real-time database layer (Firebase Realtime Database).</p>
+                <p>Application balances, server-side trading orders, and Nexus Vault reserves managed inside A&amp;D Business Pro do not constitute Layer-1 private key custody and follow rules specific to the server layer.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 05 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">05</span>
+                <span class="art-title fr">Hébergement, Infrastructure Cloud et Sous-Traitance Technique</span>
+                <span class="art-title en">Hosting, Cloud Infrastructure, and Technical Vendors</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’infrastructure de synchronisation temps réel, d’authentification par identifiant unique (<code>UID</code>) et de notifications optionnelles d’<strong>A&amp;D Business Pro</strong> s’appuie sur les services <strong>Google Firebase</strong> (Firebase Realtime Database et Firebase Cloud Messaging), complétés par les serveurs applicatifs sécurisés opérés par Atlas &amp; Duc Corporation.</p>
+                <p>Les échanges entre le terminal mobile Android, nos API serveur et Firebase sont systématiquement chiffrés en transit via <strong>HTTPS / TLS</strong>.</p>
+            </div>
+            <div class="art-content en">
+                <p>The real-time synchronization, unique-identifier (<code>UID</code>) authentication, and optional notification infrastructure of <strong>A&amp;D Business Pro</strong> rely on <strong>Google Firebase</strong> services (Firebase Realtime Database and Firebase Cloud Messaging), complemented by secure application servers operated by Atlas &amp; Duc Corporation.</p>
+                <p>Traffic between the Android mobile device, our server APIs, and Firebase is encrypted in transit using <strong>HTTPS / TLS</strong>.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 06 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">06</span>
+                <span class="art-title fr">Propriété Intellectuelle et Droits d’Auteur</span>
+                <span class="art-title en">Intellectual Property and Copyright</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’ensemble des éléments composant <strong>A&amp;D Business Pro</strong> — notamment le code source, les architectures logicielles, les bases de données, les interfaces graphiques, les logos, les marques <em>Atlas &amp; Duc Corporation</em>, <em>A&amp;D Business Pro</em>, <em>Nexus Vault</em>, ainsi que les textes et documents institutionnels — est la propriété exclusive d’Atlas &amp; Duc Corporation.</p>
+                <p>Toute reproduction, représentation, modification, rétro-ingénierie, décompilation ou exploitation non autorisée, totale ou partielle, constitue une contrefaçon passible de poursuites civiles et pénales conformément aux lois applicables et aux accords internationaux de propriété intellectuelle.</p>
+            </div>
+            <div class="art-content en">
+                <p>All components of <strong>A&amp;D Business Pro</strong> — including source code, software architectures, databases, graphical interfaces, logos, the trademarks <em>Atlas &amp; Duc Corporation</em>, <em>A&amp;D Business Pro</em>, <em>Nexus Vault</em>, and institutional texts — remain the exclusive property of Atlas &amp; Duc Corporation.</p>
+                <p>Any unauthorized reproduction, modification, reverse engineering, decompilation, or exploitation, in whole or in part, constitutes infringement subject to civil and criminal remedies under applicable law.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 07 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">07</span>
+                <span class="art-title fr">Licence d’Utilisation Limitée</span>
+                <span class="art-title en">Limited License of Use</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation concède à l’utilisateur un droit personnel, non exclusif, non transférable et révocable d’installer et d’utiliser <strong>A&amp;D Business Pro</strong> sur un appareil Android compatible, exclusivement à des fins licites et conformes à l’objet du service.</p>
+                <p>Cette licence ne confère aucun droit de propriété sur l’application ni le droit de louer, revendre, sous-licencier ou redistribuer tout ou partie de la plateforme.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation grants users a personal, non-exclusive, non-transferable, and revocable license to install and use <strong>A&amp;D Business Pro</strong> on a compatible Android device strictly for lawful purposes aligned with the service.</p>
+                <p>This license transfers no ownership rights and grants no right to rent, resell, sublicense, or redistribute any portion of the platform.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 08 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">08</span>
+                <span class="art-title fr">Conditions d’Accès et Onboarding Sans KYC Bloquant</span>
+                <span class="art-title en">Access Conditions and Onboarding Without Blocking KYC</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’accès standard à <strong>A&amp;D Business Pro</strong> repose sur un parcours d’<strong>onboarding allégé sans KYC bloquant au démarrage</strong>. Aucun document d’identité n’est exigé pour ouvrir un tableau de bord standard. Des vérifications proportionnées peuvent toutefois être demandées en cas de suspicion de fraude, de litige contesté ou d’obligation légale impérative.</p>
+                <p>Les services sont réservés aux personnes majeures (18 ans révolus) ou aux représentants légaux dûment habilités.</p>
+            </div>
+            <div class="art-content en">
+                <p>Standard access to <strong>A&amp;D Business Pro</strong> uses a <strong>streamlined onboarding flow without blocking KYC at launch</strong>. No ID document is required to open a standard dashboard. Proportionate checks may still be requested upon suspected fraud, contested disputes, or mandatory legal obligations.</p>
+                <p>The service is restricted to adults (aged 18 and older) or duly authorized legal representatives.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 09 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">09</span>
+                <span class="art-title fr">Responsabilité Liée au Trading Côté Serveur</span>
+                <span class="art-title en">Liability Regarding Server-Side Trading</span>
+            </div>
+            <div class="art-content fr">
+                <p>Le module de <strong>trading géré côté serveur</strong> d’A&amp;D Business Pro exécute et journalise les instructions transmises par l’utilisateur sur l’infrastructure serveur d’Atlas &amp; Duc Corporation. Toute opération effectuée à partir d’une session authentifiée est réputée émaner du titulaire du compte.</p>
+                <p>Les informations affichées dans l’application ne constituent ni un conseil en investissement personnalisé ni une incitation financière. L’utilisateur assume la pleine responsabilité de ses décisions opérationnelles.</p>
+            </div>
+            <div class="art-content en">
+                <p>The <strong>server-side trading</strong> module in A&amp;D Business Pro executes and logs instructions submitted by users on Atlas &amp; Duc Corporation’s server infrastructure. Every action originating from an authenticated session is presumed to be authorized by the account holder.</p>
+                <p>Information shown inside the app does not constitute personalized investment advice or financial solicitation. Users bear full responsibility for their operational decisions.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 10 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">10</span>
+                <span class="art-title fr">Encadrement du Module Cloud Mining</span>
+                <span class="art-title en">Cloud Mining Module Framework</span>
+            </div>
+            <div class="art-content fr">
+                <p>Le module <strong>Cloud Mining</strong> permet uniquement le suivi des cycles et métriques calculées côté serveur. Aucune opération de minage intensif n’est exécutée sur le processeur du smartphone de l’utilisateur.</p>
+                <p>Atlas &amp; Duc Corporation se réserve le droit d’ajuster les paramètres techniques de présentation ou de maintenance du module afin de préserver la stabilité globale du système.</p>
+            </div>
+            <div class="art-content en">
+                <p>The <strong>Cloud Mining</strong> module strictly provides visibility into server-computed cycles and metrics. No intensive mining workload runs on the user’s smartphone CPU.</p>
+                <p>Atlas &amp; Duc Corporation reserves the right to adjust technical display or maintenance parameters to preserve overall system stability.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 11 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">11</span>
+                <span class="art-title fr">Gouvernance de Nexus Vault</span>
+                <span class="art-title en">Nexus Vault Governance</span>
+            </div>
+            <div class="art-content fr">
+                <p><strong>Nexus Vault</strong> est un espace de coffre-fort applicatif interne géré côté serveur permettant d’organiser et de tracer les réserves liées au compte utilisateur. Chaque mouvement est horodaté et soumis aux règles d’accès associées à l’<code>UID</code> du titulaire.</p>
+            </div>
+            <div class="art-content en">
+                <p><strong>Nexus Vault</strong> is an internal server-managed vault workspace used to organize and log reserves tied to the user’s account. Every movement is timestamped and governed by access rules linked to the holder’s <code>UID</code>.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 12 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">12</span>
+                <span class="art-title fr">Obligations de l’Utilisateur et Usages Interdits</span>
+                <span class="art-title en">User Obligations and Prohibited Uses</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’utilisateur s’engage à ne pas détourner <strong>A&amp;D Business Pro</strong> à des fins illicites, frauduleuses ou nuisibles. Sont formellement prohibés : toute tentative d’intrusion, d’attaque par déni de service (DDoS), d’exploitation de faille logicielle, de usurpation d’identité, de manipulation d’API ou d’utilisation à des fins de blanchiment de capitaux.</p>
+                <p>Tout manquement grave autorise Atlas &amp; Duc Corporation à suspendre ou clôturer le compte concerné sans préjudice d’éventuelles poursuites judiciaires.</p>
+            </div>
+            <div class="art-content en">
+                <p>Users agree not to misuse <strong>A&amp;D Business Pro</strong> for unlawful, fraudulent, or harmful purposes. Intrusion attempts, denial-of-service (DDoS) attacks, vulnerability exploitation, impersonation, API tampering, and money-laundering activities are strictly prohibited.</p>
+                <p>Serious violations authorize Atlas &amp; Duc Corporation to suspend or terminate the account without prejudice to legal action.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 13 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">13</span>
+                <span class="art-title fr">Sécurité des Identifiants et du Terminal Mobile</span>
+                <span class="art-title en">Credential and Mobile Device Security</span>
+            </div>
+            <div class="art-content fr">
+                <p>L’utilisateur demeure seul responsable de la sécurité physique et logicielle de son terminal Android, de la confidentialité de ses identifiants de connexion et de toute activité réalisée via sa session ouverte. En cas de perte, de vol ou de soupçon d’accès non autorisé, l’utilisateur doit immédiatement contacter <span class="highlight">administration@agi-nexus-core.click</span>.</p>
+            </div>
+            <div class="art-content en">
+                <p>Users remain solely responsible for the physical and software security of their Android device, the confidentiality of their login credentials, and any activity performed through their open session. In the event of loss, theft, or suspected unauthorized access, users must immediately contact <span class="highlight">administration@agi-nexus-core.click</span>.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 14 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">14</span>
+                <span class="art-title fr">Disponibilité, Maintenance et Continuité de Service</span>
+                <span class="art-title en">Availability, Maintenance, and Service Continuity</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation déploie des efforts raisonnables pour maintenir <strong>A&amp;D Business Pro</strong> accessible de façon continue. Des interruptions temporaires peuvent néanmoins survenir pour maintenance technique, mise à jour de sécurité ou évolution de Firebase et des réseaux télécoms sans ouvrir droit à indemnisation.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation makes reasonable efforts to keep <strong>A&amp;D Business Pro</strong> continuously available. Temporary interruptions may occur for technical maintenance, security updates, or Firebase/network changes without giving rise to compensation.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 15 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">15</span>
+                <span class="art-title fr">Limitation Générale de Responsabilité</span>
+                <span class="art-title en">General Limitation of Liability</span>
+            </div>
+            <div class="art-content fr">
+                <p>Dans les limites autorisées par la loi applicable, Atlas &amp; Duc Corporation ne saurait être tenue responsable des dommages indirects, pertes de profits, pertes d’exploitation ou dysfonctionnements résultant d’une mauvaise utilisation de l’application, d’une compromission du terminal de l’utilisateur ou d’une panne externe indépendante de son contrôle.</p>
+            </div>
+            <div class="art-content en">
+                <p>To the maximum extent permitted by applicable law, Atlas &amp; Duc Corporation shall not be liable for indirect damages, loss of profits, business interruption, or malfunctions caused by improper app use, compromised user devices, or external outages beyond its control.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 16 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">16</span>
+                <span class="art-title fr">Protection des Données Personnelles et Renvoi</span>
+                <span class="art-title en">Personal Data Protection and Cross-Reference</span>
+            </div>
+            <div class="art-content fr">
+                <p>Le traitement des données personnelles dans le cadre d’<strong>A&amp;D Business Pro</strong> est régi de manière exhaustive par la <strong>Politique de Confidentialité Institutionnelle v6.0</strong>, conforme à la <strong>Loi N° 001-2021/AN</strong> du Burkina Faso et placée sous le contrôle de la <strong>Commission de l’Informatique et des Libertés (CIL)</strong>.</p>
+            </div>
+            <div class="art-content en">
+                <p>Personal data processing within <strong>A&amp;D Business Pro</strong> is exhaustively governed by the <strong>Institutional Privacy Policy v6.0</strong>, compliant with Burkina Faso <strong>Law N° 001-2021/AN</strong> under the oversight of the <strong>Commission de l’Informatique et des Libertés (CIL)</strong>.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 17 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">17</span>
+                <span class="art-title fr">Conformité Fiscale et Obligations Déclaratives</span>
+                <span class="art-title en">Tax Compliance and Reporting Obligations</span>
+            </div>
+            <div class="art-content fr">
+                <p>Chaque utilisateur demeure seul responsable de l’appréciation et de l’exécution de ses obligations fiscales et déclaratives dans son pays de résidence au regard des opérations réalisées via <strong>A&amp;D Business Pro</strong>.</p>
+            </div>
+            <div class="art-content en">
+                <p>Each user remains solely responsible for assessing and fulfilling their tax and reporting obligations in their jurisdiction of residence regarding operations carried out through <strong>A&amp;D Business Pro</strong>.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 18 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">18</span>
+                <span class="art-title fr">Force Majeure</span>
+                <span class="art-title en">Force Majeure</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation ne peut être tenue responsable de l’inexécution ou du retard d’exécution de ses obligations résultant d’un événement de force majeure : catastrophes naturelles, pannes généralisées d’Internet ou d’énergie, actes de guerre, troubles civils, cyberattaques d’ampleur exceptionnelle ou décisions réglementaires impératives.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation shall not be held liable for non-performance or delay caused by force majeure events: natural disasters, widespread internet or power outages, acts of war, civil unrest, extraordinary cyberattacks, or binding regulatory orders.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 19 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">19</span>
+                <span class="art-title fr">Mises à Jour et Divisibilité des Clauses</span>
+                <span class="art-title en">Updates and Severability</span>
+            </div>
+            <div class="art-content fr">
+                <p>Atlas &amp; Duc Corporation peut modifier les présentes Mentions Légales à tout moment pour accompagner l’évolution technique ou réglementaire d’<strong>A&amp;D Business Pro</strong>. Si une stipulation venait à être déclarée nulle par une juridiction compétente, les autres dispositions demeureraient pleinement en vigueur.</p>
+            </div>
+            <div class="art-content en">
+                <p>Atlas &amp; Duc Corporation may amend this Legal Notice at any time to reflect technical or regulatory evolutions in <strong>A&amp;D Business Pro</strong>. If any provision is held invalid by a competent court, all remaining clauses remain in full force and effect.</p>
+            </div>
+        </div>
+
+        <!-- ARTICLE 20 -->
+        <div class="article pdf-avoid-break">
+            <div class="art-header">
+                <span class="art-num">20</span>
+                <span class="art-title fr">Droit Applicable, Langue de Référence et Juridiction</span>
+                <span class="art-title en">Governing Law, Prevailing Language, and Jurisdiction</span>
+            </div>
+            <div class="art-content fr">
+                <p>Les présentes Mentions Légales sont régies par le droit en vigueur au <strong>Burkina Faso</strong> et les dispositions pertinentes des Actes uniformes de l’<strong>OHADA</strong>. En cas de divergence entre la version française et la traduction anglaise, le texte français prévaut exclusivement.</p>
+                <p>Tout litige relatif à l’interprétation ou à l’exécution du présent document sera soumis en priorité à une tentative de résolution amiable auprès de <span class="highlight">administration@agi-nexus-core.click</span> avant d’être porté devant les juridictions compétentes du Burkina Faso.</p>
+            </div>
+            <div class="art-content en">
+                <p>This Legal Notice is governed by the laws of <strong>Burkina Faso</strong> and relevant provisions of the <strong>OHADA</strong> Uniform Acts. In the event of any discrepancy between the French and English versions, the French text exclusively prevails.</p>
+                <p>Any dispute regarding the interpretation or enforcement of this document shall first be submitted for amicable resolution via <span class="highlight">administration@agi-nexus-core.click</span> before being brought before the competent courts of Burkina Faso.</p>
+            </div>
+        </div>
+
+        <!-- GLOSSAIRE -->
+        <div class="dictionary-section pdf-avoid-break">
+            <div class="dict-header">
+                <div class="dict-title fr"><i class="fa-solid fa-book-open"></i> Glossaire Juridique &amp; Technique</div>
+                <div class="dict-title en"><i class="fa-solid fa-book-open"></i> Legal &amp; Technical Glossary</div>
+                <input type="text" id="dict-search" class="dict-search fr" placeholder="Rechercher un terme..." onkeyup="filterDictionary()">
+                <input type="text" id="dict-search-en" class="dict-search en" placeholder="Search for a term..." onkeyup="filterDictionaryEn()">
+            </div>
+            <div class="dict-list" id="dict-list"></div>
+        </div>
+
+        <footer class="pdf-avoid-break">
+            <span class="fr">© 2026 <strong>Atlas &amp; Duc Corporation</strong> (Récépissé N° PHUE-3539/2025) — Bobo-Dioulasso &amp; Koupéla, Burkina Faso.<br>A&amp;D Business Pro • Mentions Légales Institutionnelles v6.0 • Contact : administration@agi-nexus-core.click</span>
+            <span class="en">© 2026 <strong>Atlas &amp; Duc Corporation</strong> (Receipt N° PHUE-3539/2025) — Bobo-Dioulasso &amp; Koupéla, Burkina Faso.<br>A&amp;D Business Pro • Institutional Legal Notice v6.0 • Contact: administration@agi-nexus-core.click</span>
         </footer>
     </div>
 
-    <div id="dictModal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">
-                    <i class="fas fa-book-open"></i> 
-                    <span class="fr-text">Lexique Atlas & Duc Nexus</span>
-                    <span class="en-text">Atlas & Duc Nexus Glossary</span>
-                </h3>
-                <button class="close-modal" onclick="closeDictionary()"><i class="fas fa-times"></i></button>
-            </div>
-            <input type="text" id="dictSearch" class="search-input" placeholder="Rechercher un terme technique..." onkeyup="filterDict()">
-            <div class="dict-results" id="dictResults">
-            </div>
-        </div>
-    </div>
-
     <script>
-        // --- 1. GESTION DU CHANGEMENT DE LANGUE ---
+        'use strict';
+
         let currentLang = 'fr';
+
         function toggleLanguage() {
-            const root = document.getElementById('html-root');
-            const langBtnText = document.getElementById('lang-label');
-            
-            if (currentLang === 'fr') {
-                currentLang = 'en';
-                root.classList.add('lang-en');
-                root.setAttribute('lang', 'en');
-                langBtnText.innerText = 'FR / EN';
-                document.getElementById('dictSearch').placeholder = "Search technical term...";
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            if (currentLang === 'en') {
+                document.body.classList.add('lang-en');
+                document.getElementById('lang-label').innerText = 'EN / FR';
+                document.documentElement.lang = 'en';
             } else {
-                currentLang = 'fr';
-                root.classList.remove('lang-en');
-                root.setAttribute('lang', 'fr');
-                langBtnText.innerText = 'EN / FR';
-                document.getElementById('dictSearch').placeholder = "Rechercher un terme technique...";
+                document.body.classList.remove('lang-en');
+                document.getElementById('lang-label').innerText = 'FR / EN';
+                document.documentElement.lang = 'fr';
             }
             renderDictionary();
         }
 
-        // --- 2. GESTION DU DICTIONNAIRE / LEXIQUE ---
-        const dictionaryData = [
-            { term: "AG-COIN (₳)", def_fr: "Jeton utilitaire et monnaie numérique native de l'écosystème d'Atlas & Duc Corporation, dont la valeur est mathématiquement adossée au Franc CFA (1 ₳ = 1 XOF) pour éviter la volatilité.", def_en: "Utility token and native digital currency of the Atlas & Duc Corporation ecosystem, its value is mathematically pegged to the CFA Franc (1 ₳ = 1 XOF) to prevent volatility." },
-            { term: "AES-256-GCM", def_fr: "Standard de chiffrement avancé (Advanced Encryption Standard) utilisant une clé de 256 bits, reconnu par les institutions gouvernementales mondiales pour sa sécurité impénétrable.", def_en: "Advanced Encryption Standard using a 256-bit key, recognized by global government institutions for its impenetrable security." },
-            { term: "Base58 ID", def_fr: "Format d'encodage utilisé pour générer les adresses de portefeuille d'Atlas & Duc. Il exclut les caractères ambigus (comme 0, O, I, l) pour éviter les erreurs humaines de frappe.", def_en: "Encoding format used to generate Atlas & Duc wallet addresses. It excludes ambiguous characters (like 0, O, I, l) to prevent human typing errors." },
-            { term: "DAO", def_fr: "Organisation Autonome Décentralisée (Decentralized Autonomous Organization). Système de gouvernance où les décisions sont prises par la communauté via des votes sur la blockchain.", def_en: "Decentralized Autonomous Organization. Governance system where decisions are made by the community via blockchain voting." },
-            { term: "HDI (High Dividend Investment)", def_fr: "Fonds de réserve stratégique d'Atlas & Duc Corporation adossé à des secteurs réels. Il garantit la parité de l'AG-COIN et génère les rendements pour le système de Staking.", def_en: "Atlas & Duc Corporation strategic reserve fund backed by real sectors. It guarantees AG-COIN parity and generates returns for the Staking system." },
-            { term: "Intou", def_fr: "Protocole de routage cryptographique interne hautement sécurisé utilisé par le script principal pour masquer la topologie du réseau et orchestrer la validation des blocs sans latence.", def_en: "Highly secure internal cryptographic routing protocol used by the main script to mask network topology and orchestrate block validation without latency." },
-            { term: "Nexus Core Engine", def_fr: "L'architecture blockchain propriétaire d'Atlas & Duc Corporation. C'est le moteur technologique de base qui valide, enregistre et sécurise l'ensemble des transactions du réseau.", def_en: "Atlas & Duc Corporation's proprietary blockchain architecture. The core technological engine that validates, records, and secures all network transactions." },
-            { term: "Proof-of-Authority (PoA)", def_fr: "Algorithme de consensus écologique et rapide où les transactions sont validées par des nœuds maîtres approuvés et formellement identifiés par l'organisation, plutôt que par calcul intensif (minage).", def_en: "Eco-friendly and fast consensus algorithm where transactions are validated by approved master nodes formally identified by the organization, rather than by intensive computing (mining)." },
-            { term: "Staking", def_fr: "Action d'immobiliser ses AG-COINs dans un contrat intelligent pour une durée déterminée afin de sécuriser le réseau, en échange d'une récompense financière garantie.", def_en: "Act of locking AG-COINs in a smart contract for a set period to secure the network, in exchange for a guaranteed financial reward." },
-            { term: "Zero-Fee Transaction", def_fr: "Règle absolue du protocole d'Atlas & Duc garantissant qu'aucun frais de réseau, de gaz ou de transfert n'est prélevé lors d'une transaction interne entre membres.", def_en: "Absolute rule of the Atlas & Duc protocol ensuring no network, gas, or transfer fees are charged during an internal transaction between members." }
-        ];
+        function exportPDF() {
+            const btn = document.getElementById('pdf-btn');
+            const originalHTML = btn.innerHTML;
 
-        function renderDictionary(filterText = "") {
-            const container = document.getElementById('dictResults');
-            container.innerHTML = "";
-            const lowerFilter = filterText.toLowerCase();
+            btn.innerHTML = currentLang === 'fr'
+                ? '<i class="fa-solid fa-spinner fa-spin"></i> Génération...'
+                : '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+            btn.disabled = true;
 
-            dictionaryData.forEach(item => {
-                if (item.term.toLowerCase().includes(lowerFilter) || 
-                    item.def_fr.toLowerCase().includes(lowerFilter) || 
-                    item.def_en.toLowerCase().includes(lowerFilter)) {
-                    
-                    const termDiv = document.createElement('div');
-                    termDiv.className = 'dict-term';
-                    termDiv.innerText = item.term;
+            document.getElementById('dict-search').style.display = 'none';
+            document.getElementById('dict-search-en').style.display = 'none';
 
-                    const defDiv = document.createElement('div');
-                    defDiv.className = 'dict-def';
-                    defDiv.innerText = currentLang === 'fr' ? item.def_fr : item.def_en;
+            const element = document.getElementById('pdf-content');
+            const fileName = currentLang === 'fr'
+                ? 'AD_Business_Pro_Mentions_Legales_v6.pdf'
+                : 'AD_Business_Pro_Legal_Notice_v6.pdf';
 
-                    container.appendChild(termDiv);
-                    container.appendChild(defDiv);
-                }
-            });
-        }
-
-        function openDictionary() {
-            document.getElementById('dictModal').style.display = 'flex';
-            document.getElementById('dictSearch').value = "";
-            renderDictionary();
-            document.getElementById('dictSearch').focus();
-        }
-
-        function closeDictionary() {
-            document.getElementById('dictModal').style.display = 'none';
-        }
-
-        function filterDict() {
-            const query = document.getElementById('dictSearch').value;
-            renderDictionary(query);
-        }
-
-        window.onclick = function(event) {
-            const modal = document.getElementById('dictModal');
-            if (event.target == modal) {
-                closeDictionary();
-            }
-        }
-
-        // --- 3. FONCTION OPTIMISÉE POUR L'EXPORTATION PDF INDUSTRIELLE ET COMMERCIALE ---
-        function exportToPDF() {
-            const btnExport = document.getElementById('btn-export-pdf');
-            if (btnExport.classList.contains('loading')) return;
-
-            const originalHTML = btnExport.innerHTML;
-            
-            const setStatusText = (frText, enText) => {
-                const label = currentLang === 'fr' ? frText : enText;
-                btnExport.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>${label}</span>`;
-            };
-
-            setStatusText("Sanitation des données...", "Sanitizing data...");
-            btnExport.disabled = true;
-            btnExport.classList.add('loading');
-
-            if (typeof window.NexusBridge !== 'undefined' && typeof window.NexusBridge.triggerPushNotification === 'function') {
-                window.NexusBridge.triggerPushNotification(
-                    "Nexus Document Vault", 
-                    currentLang === 'fr' ? "Génération de la Charte Légale au format industriel..." : "Generating Legal Charter in industrial format..."
-                );
-            }
-
-            // Correction UI: Forcer le scroll en haut avant la capture pour éviter les pages blanches coupées
-            window.scrollTo(0, 0);
-
-            const element = document.getElementById('pdf-export-content');
-            const fileName = 'Atlas_Duc_Nexus_Core_Charte_Legale_' + currentLang.toUpperCase() + '_' + Date.now() + '.pdf';
-            
             const opt = {
-                margin:       [10, 10, 10, 10], 
-                filename:     fileName,
-                image:        { type: 'jpeg', quality: 0.98 }, // Optimisé pour éviter le crash mémoire sur mobile
-                html2canvas:  { 
-                    scale: 2, // Réduit de 2.5 à 2 (Empêche l'erreur OutOfMemory sur les WebViews Android)
-                    useCORS: true, 
-                    logging: false,
-                    letterRendering: true,
-                    scrollY: 0,
-                    windowWidth: document.documentElement.offsetWidth
-                },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
-                pagebreak:    { mode: ['css', 'legacy'], avoid: ['h2', 'h3', '.info-grid', '.contact-card'] } // Retrait de 'section' pour limiter les sauts forcés extrêmes
+                margin: [18, 14, 22, 14],
+                filename: fileName,
+                image: { type: 'jpeg', quality: 0.98 },
+                enableLinks: true,
+                html2canvas: { scale: 2.2, useCORS: true, logging: false, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+                pagebreak: { mode: ['css', 'legacy'], avoid: ['.pdf-avoid-break'] }
             };
 
-            setStatusText("Rendu graphique HD...", "HD Graphical rendering...");
-
-            const noPrintElements = document.querySelectorAll('.no-print');
-            noPrintElements.forEach(el => el.style.setProperty('display', 'none', 'important'));
-
-            // CORRECTION PRINCIPALE : Utilisation de la méthode standard validée de html2pdf
-            html2pdf().set(opt).from(element).output('datauristring').then((pdfDataUri) => {
-                
-                setStatusText("Routage cryptographique...", "Cryptographic routing...");
-                
+            html2pdf().set(opt).from(element).toPdf().get('pdf').then(function (pdf) {
+                pdf.setProperties({
+                    title: currentLang === 'fr' ? 'Mentions Légales Institutionnelles - A&D Business Pro' : 'Institutional Legal Notice - A&D Business Pro',
+                    author: 'Atlas & Duc Corporation',
+                    subject: 'Mentions Légales - 20 Articles'
+                });
+                const totalPages = pdf.internal.getNumberOfPages();
+                for (let i = 1; i <= totalPages; i++) {
+                    pdf.setPage(i);
+                    pdf.setFontSize(8.5);
+                    pdf.setTextColor(120);
+                    const text = `Atlas & Duc Corporation — A&D Business Pro | Page ${i} / ${totalPages}`;
+                    pdf.text(text, pdf.internal.pageSize.getWidth() / 2, pdf.internal.pageSize.getHeight() - 10, { align: 'center' });
+                }
+                return pdf.output('datauristring');
+            }).then((pdfDataUri) => {
                 if (typeof NexusBridge !== 'undefined' && typeof NexusBridge.downloadDocument === 'function') {
                     const base64Clean = pdfDataUri.indexOf(',') !== -1 ? pdfDataUri.split(',')[1] : pdfDataUri;
                     NexusBridge.downloadDocument(base64Clean, fileName, 'application/pdf');
                 } else {
-                    const downloadLink = document.createElement('a');
-                    downloadLink.href = pdfDataUri;
-                    downloadLink.download = fileName;
-                    document.body.appendChild(downloadLink);
-                    downloadLink.click();
-                    document.body.removeChild(downloadLink);
+                    const link = document.createElement('a');
+                    link.href = pdfDataUri;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
                 }
-                
-                setTimeout(() => {
-                    noPrintElements.forEach(el => el.style.removeProperty('display'));
-                    btnExport.innerHTML = originalHTML;
-                    btnExport.disabled = false;
-                    btnExport.classList.remove('loading');
-                }, 1000);
-
-            }).catch((error) => {
-                console.error("Erreur critique d'exportation PDF Atlas & Duc Engine:", error);
-                noPrintElements.forEach(el => el.style.removeProperty('display'));
-                btnExport.innerHTML = originalHTML;
-                btnExport.disabled = false;
-                btnExport.classList.remove('loading');
-                alert(currentLang === 'fr' ? "Échec de compilation du document : " + error.message : "Document compilation failed: " + error.message);
+                restorePDFUI(btn, originalHTML);
+            }).catch(() => {
+                alert(currentLang === 'fr'
+                    ? 'Une erreur est survenue lors de la génération du PDF.'
+                    : 'An error occurred while generating the PDF.');
+                restorePDFUI(btn, originalHTML);
             });
         }
 
-        window.onDocumentDownloaded = function(success, message) {
-            if (success) {
-                alert("Document PDF enregistré dans vos téléchargements : " + message);
-                console.log("Succès Nexus Bridge: Document sauvegardé sous " + message);
-            } else {
-                alert("Erreur Nexus Bridge lors de la sauvegarde du document : " + message);
+        function restorePDFUI(btn, originalHTML) {
+            btn.innerHTML = originalHTML;
+            btn.disabled = false;
+            document.getElementById('dict-search').style.display = '';
+            document.getElementById('dict-search-en').style.display = '';
+        }
+
+        const dictionaryData = [
+            {
+                termFr: "Atlas & Duc Corporation",
+                termEn: "Atlas & Duc Corporation",
+                defFr: "Société éditrice d’A&D Business Pro, déclarée sous le Récépissé N° PHUE-3539/2025 du 11 juillet 2025 au Burkina Faso.",
+                defEn: "Publishing company of A&D Business Pro, registered under Receipt N° PHUE-3539/2025 dated July 11, 2025 in Burkina Faso."
+            },
+            {
+                termFr: "Firebase Realtime Database",
+                termEn: "Firebase Realtime Database",
+                defFr: "Base de données cloud NoSQL assurant la synchronisation temps réel des tableaux de bord, soldes applicatifs et états de compte d’A&D Business Pro.",
+                defEn: "NoSQL cloud database providing real-time synchronization for dashboards, application balances, and account states in A&D Business Pro."
+            },
+            {
+                termFr: "Nexus Vault",
+                termEn: "Nexus Vault",
+                defFr: "Coffre-fort applicatif géré côté serveur permettant d’organiser et tracer les réserves internes dans A&D Business Pro.",
+                defEn: "Server-managed in-app vault module used to organize and log internal reserves inside A&D Business Pro."
+            },
+            {
+                termFr: "Trading Côté Serveur",
+                termEn: "Server-Side Trading",
+                defFr: "Architecture où la validation, l’exécution et la journalisation des instructions de trading sont orchestrées côté serveur.",
+                defEn: "Architecture where validation, execution, and logging of trading instructions are orchestrated on the server."
+            },
+            {
+                termFr: "Cloud Mining",
+                termEn: "Cloud Mining",
+                defFr: "Module permettant de suivre les cycles et métriques calculées côté serveur sans minage intensif sur l’appareil mobile.",
+                defEn: "Module enabling monitoring of server-computed cycles and metrics without intensive mining on the mobile device."
+            },
+            {
+                termFr: "OHADA",
+                termEn: "OHADA",
+                defFr: "Organisation pour l’Harmonisation en Afrique du Droit des Affaires, cadre juridique régional complétant le droit burkinabè.",
+                defEn: "Organization for the Harmonization of Business Law in Africa, regional legal framework complementing Burkina Faso law."
+            },
+            {
+                termFr: "Loi N° 001-2021/AN & CIL",
+                termEn: "Law N° 001-2021/AN & CIL",
+                defFr: "Législation burkinabè sur la protection des données personnelles supervisée par la Commission de l’Informatique et des Libertés (CIL).",
+                defEn: "Burkina Faso personal data protection law overseen by the Commission de l’Informatique et des Libertés (CIL)."
             }
-        };
+        ];
+
+        function renderDictionary(filterText = "") {
+            const listContainer = document.getElementById('dict-list');
+            listContainer.innerHTML = '';
+            const lowerFilter = filterText.toLowerCase();
+
+            dictionaryData.forEach(item => {
+                const term = currentLang === 'fr' ? item.termFr : item.termEn;
+                const def = currentLang === 'fr' ? item.defFr : item.defEn;
+
+                if (term.toLowerCase().includes(lowerFilter) || def.toLowerCase().includes(lowerFilter)) {
+                    const dictItem = document.createElement('div');
+                    dictItem.className = 'dict-item';
+                    dictItem.innerHTML = `<div class="dict-term">${term}</div><div class="dict-def">${def}</div>`;
+                    listContainer.appendChild(dictItem);
+                }
+            });
+        }
+
+        function filterDictionary() {
+            renderDictionary(document.getElementById('dict-search').value);
+        }
+
+        function filterDictionaryEn() {
+            renderDictionary(document.getElementById('dict-search-en').value);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDictionary();
+        });
     </script>
 </body>
 </html>
