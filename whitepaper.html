@@ -1,673 +1,913 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LIVRE BLANC | AG-COIN (₳) - ATLAS & DUC CORPORATION</title>
-    
-    <!-- Librairies pour l'export PDF et le rendu Mathématique -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
-    <!-- Typographie Premium -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livre Blanc Officiel | Monnaie Native ₳ — Atlas &amp; Duc Corporation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hydraDark: '#0B1120',
+                        hydraNavy: '#0F172A',
+                        hydraOrange: '#EA580C',
+                        hydraOrangeLight: '#F97316',
+                        hydraOrangeSoft: '#FFF7ED',
+                        hydraBorder: '#E2E8F0',
+                        hydraBg: '#F8FAFC',
+                        hydraCard: '#FFFFFF',
+                        hydraMuted: '#475569'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* ==========================================================
-           THÈME CIEL-CLAIR INSTITUTIONNEL (Premium B2B)
-           ========================================================== */
-        :root {
-            --sky-darkest: #082f49;
-            --sky-dark: #0284c7;
-            --sky-main: #38bdf8;
-            --sky-light: #e0f2fe;
-            --sky-bg: #f0f9ff;
-            --gold-accent: #f59e0b;
-            --text-main: #1e293b;
-            --text-mute: #475569;
-            --surface: #ffffff;
-            --font-main: 'Plus Jakarta Sans', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --shadow-sm: 0 4px 6px -1px rgba(2, 132, 199, 0.05);
-            --shadow-md: 0 10px 25px -3px rgba(2, 132, 199, 0.1);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        /* Prévention stricte du débordement horizontal */
-        html, body {
-            max-width: 100vw;
-            overflow-x: hidden;
-        }
-
-        body { 
-            font-family: var(--font-main); 
-            background-color: var(--sky-bg); 
-            color: var(--text-main);
-            scroll-behavior: smooth;
-            font-size: 14px; /* Taille réduite pour rendu premium */
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
-
-        /* --- HEADER --- */
-        header {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--sky-light);
-            padding: 12px 0;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .header-content { display: flex; justify-content: space-between; align-items: center; }
-        
-        .brand-group { display: flex; align-items: center; gap: 14px; }
-        .brand-logo { width: 42px; height: 42px; border-radius: 8px; border: 2px solid var(--sky-dark); box-shadow: var(--shadow-sm); object-fit: cover; }
-        .brand-text h1 { font-size: 1.05rem; font-weight: 900; color: var(--sky-darkest); letter-spacing: -0.3px; text-transform: uppercase; margin: 0; }
-        .brand-text span { font-size: 0.65rem; font-weight: 800; color: var(--sky-dark); text-transform: uppercase; letter-spacing: 1.2px; }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            padding: 130px 0 70px;
-            background: radial-gradient(circle at top, var(--surface) 0%, var(--sky-bg) 100%);
-            text-align: center;
-            border-bottom: 1px solid var(--sky-light);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
-
-        .coin-logo {
-            width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
-            border: 3px solid var(--surface); box-shadow: var(--shadow-md);
-            margin-bottom: 20px;
-        }
-
-        .pre-title {
-            display: inline-block; padding: 6px 14px; background: var(--sky-light); color: var(--sky-dark);
-            border-radius: 50px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
-            margin-bottom: 20px; border: 1px solid rgba(2, 132, 199, 0.2);
-        }
-
-        .hero-title {
-            font-size: 2.8rem; font-weight: 900; color: var(--sky-darkest); line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.5px;
-        }
-        
-        .hero-title span { color: var(--sky-dark); display: block; }
-
-        .hero-author {
-            font-size: 0.95rem; color: var(--text-mute); font-weight: 500; margin-bottom: 30px; line-height: 1.6;
-        }
-        .hero-author strong { color: var(--sky-darkest); font-weight: 800; }
-
-        /* --- LAYOUT --- */
-        .main-layout { display: flex; gap: 40px; padding: 50px 0; }
-        .sidebar { width: 260px; flex-shrink: 0; }
-        .content-area { flex: 1; display: flex; flex-direction: column; gap: 40px; max-width: 100%; }
-
-        /* --- TOC (TABLE DES MATIÈRES) --- */
-        .toc-wrapper {
-            position: sticky; top: 100px; background: var(--surface); padding: 28px 20px;
-            border-radius: 12px; border: 1px solid var(--sky-light); box-shadow: var(--shadow-md);
-        }
-
-        .toc-title {
-            font-size: 0.8rem; font-weight: 900; color: var(--sky-darkest); text-transform: uppercase;
-            letter-spacing: 1px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--sky-light);
-        }
-
-        .toc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-        .toc-list a {
-            text-decoration: none; font-size: 0.8rem; font-weight: 700; color: var(--text-mute);
-            transition: all 0.2s; display: block;
-        }
-        .toc-list a:hover, .toc-list a.active { color: var(--sky-dark); transform: translateX(4px); }
-
-        /* --- ARTICLES & CARTES --- */
-        .article-section { position: relative; scroll-margin-top: 90px; }
-
-        .chapter-badge {
-            display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
-            background: var(--sky-dark); color: white; border-radius: 10px; font-size: 1.1rem; font-weight: 900;
-            margin-bottom: 16px; box-shadow: 0 8px 16px rgba(2, 132, 199, 0.2);
-        }
-
-        .section-title {
-            font-size: 1.5rem; font-weight: 900; color: var(--sky-darkest); margin-bottom: 20px; letter-spacing: -0.3px;
-        }
-
-        .content-card {
-            background: var(--surface); border: 1px solid var(--sky-light); border-radius: 12px; padding: 32px;
-            box-shadow: var(--shadow-sm); transition: box-shadow 0.3s ease; width: 100%;
-        }
-        
-        .content-card:hover { box-shadow: var(--shadow-md); border-color: var(--sky-main); }
-
-        .content-card h3 {
-            color: var(--sky-dark); font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; margin-top: 28px;
-        }
-        .content-card h3:first-child { margin-top: 0; }
-
-        .content-card p { margin-bottom: 16px; text-align: justify; color: var(--text-main); font-size: 0.95rem; }
-        .content-card p:last-child { margin-bottom: 0; }
-
-        .highlight-box {
-            background: linear-gradient(135deg, var(--sky-dark), var(--sky-darkest));
-            padding: 28px; border-radius: 12px; color: white; margin: 28px 0; box-shadow: var(--shadow-md); width: 100%;
-        }
-        .highlight-box h4 { font-size: 1rem; font-weight: 900; margin-bottom: 12px; color: var(--sky-light); text-transform: uppercase; letter-spacing: 1px;}
-        .highlight-box p { color: #f0f9ff; margin-bottom: 12px; text-align: justify; font-size: 0.95rem; }
-        .highlight-box p:last-child { margin-bottom: 0; }
-
-        ul.styled-list { list-style: none; margin: 16px 0; padding: 0; }
-        ul.styled-list li {
-            position: relative; padding-left: 26px; margin-bottom: 12px; font-weight: 500; text-align: justify; font-size: 0.95rem;
-        }
-        ul.styled-list li::before {
-            content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
-            position: absolute; left: 0; top: 3px; color: var(--sky-dark); font-size: 0.9rem;
-        }
-
-        /* --- MATH & CODE --- */
-        .math-container {
-            background: var(--sky-bg); padding: 24px 16px; border-radius: 10px; text-align: center;
-            border: 1px dashed var(--sky-dark); margin: 28px 0; overflow-x: auto; max-width: 100%;
-        }
-
-        .math-container .MathJax { font-size: 1.1em; color: var(--sky-darkest); }
-
-        .definition-box {
-            background: var(--surface); border-left: 4px solid var(--gold-accent); padding: 20px;
-            margin-bottom: 28px; border-radius: 0 10px 10px 0; box-shadow: var(--shadow-sm); width: 100%;
-        }
-        .definition-box h4 { color: var(--sky-darkest); margin-bottom: 8px; font-weight: 800; font-size: 1rem; }
-        .definition-box p { margin: 0; font-size: 0.9rem; }
-
-        .disclaimer-text {
-            font-size: 0.75rem; line-height: 1.6; color: var(--text-mute); background: var(--sky-light);
-            padding: 20px; border-radius: 10px; margin-top: 32px; font-weight: 500; text-align: justify;
-        }
-
-        /* --- FAB & FOOTER --- */
-        .fab-download {
-            position: fixed; bottom: 24px; right: 24px; z-index: 1000;
-            background: linear-gradient(135deg, var(--sky-dark), var(--sky-darkest)); color: white;
-            padding: 16px 28px; border-radius: 50px; font-size: 0.85rem; font-weight: 900; text-transform: uppercase;
-            letter-spacing: 1px; border: none; cursor: pointer; box-shadow: 0 10px 25px rgba(3, 105, 161, 0.4);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 10px;
-        }
-        .fab-download:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(3, 105, 161, 0.5); }
-
-        footer {
-            background: var(--sky-darkest); color: white; padding: 50px 0 30px; text-align: center;
-            border-top: 4px solid var(--sky-dark);
-        }
-        .footer-logo { width: 50px; height: 50px; border-radius: 10px; margin-bottom: 20px; border: 2px solid var(--sky-dark); object-fit: cover; }
-        .footer-text { font-size: 0.8rem; font-weight: 700; color: var(--sky-light); margin-bottom: 6px; }
-        .footer-sub { font-size: 0.7rem; color: var(--sky-main); text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
-
-        /* --- RESPONSIVE & PRINT --- */
-        @media (max-width: 992px) {
-            .main-layout { flex-direction: column; padding: 40px 0; gap: 30px; }
-            .sidebar { width: 100%; position: static; }
-            .toc-wrapper { position: static; padding: 20px; }
-        }
-
-        @media (max-width: 768px) {
-            .hero { padding: 100px 0 50px; }
-            .hero-title { font-size: 2rem; }
-            .section-title { font-size: 1.35rem; }
-            .content-card { padding: 20px; }
-            .highlight-box { padding: 20px; }
-            .fab-download { bottom: 16px; right: 16px; padding: 12px 20px; font-size: 0.75rem; }
-            .math-container { padding: 16px 10px; }
-        }
-
+        html, body { max-width: 100%; overflow-x: hidden; }
+        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #EA580C; }
+        .clause-box { border-left: 3px solid #EA580C; background: #FFFBF7; }
+        .tech-box { border-left: 3px solid #0B1120; background: #F8FAFC; }
+        .math-box { background: #0B1120; color: #F8FAFC; border: 1px solid #1E293B; overflow-x: auto; }
         @media print {
-            .no-print { display: none !important; }
-            body { background: white; color: black; font-size: 10pt; overflow: visible; }
-            .hero { background: white; padding: 20px 0; border-bottom: 2px solid black; }
-            .hero-title { color: black; font-size: 2.2rem; }
-            .content-card, .highlight-box, .definition-box { box-shadow: none; border: 1px solid #ccc; background: white; color: black; break-inside: avoid; padding: 20px; }
-            .highlight-box h4, .highlight-box p { color: black; }
-            .article-section { break-inside: avoid; margin-bottom: 20px; }
-            .math-container { border: none; padding: 10px; overflow: visible; }
+            header, aside, footer, .no-print { display: none !important; }
+            body { background: #FFFFFF !important; color: #000000 !important; }
+            section { break-inside: avoid; page-break-inside: avoid; border: 1px solid #CBD5E1 !important; margin-bottom: 14px !important; }
         }
     </style>
 </head>
-<body>
+<body class="bg-hydraBg text-hydraDark font-sans antialiased flex flex-col min-h-screen text-[11.5px] leading-relaxed selection:bg-hydraOrange selection:text-white">
 
-    <header class="no-print">
-        <div class="container header-content">
-            <div class="brand-group">
-                <img src="https://i.imgur.com/Tc7Jzx3.jpeg" class="brand-logo" alt="Logo Atlas & Duc Corporation">
-                <div class="brand-text">
-                    <h1>ATLAS & DUC CORPORATION</h1>
-                    <span>Documentation Officielle</span>
+    <header class="bg-hydraCard/95 backdrop-blur-md border-b border-hydraBorder sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-[96rem] mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center h-14">
+                <a href="NexusScan.html" class="flex items-center gap-2.5 group min-w-0">
+                    <img src="https://i.imgur.com/V7PDh2e.jpeg" alt="Monnaie Native ₳" class="h-8 w-8 rounded-lg border border-hydraBorder object-cover group-hover:border-hydraOrange transition-colors shrink-0">
+                    <div class="flex flex-col min-w-0">
+                        <span class="font-black text-sm tracking-tight text-hydraDark leading-none">NEXUS<span class="text-hydraOrange">CORE</span></span>
+                        <span class="text-[8px] font-bold text-slate-500 uppercase tracking-widest mt-0.5 truncate">Atlas &amp; Duc Corporation</span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex space-x-5 items-center h-full">
+                    <a href="NexusScan.html" data-key="nav_home" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Accueil</a>
+                    <a href="whitepaper.html" data-key="nav_wp" class="text-hydraOrange font-bold text-[11px] border-b-2 border-hydraOrange flex items-center h-full">Livre Blanc</a>
+                    <a href="documentation.html" data-key="nav_doc" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Documentation</a>
+                    <a href="api.html" data-key="nav_api" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">API RPC</a>
+                    <a href="support.html" data-key="nav_support" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Support</a>
+                    <a href="privacy.html" data-key="nav_privacy" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">Confidentialité</a>
+                    <a href="wallet_cgu.html" data-key="nav_cgu" class="text-hydraMuted hover:text-hydraDark font-semibold text-[11px] transition-colors flex items-center h-full">CGU Wallet</a>
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="toggleLang()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-hydraOrangeSoft border border-slate-200 hover:border-hydraOrange/40 text-hydraDark px-2.5 py-1.5 rounded-md text-[10px] font-bold transition-colors">
+                        <i class="fa-solid fa-globe text-hydraOrange"></i>
+                        <span id="headerLangBadge">FR / EN</span>
+                    </button>
+                    <button type="button" onclick="exportToMainActivityPDF()" id="pdfBtnHeader" class="hidden sm:flex items-center gap-1.5 bg-hydraOrange hover:bg-hydraOrangeLight text-white px-3 py-1.5 rounded-md text-[10px] font-bold transition-colors">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span data-key="btn_pdf">PDF</span>
+                    </button>
+                    <button type="button" onclick="window.print()" class="hidden md:flex items-center gap-1.5 bg-hydraDark hover:bg-hydraOrange text-white px-3 py-1.5 rounded-md text-[10px] font-bold transition-colors">
+                        <i class="fa-solid fa-print"></i>
+                        <span data-key="btn_print">Imprimer</span>
+                    </button>
+                    <button type="button" id="mobileMenuBtn" class="lg:hidden text-hydraDark hover:text-hydraOrange text-lg p-1" aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
                 </div>
             </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden lg:hidden bg-hydraCard border-b border-hydraBorder px-4 pt-2 pb-4 shadow-lg absolute w-full z-50">
+            <a href="NexusScan.html" data-key="nav_home" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Accueil</a>
+            <a href="whitepaper.html" data-key="nav_wp" class="block py-2 text-hydraOrange font-bold text-[11px] border-b border-slate-100">Livre Blanc</a>
+            <a href="documentation.html" data-key="nav_doc" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Documentation</a>
+            <a href="api.html" data-key="nav_api" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">API RPC</a>
+            <a href="support.html" data-key="nav_support" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Support</a>
+            <a href="privacy.html" data-key="nav_privacy" class="block py-2 text-hydraMuted font-semibold text-[11px] border-b border-slate-100">Confidentialité</a>
+            <a href="wallet_cgu.html" data-key="nav_cgu" class="block py-2 text-hydraMuted font-semibold text-[11px]">CGU Wallet</a>
         </div>
     </header>
 
-    <div id="whitepaper-content">
-        <section class="hero">
-            <div class="container hero-content">
-                <img src="https://i.imgur.com/V7PDh2e.jpeg" alt="Logo AG-COIN" class="coin-logo">
-                <br>
-                <span class="pre-title"><i class="fa-solid fa-file-shield"></i> Standard Industriel B2B</span>
-                <h1 class="hero-title">LIVRE BLANC <br><span>AG-COIN (₳)</span></h1>
-                <p class="hero-author">
-                    L'Étalon Monétaire Numérique de l'Infrastructure Layer-1 Nexus Core.<br>
-                    Conçu par <strong>Thierry Joël YOUGMA</strong>, Président Fondateur, ATLAS & DUC CORPORATION.<br>
-                    Koupéla, Province du Kouritenga, 131 Koupéla, Burkina Faso – Septembre 2026.
+    <div id="whitepaper-content" class="flex-1 flex flex-col">
+        <section class="bg-hydraDark text-white pt-10 pb-11 px-4 relative overflow-hidden border-b-2 border-hydraOrange">
+            <div class="max-w-5xl mx-auto relative z-10 text-center fade-in">
+                <div class="flex justify-center mb-3">
+                    <img src="https://i.imgur.com/V7PDh2e.jpeg" alt="Monnaie Native ₳" class="h-14 w-14 rounded-full border-2 border-hydraOrange object-cover shadow-lg">
+                </div>
+                <p data-key="hero_kicker" class="text-hydraOrangeLight text-[10px] font-bold uppercase tracking-[0.2em] mb-2">Atlas &amp; Duc Corporation • Récépissé N° PHUE-3539/2025</p>
+                <h1 data-key="hero_title" class="text-2xl sm:text-4xl font-black mb-3 tracking-tight leading-tight">
+                    Livre Blanc Officiel — Monnaie Native <span class="text-hydraOrangeLight">₳</span>
+                </h1>
+                <p data-key="hero_subtitle" class="text-slate-300 text-[11.5px] sm:text-xs max-w-3xl mx-auto font-normal leading-relaxed mb-6">
+                    Spécification institutionnelle, cryptographique et économique de la monnaie native souveraine <strong>₳</strong> (unité atomique <code>microA</code>, précision 6 décimales), émise exclusivement dans le bloc Genesis de la blockchain propriétaire <strong>Nexus Core Layer-1</strong> (<code>Chain ID 9012</code>, consensus PoA, offre fixe immuable de <strong>100 milliards ₳</strong>, zéro burn, recirculation automatique vers la trésorerie centrale, parité interne de référence <code>1 ₳ = 1 XOF</code>).
                 </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-4xl mx-auto text-left">
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                        <div data-key="stat1_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Classification</div>
+                        <div data-key="stat1_val" class="text-xs font-bold text-white mt-0.5">Monnaie Native (Coin)</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                        <div data-key="stat2_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Offre Genesis Fixe</div>
+                        <div class="text-xs font-bold text-hydraOrangeLight font-mono mt-0.5">100 000 000 000 ₳</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                        <div data-key="stat3_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Parité &amp; Précision</div>
+                        <div class="text-xs font-bold text-white font-mono mt-0.5">1 ₳ = 1 XOF • 10⁶</div>
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
+                        <div data-key="stat4_label" class="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">Politique d'Émission</div>
+                        <div data-key="stat4_val" class="text-xs font-bold text-white font-mono mt-0.5">0 % Inflation • 0 Burn</div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <div class="container main-layout">
-            
-            <aside class="sidebar no-print">
-                <div class="toc-wrapper">
-                    <h5 class="toc-title"><i class="fa-solid fa-list-ul"></i> Table des Matières</h5>
-                    <ul class="toc-list">
-                        <li><a href="#resume">Résumé Exécutif</a></li>
-                        <li><a href="#intro">1. Introduction & Problématique</a></li>
-                        <li><a href="#arch">2. Architecture Blockchain</a></li>
-                        <li><a href="#eco">3. Économie Monétaire (₳)</a></li>
-                        <li><a href="#algo">4. Algorithme de Croissance</a></li>
-                        <li><a href="#dapps">5. Écosystème des dApps</a></li>
-                        <li><a href="#risk">6. Conformité & Risques</a></li>
-                        <li><a href="#concl">7. Conclusion & Vision</a></li>
-                    </ul>
+        <div class="max-w-[96rem] mx-auto w-full flex-grow flex flex-col lg:flex-row gap-6 px-4 sm:px-6 py-7">
+
+            <aside class="w-full lg:w-72 shrink-0 hidden lg:block no-print">
+                <div class="sticky top-20 bg-hydraCard rounded-xl border border-hydraBorder p-4 shadow-sm max-h-[82vh] flex flex-col">
+                    <div class="pb-3 mb-3 border-b border-slate-100">
+                        <h3 data-key="sidebar_title" class="font-bold text-hydraDark text-[11px] uppercase tracking-wider mb-2">Sommaire (20 Chapitres)</h3>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-[10px]"></i>
+                            <input type="text" id="chapterSearchInput" placeholder="Rechercher un chapitre..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-[10.5px] text-hydraDark focus:outline-none focus:border-hydraOrange transition-colors">
+                        </div>
+                    </div>
+
+                    <ul id="sidebarChaptersList" class="space-y-1 text-[10.5px] font-medium text-slate-600 overflow-y-auto pr-1 flex-1"></ul>
+
+                    <div class="pt-3 mt-3 border-t border-slate-100 space-y-2">
+                        <a href="wallet_cgu.html" class="flex items-center justify-between text-[10px] font-bold text-hydraOrange hover:underline">
+                            <span data-key="sidebar_cgu_link">Consulter les CGU Wallet</span>
+                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                        </a>
+                        <div>
+                            <h4 data-key="sidebar_contact" class="font-bold text-slate-400 uppercase tracking-wider text-[9px] mb-0.5">Contact Officiel</h4>
+                            <a href="mailto:administration@agi-nexus-core.click" class="text-[10px] text-hydraDark hover:text-hydraOrange font-mono font-semibold break-all transition-colors">
+                                administration@agi-nexus-core.click
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </aside>
 
-            <div class="content-area">
-                
-                <!-- RÉSUMÉ EXÉCUTIF -->
-                <section id="resume" class="article-section">
-                    <div class="chapter-badge"><i class="fa-solid fa-bolt"></i></div>
-                    <h2 class="section-title">Résumé Exécutif</h2>
-                    <div class="content-card">
-                        <p>L'émergence des technologies de registres distribués (DLT) a ouvert la voie à une redéfinition fondamentale de la souveraineté financière et numérique. Cependant, l'adoption massive des cryptomonnaies se heurte systématiquement à trois obstacles majeurs : la volatilité des actifs, la congestion des réseaux (scalabilité) et des frais de transaction prohibitifs. ATLAS & DUC CORPORATION propose une réponse structurelle, technologique et économique globale à ces défis à travers le lancement de sa propre infrastructure Layer-1 : le réseau Nexus Core.</p>
-                        
-                        <p>Au cœur de cette architecture souveraine réside l'AG-COIN (₳). Contrairement aux milliers de jetons (tokens) qui encombrent les réseaux secondaires, l'AG-COIN est un <strong>native coin</strong>, la monnaie cryptographique mère intégrée directement au protocole de base. Il est le seul et unique carburant permettant la validation des blocs et l'exécution des smart contracts sur la blockchain Nexus Core.</p>
-                        
-                        <p>La politique monétaire de l'AG-COIN est conçue pour garantir la stabilité, la confiance et, à terme, la création organique de valeur. L'émission initiale (Genesis Block) a généré une offre totale (Total Supply) et définitive de 100 milliards d'AG-COIN, intégralement détenue et sécurisée par le Nœud Principal du réseau. Lors de sa phase de lancement et d'adoption, l'AG-COIN observe une parité stricte avec la monnaie fiduciaire de référence de la région, fixée à <strong>1 ₳ = 1 FCFA (XOF)</strong>. Cette indexation élimine le risque de volatilité pour les utilisateurs quotidiens et les marchands.</p>
-                        
-                        <p>Cependant, la vision stratégique à moyen terme prévoit l'implémentation d'un algorithme de croissance dynamique. Cet algorithme, dont la mécanique mathématique est détaillée dans ce livre blanc, permettra à la valeur de l'AG-COIN de s'apprécier au-delà de sa base de 1 FCFA, corrélant directement sa cotation à l'utilité réelle générée par l'écosystème (volume de transactions, liquidité verrouillée, adoption marchande). L'AG-COIN deviendra ainsi le premier actif numérique combinant la sécurité d'un stablecoin en phase d'amorçage avec le potentiel d'appréciation d'un actif déflationniste par l'usage.</p>
-                    </div>
-                </section>
-
-                <!-- SECTION 1 -->
-                <section id="intro" class="article-section">
-                    <div class="chapter-badge">1</div>
-                    <h2 class="section-title">Introduction et Problématique</h2>
-                    <div class="content-card">
-                        <h3>1.1. Le paradoxe de l'inclusion financière</h3>
-                        <p>L'accès aux services financiers modernes reste inégalement réparti, particulièrement dans les économies en développement d'Afrique de l'Ouest. Bien que la pénétration du Mobile Money ait constitué une première révolution, les infrastructures actuelles demeurent centralisées, sujettes à des frais d'intermédiation élevés et limitées par une interopérabilité régionale et internationale restreinte. Les acteurs économiques - des commerçants locaux aux entreprises numériques - subissent des frictions transactionnelles qui freinent la vélocité de la monnaie et la croissance économique.</p>
-
-                        <h3>1.2. Les limites des solutions Web3 actuelles</h3>
-                        <p>Le Web3 promet la désintermédiation. Néanmoins, les principaux réseaux publics (Ethereum, Bitcoin) souffrent de limitations techniques (Proof-of-Work énergivore ou Layer-1 congestionnés) entraînant des frais de gaz imprévisibles et des temps de latence incompatibles avec le commerce quotidien. Par ailleurs, la volatilité extrême des crypto-actifs traditionnels empêche leur utilisation comme unité de compte ou réserve de valeur stable pour le grand public. Les stablecoins existants (USDT, USDC), bien qu'utiles, sont adossés au dollar américain, exposant les économies locales à un risque de change constant par rapport au Franc CFA.</p>
-
-                        <h3>1.3. La solution Nexus Core</h3>
-                        <p>Face à ce double constat, ATLAS & DUC CORPORATION a développé une infrastructure sur mesure : une blockchain de première couche (Layer-1) souveraine, ultra-rapide (finalité en 0,4 seconde), sécurisée (chiffrement militaire AES-256-GCM), écologique (alimentation hybride solaire), et propulsée par un actif natif conçu pour l'économie réelle : l'AG-COIN (₳). Ce livre blanc détaille l'architecture technologique, la coinomics (économie de la monnaie), et la feuille de route stratégique de cet écosystème.</p>
-                    </div>
-                </section>
-
-                <!-- SECTION 2 -->
-                <section id="arch" class="article-section">
-                    <div class="chapter-badge">2</div>
-                    <h2 class="section-title">Architecture de la Blockchain Nexus Core</h2>
-                    
-                    <div class="highlight-box">
-                        <h4><i class="fa-solid fa-server"></i> 2.1. Un Réseau Layer-1 Souverain</h4>
-                        <p>Nexus Core n'est pas un ERC-20, un BEP-20 ou un sous-réseau (subnet) dépendant d'une autre infrastructure. C'est une blockchain Layer-1 indépendante. Elle possède son propre registre cryptographique, ses propres nœuds, et son propre environnement d'exécution pour les smart contracts. Cette souveraineté totale garantit à ATLAS & DUC CORPORATION une indépendance absolue face aux congestions ou aux augmentations de frais de gaz des autres réseaux mondiaux.</p>
-                    </div>
-
-                    <div class="content-card">
-                        <h3>2.2. Le Consensus Proof-of-Authority (POA)</h3>
-                        <p>Le cœur du moteur Nexus Core est son algorithme de consensus Proof-of-Authority (PoA). Contrairement au Proof-of-Work (PoW) qui requiert une puissance de calcul colossale, ou au Proof-of-Stake (PoS) qui favorise les plus grands détenteurs de capitaux, le PoA s'appuie sur la réputation et l'identité. Les validateurs de blocs sont des entités connues, vérifiées et autorisées par la gouvernance centrale de l'entreprise. Cette approche permet :</p>
-                        <ul class="styled-list">
-                            <li><strong>Vitesse de transaction extrême :</strong> Un temps de validation (block time) fixé à 0,4 seconde, permettant des paiements instantanés aux points de vente.</li>
-                            <li><strong>Haute scalabilité :</strong> Capacité de traitement de plusieurs milliers de transactions par seconde (TPS), répondant aux besoins d'une adoption de masse.</li>
-                            <li><strong>Frais de réseau microscopiques :</strong> L'absence de minage compétitif permet de maintenir les frais de gaz (payés en AG-COIN) à des niveaux proches de zéro.</li>
-                            <li><strong>Éco-responsabilité :</strong> Les nœuds validateurs nécessitent très peu d'énergie et sont couplés à des pools de minage alimentés par des infrastructures solaires hybrides.</li>
-                        </ul>
-
-                        <h3>2.3. Chiffrement et Sécurité de Qualité Militaire</h3>
-                        <p>La sécurité des fonds et des données utilisateurs est assurée par l'implémentation systémique de la norme AES-256-GCM (Advanced Encryption Standard avec Galois/Counter Mode). Ce standard, utilisé par les institutions financières mondiales et les agences gouvernementales de renseignement, assure à la fois la confidentialité (le contenu est illisible) et l'intégrité (toute modification du message en transit est immédiatement détectée) des transactions sur le réseau Nexus Core.</p>
-                    </div>
-                </section>
-
-                <!-- SECTION 3 -->
-                <section id="eco" class="article-section">
-                    <div class="chapter-badge">3</div>
-                    <h2 class="section-title">L'Économie Monétaire de l'AG-COIN</h2>
-                    <div class="content-card">
-                        
-                        <div class="definition-box">
-                            <h4>Rappel Définitionnel : Token vs Native Coin</h4>
-                            <p>Un token est créé via un smart contract sur une blockchain existante (ex: ERC-20 sur Ethereum) et requiert la monnaie native de cette blockchain pour payer ses frais de transfert. L'AG-COIN est un <strong>Native Coin</strong>. Il est l'équivalent de l'ETH sur Ethereum ou du BTC sur Bitcoin. Il est l'unité de compte fondamentale du réseau Nexus Core. Il est impossible d'interagir avec la blockchain Nexus Core sans utiliser de l'AG-COIN pour payer le gas.</p>
-                        </div>
-
-                        <h3>3.1. L'Offre Totale (Total Supply) et le Genesis Block</h3>
-                        <p>La politique monétaire de l'AG-COIN est caractérisée par une offre totale fixe, immuable et plafonnée. Lors de l'initialisation de la blockchain (le Genesis Block), une émission unique a été réalisée.</p>
-                        <ul class="styled-list">
-                            <li><strong>Total Supply (Offre Totale Maximale) :</strong> 100 000 000 000 ₳ (100 Milliards d'AG-COIN).</li>
-                            <li><strong>Inflation par minage :</strong> Zéro. Aucun nouvel AG-COIN ne sera jamais créé (miné) au-delà des 100 milliards initiaux.</li>
-                        </ul>
-
-                        <h3>3.2. Le Rôle Stratégique du Nœud Principal</h3>
-                        <p>L'intégralité de l'offre totale (100 milliards ₳) est, par conception architecturale, détenue et sécurisée par le Nœud Principal de la blockchain Nexus Core, géré de manière souveraine par ATLAS & DUC CORPORATION. Le Nœud Principal agit comme la Banque Centrale de l'écosystème. Il ne distribue pas ces fonds arbitrairement, mais les déploie stratégiquement via des smart contracts pour :</p>
-                        <ul class="styled-list" style="list-style-type: decimal; padding-left: 20px;">
-                            <li>Garantir la liquidité absolue sur le Terminal de Trading Pro (Nexus-V2).</li>
-                            <li>Alimenter les récompenses du Coffre-Fort (Staking) pour les utilisateurs verrouillant leurs fonds.</li>
-                            <li>Soutenir le système d'entiercement (Nexus-Shield) de la place de marché P2P.</li>
-                            <li>Assurer le rôle de fournisseur de liquidité pour les Casinos Nexus Provably Fair.</li>
-                        </ul>
-                        <p>Cette centralisation initiale de la masse monétaire permet une protection totale contre les manipulations de marché extérieures et les attaques spéculatives (pump and dump) qui détruisent généralement les projets à leur lancement.</p>
-
-                        <h3>3.3. Phase 1 : L'Ancrage de Confiance (Parité Stricte)</h3>
-                        <p>Dans sa première phase d'existence, l'objectif absolu de l'AG-COIN est l'adoption massive par le grand public et les commerçants. Pour instaurer la confiance, la valeur de l'AG-COIN est fixée algorithmiquement à une valeur de base immuable :</p>
-                        <div style="text-align: center; font-size: 1.4rem; font-weight: 900; color: var(--sky-dark); margin: 24px 0;">
-                            1 ₳ = 1 FCFA (XOF)
-                        </div>
-                        <p>Cet ancrage fiat permet à un utilisateur non-initié de comprendre instantanément la valeur de son portefeuille. Un commerçant vendant un bien à 10 000 FCFA recevra exactement 10 000 ₳, sans craindre que la valeur ne chute à 8 000 FCFA l'heure suivante. ATLAS & DUC CORPORATION agit comme garant de cette parité en assurant, via ses réserves de garantie collatéralisées, l'échange bilatéral parfait (1:1) entre les dépôts/retraits en Fiat (Mobile Money, Virement) et l'AG-COIN.</p>
-                    </div>
-                </section>
-
-                <!-- SECTION 4 -->
-                <section id="algo" class="article-section">
-                    <div class="chapter-badge">4</div>
-                    <h2 class="section-title">L'Algorithme de Croissance Organique (Phase 2)</h2>
-                    <div class="content-card">
-                        <p>L'innovation majeure de l'AG-COIN réside dans sa transition programmée d'un statut de stablecoin (Phase 1) vers un statut de <strong>Utility-backed Growth Coin</strong> (Phase 2). À mesure que l'écosystème atteindra une masse critique d'utilisateurs et que le volume d'échanges en boucle fermée (sans nécessité de reconversion en Fiat) augmentera, le Nœud Principal déploiera l'Algorithme de Croissance Organique.</p>
-
-                        <h3>4.1. Principe de l'Appréciation par l'Usage</h3>
-                        <p>Plutôt que de laisser la valeur de l'AG-COIN aux caprices de la spéculation sur les marchés boursiers (CEX/DEX externes), l'algorithme interne de Nexus Core ajustera mathématiquement la valeur d'échange de l'AG-COIN en fonction de la création de valeur réelle générée par le réseau. La valeur de base de 1 FCFA deviendra le plancher (floor price), la valeur ne pouvant jamais descendre en dessous, mais pouvant croître à la hausse.</p>
-
-                        <h3>4.2. Les Métriques Intégrées (Les Variables)</h3>
-                        <p>L'algorithme de croissance est une fonction déterministe qui prend en compte plusieurs variables (oracles) on-chain en temps réel :</p>
-                        <ul class="styled-list">
-                            <li><strong>V(tx) :</strong> Le volume global de transactions journalières sur la blockchain Nexus Core.</li>
-                            <li><strong>TVL (Total Value Locked) :</strong> Le montant d'AG-COIN volontairement verrouillés par les utilisateurs dans les contrats de Staking (Coffre-Fort). Plus la TVL est élevée, plus l'offre circulante (circulating supply) est réduite, augmentant la rareté relative.</li>
-                            <li><strong>U(actifs) :</strong> Le nombre d'adresses de portefeuilles (wallets) uniques actives réalisant au moins une transaction par semaine.</li>
-                            <li><strong>M(p2p) :</strong> Le volume de transactions transitant par le protocole d'entiercement Nexus-Shield (utilisation commerciale réelle).</li>
-                        </ul>
-
-                        <h3>4.3. Modélisation Mathématique de la Croissance</h3>
-                        <p>Bien que les paramètres précis soient ajustés dynamiquement par l'IA du Nœud Principal, la formule fondamentale régissant la valeur de l'AG-COIN à l'instant t s'exprime conceptuellement ainsi :</p>
-                        
-                        <div class="math-container">
-                            $$ P(t) = P(0) \times \left[ 1 + (\alpha \times \Delta TVL) + (\beta \times \log(V(tx))) + (y \times \Delta U) \right] $$
-                        </div>
-
-                        <p>Où :</p>
-                        <ul class="styled-list">
-                            <li><strong>P(t)</strong> est le prix de l'AG-COIN en FCFA à l'instant t.</li>
-                            <li><strong>P(0)</strong> est le prix plancher (1 FCFA).</li>
-                            <li><strong>α, β, y</strong> sont des coefficients de pondération fractionnels conçus pour lisser la croissance et éviter la volatilité soudaine.</li>
-                        </ul>
-
-                        <div style="background: rgba(14, 165, 233, 0.05); padding: 20px; border-radius: 10px; margin-top: 20px; border: 1px dashed var(--sky-dark);">
-                            <p style="margin: 0; font-size: 0.9rem;"><strong>Mécanisme de régulation :</strong> Le Nœud Principal, détenant la majorité de l'offre des 100 milliards, régule la liquidité en brûlant (burn) une portion des frais de gaz collectés (réduisant l'offre) ou en ajustant les taux de staking, assurant une courbe de croissance stable, prévisible et orientée à la hausse. Ainsi, les premiers adoptants (Early Adopters) qui accumulent de l'AG-COIN à 1 FCFA verront la valeur de leur portefeuille s'apprécier mécaniquement au fur et à mesure que l'adoption nationale et sous-régionale du réseau augmentera.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- SECTION 5 -->
-                <section id="dapps" class="article-section">
-                    <div class="chapter-badge">5</div>
-                    <h2 class="section-title">L'Écosystème des dApps Nexus Core</h2>
-                    <div class="content-card">
-                        <p>L'AG-COIN tire sa valeur de l'écosystème applicatif construit sur sa blockchain. ATLAS & DUC CORPORATION a développé une suite complète d'infrastructures FinTech et de divertissement, garantissant des cas d'usage massifs et quotidiens.</p>
-
-                        <h3>5.1. Le Portefeuille Nexus (Nexus Wallet)</h3>
-                        <p>Une application mobile et web ultra-sécurisée permettant la gestion autonome des AG-COIN. Elle intègre un système de récupération de clés privées sans friction pour les utilisateurs non-techniques, des paiements par QR Code en magasin, et des transferts transfrontaliers instantanés avec des frais de réseau inférieurs à 0,1 centime.</p>
-
-                        <h3>5.2. Le Terminal de Trading Pro (Nexus-V2)</h3>
-                        <p>Une véritable place boursière décentralisée adossée au réseau. Ce terminal offre un affichage en temps réel via l'intégration des flux Binance et des graphiques TradingView. Il permet aux investisseurs de trader les crypto-actifs majeurs mondiaux (Bitcoin, Ethereum, BNB, etc.) directement contre l'AG-COIN (Paires: BTC/₳, ETH/₳). Les fonctionnalités incluent :</p>
-                        <ul class="styled-list">
-                            <li>Un effet de levier (Margin Trading) configurable jusqu'à x100.</li>
-                            <li>Une gestion algorithmique des risques avec Take Profit (TP) et Stop Loss (SL) exécutés par smart contract sans latence.</li>
-                        </ul>
-
-                        <h3>5.3. La Place de Marché P2P et Nexus-Shield</h3>
-                        <p>La digitalisation de l'économie locale passe par le commerce de pair-à-pair. Cette marketplace permet l'achat et la vente de biens, d'équipements, ou de services contre des AG-COIN. La sécurité est assurée par <strong>Nexus-Shield</strong>, un protocole d'entiercement (escrow) révolutionnaire. Lors d'une commande, les AG-COIN de l'acheteur sont verrouillés sur la blockchain. Ils ne sont débloqués et envoyés au vendeur que lorsque l'acheteur valide cryptographiquement la réception conforme de sa commande, éliminant 100% des fraudes en ligne.</p>
-
-                        <h3>5.4. Les Casinos Nexus (Provably Fair)</h3>
-                        <p>Un hub de divertissement Web3 intégré (Machines à sous, Crash games, Roulette, etc.). Contrairement aux casinos en ligne traditionnels "boîtes noires", les Casinos Nexus sont certifiés <strong>Provably Fair</strong>. Le code source des probabilités et le générateur de nombres aléatoires (RNG) sont inscrits en clair sur la blockchain. Les gains sont payés instantanément en AG-COIN, directement dans le wallet du joueur, sans demande de retrait manuelle ni blocage.</p>
-
-                        <h3>5.5. Le Coffre-Fort (Staking & Yield)</h3>
-                        <p>Pour inciter à la conservation de l'AG-COIN et réduire la pression vendeuse, les utilisateurs peuvent placer leurs actifs dans le Coffre-Fort. Des smart contracts garantissent des rendements attractifs basés sur la durée d'immobilisation (3 mois à 2%, 9 mois à 7%, 12 mois à 10%). Les fonds ainsi verrouillés sont utilisés par l'entreprise pour fournir la liquidité institutionnelle sur le terminal de trading Nexus-V2, générant les profits nécessaires au paiement des rendements.</p>
-                    </div>
-                </section>
-
-                <!-- SECTION 6 -->
-                <section id="risk" class="article-section">
-                    <div class="chapter-badge">6</div>
-                    <h2 class="section-title">Conformité Réglementaire et Gestion des Risques</h2>
-                    
-                    <div class="highlight-box">
-                        <h4><i class="fa-solid fa-scale-balanced"></i> Conformité Institutionnelle</h4>
-                        <p>L'ambition d'ATLAS & DUC CORPORATION est de devenir une institution pivot de la finance numérique. Cela exige une rigueur absolue en matière de conformité. Bien que l'architecture soit décentralisée techniquement (DLT), l'interface d'accès fiat (On/Off Ramp) intègre un module KYC (Know Your Customer) et AML (Anti-Money Laundering) automatisé. Toute conversion massive de Fiat vers l'AG-COIN (ou inversement) requiert une vérification d'identité conforme aux directives financières régionales de l'OHADA.</p>
-                        
-                        <p style="margin-top: 12px;">La structuration juridique au Burkina Faso (Koupéla) permet à l'entreprise d'interagir légalement avec les banques classiques (comme Coris Bank International pour le séquestre des fonds d'amorçage) et d'assurer une fiscalité transparente et citoyenne.</p>
-                    </div>
-                </section>
-
-                <!-- SECTION 7 -->
-                <section id="concl" class="article-section">
-                    <div class="chapter-badge">7</div>
-                    <h2 class="section-title">Conclusion et Vision Future</h2>
-                    <div class="content-card" style="border-bottom: 4px solid var(--sky-dark);">
-                        <p>Le réseau Nexus Core et sa monnaie native, l'AG-COIN (₳), ne constituent pas une simple itération de plus dans l'univers cryptographique. C'est un changement de paradigme. En combinant la souveraineté d'une blockchain Layer-1 ultra-rapide (consensus PoA), la stabilité initiale d'un actif indexé sur l'économie réelle (1 ₳ = 1 FCFA), et un potentiel d'appréciation mécanique via notre futur algorithme de croissance organique soutenu par 100 milliards d'unités sous contrôle stratégique, ATLAS & DUC CORPORATION pose les fondations de la finance de demain.</p>
-                        
-                        <p>Ce livre blanc représente l'engagement architectural d'ATLAS & DUC CORPORATION à fournir un outil d'émancipation financière complet, de la sécurisation de l'épargne (Staking) à la fluidité du commerce (Market P2P) en passant par la finance de marché (Trading Pro).</p>
-                        
-                        <div class="disclaimer-text">
-                            <strong>Avis de non-responsabilité (Disclaimer) :</strong> Ce livre blanc est fourni à titre d'information uniquement et ne constitue pas un prospectus financier, ni une sollicitation d'investissement au sens des lois sur les valeurs mobilières. Les projections concernant l'algorithme de croissance organique et l'évolution du prix plancher de l'AG-COIN sont basées sur des modèles mathématiques et des hypothèses de marché qui peuvent évoluer. ATLAS & DUC CORPORATION se réserve le droit de mettre à jour les protocoles techniques pour assurer la sécurité et la pérennité du réseau.
-                        </div>
-                    </div>
-                </section>
-                
-            </div>
+            <main class="flex-1 min-w-0 space-y-5 fade-in pb-10">
+                <div id="chaptersContainer" class="space-y-5"></div>
+            </main>
         </div>
     </div>
 
-    <button onclick="exportToMainActivityPDF()" class="fab-download" id="pdfBtn">
-        <i class="fa-solid fa-file-pdf"></i> GÉNÉRER LE DOSSIER PDF
+    <button type="button" onclick="exportToMainActivityPDF()" id="pdfBtn" class="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-hydraDark hover:bg-hydraOrange text-white px-4 py-2.5 rounded-full text-[10.5px] font-bold shadow-lg transition-all border border-slate-700 hover:border-hydraOrange">
+        <i class="fa-solid fa-file-pdf text-hydraOrangeLight"></i>
+        <span data-key="fab_pdf">Télécharger le PDF</span>
     </button>
 
-    <footer>
-        <div class="container">
-            <img src="https://i.imgur.com/Tc7Jzx3.jpeg" alt="Logo Atlas & Duc Corporation" class="footer-logo">
-            <p class="footer-text">© 2026 ATLAS & DUC CORPORATION - Tous droits réservés.</p>
-            <p class="footer-sub">Architecture Blockchain Souveraine Layer-1 • Protocole PoA • Base58 Secure</p>
+    <footer class="bg-hydraDark border-t border-slate-800 mt-auto py-8 px-4 text-center no-print">
+        <div class="max-w-4xl mx-auto flex flex-col items-center gap-3">
+            <div class="flex items-center gap-2.5">
+                <img src="https://i.imgur.com/Tc7Jzx3.jpeg" alt="Atlas &amp; Duc Corporation" class="h-9 w-9 rounded-full border border-hydraOrange/70 object-cover">
+                <div class="text-left">
+                    <div class="text-white font-black text-xs tracking-wider uppercase">Atlas &amp; Duc Corporation</div>
+                    <div data-key="footer_sub" class="text-hydraOrangeLight text-[9px] font-semibold uppercase tracking-widest">Monnaie Native ₳ • Nexus Core Layer-1 (1 ₳ = 1 XOF)</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 text-[10.5px] font-semibold text-slate-400 mt-1">
+                <a href="NexusScan.html" data-key="nav_home" class="hover:text-hydraOrangeLight transition-colors">Accueil</a>
+                <a href="whitepaper.html" data-key="nav_wp" class="text-hydraOrangeLight">Livre Blanc</a>
+                <a href="documentation.html" data-key="nav_doc" class="hover:text-hydraOrangeLight transition-colors">Documentation</a>
+                <a href="api.html" data-key="nav_api" class="hover:text-hydraOrangeLight transition-colors">API RPC</a>
+                <a href="support.html" data-key="nav_support" class="hover:text-hydraOrangeLight transition-colors">Support</a>
+                <a href="privacy.html" data-key="nav_privacy" class="hover:text-hydraOrangeLight transition-colors">Confidentialité</a>
+                <a href="wallet_cgu.html" data-key="nav_cgu" class="hover:text-hydraOrangeLight transition-colors">CGU Wallet</a>
+            </div>
+
+            <p data-key="footer_copy" class="text-[9.5px] text-slate-500 mt-2">&copy; 2026 Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025). Bobo-Dioulasso &amp; Koupéla, Burkina Faso.</p>
         </div>
     </footer>
 
     <script>
-        // Smooth scroll pour la Table des Matières
-        document.querySelectorAll('.toc-list a').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
+        'use strict';
 
-        // Mise en surbrillance au défilement
-        window.addEventListener('scroll', () => {
-            let sections = document.querySelectorAll('.article-section');
-            let navLinks = document.querySelectorAll('.toc-list a');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (scrollY >= sectionTop - 120) {
-                    current = section.getAttribute('id');
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            });
+        }
+
+        const uiStrings = {
+            fr: {
+                nav_home: "Accueil",
+                nav_wp: "Livre Blanc",
+                nav_doc: "Documentation",
+                nav_api: "API RPC",
+                nav_support: "Support",
+                nav_privacy: "Confidentialité",
+                nav_cgu: "CGU Wallet",
+                btn_pdf: "PDF",
+                btn_print: "Imprimer",
+                fab_pdf: "Télécharger le PDF",
+                hero_kicker: "Atlas & Duc Corporation • Récépissé N° PHUE-3539/2025",
+                hero_title: "Livre Blanc Officiel — Monnaie Native <span class='text-hydraOrangeLight'>₳</span>",
+                hero_subtitle: "Spécification institutionnelle, cryptographique et économique de la monnaie native souveraine <strong>₳</strong> (unité atomique <code>microA</code>, précision 6 décimales), émise exclusivement dans le bloc Genesis de la blockchain propriétaire <strong>Nexus Core Layer-1</strong> (<code>Chain ID 9012</code>, consensus PoA, offre fixe immuable de <strong>100 milliards ₳</strong>, zéro burn, recirculation automatique vers la trésorerie centrale, parité interne de référence <code>1 ₳ = 1 XOF</code>).",
+                stat1_label: "Classification",
+                stat1_val: "Monnaie Native (Coin)",
+                stat2_label: "Offre Genesis Fixe",
+                stat3_label: "Parité & Précision",
+                stat4_label: "Politique d'Émission",
+                stat4_val: "0 % Inflation • 0 Burn",
+                sidebar_title: "Sommaire (20 Chapitres)",
+                sidebar_cgu_link: "Consulter les CGU Wallet",
+                sidebar_contact: "Contact Officiel",
+                footer_sub: "Monnaie Native ₳ • Nexus Core Layer-1 (1 ₳ = 1 XOF)",
+                footer_copy: "© 2026 Atlas & Duc Corporation (Récépissé N° PHUE-3539/2025). Bobo-Dioulasso & Koupéla, Burkina Faso.",
+                search_placeholder: "Rechercher un chapitre...",
+                ref_label: "Invariant technique :",
+                h_vision: "1. Vision Fondamentale & Justification",
+                h_crypto: "2. Spécification Cryptographique & Protocole",
+                h_econ: "3. Mécanique Monétaire & Flux en Boucle Fermée",
+                h_gov: "4. Résilience, Conformité & Garanties"
+            },
+            en: {
+                nav_home: "Home",
+                nav_wp: "Whitepaper",
+                nav_doc: "Documentation",
+                nav_api: "RPC API",
+                nav_support: "Support",
+                nav_privacy: "Privacy Policy",
+                nav_cgu: "Wallet Terms",
+                btn_pdf: "PDF",
+                btn_print: "Print",
+                fab_pdf: "Download PDF",
+                hero_kicker: "Atlas & Duc Corporation • Receipt N° PHUE-3539/2025",
+                hero_title: "Official Whitepaper — Native Coin <span class='text-hydraOrangeLight'>₳</span>",
+                hero_subtitle: "Institutional, cryptographic, and economic specification of the sovereign native coin <strong>₳</strong> (atomic unit <code>microA</code>, 6-decimal precision), minted exclusively in the Genesis block of the proprietary <strong>Nexus Core Layer-1</strong> blockchain (<code>Chain ID 9012</code>, PoA consensus, fixed immutable supply of <strong>100 billion ₳</strong>, zero burning, automatic recirculation to the central treasury, internal reference parity <code>1 ₳ = 1 XOF</code>).",
+                stat1_label: "Classification",
+                stat1_val: "Native Coin (Layer-1)",
+                stat2_label: "Fixed Genesis Supply",
+                stat3_label: "Parity & Precision",
+                stat4_label: "Issuance Policy",
+                stat4_val: "0% Inflation • 0 Burn",
+                sidebar_title: "Contents (20 Chapters)",
+                sidebar_cgu_link: "Read Wallet Terms",
+                sidebar_contact: "Official Contact",
+                footer_sub: "Native Coin ₳ • Nexus Core Layer-1 (1 ₳ = 1 XOF)",
+                footer_copy: "© 2026 Atlas & Duc Corporation (Receipt N° PHUE-3539/2025). Bobo-Dioulasso & Koupéla, Burkina Faso.",
+                search_placeholder: "Search chapters...",
+                ref_label: "Technical invariant:",
+                h_vision: "1. Core Vision & Rationale",
+                h_crypto: "2. Cryptographic & Protocol Specification",
+                h_econ: "3. Monetary Mechanics & Closed-Loop Flows",
+                h_gov: "4. Resilience, Compliance & Guarantees"
+            }
+        };
+
+        const chaptersData = [
+            {
+                id: "ch-1", num: "01",
+                fr: {
+                    short: "1. Résumé Exécutif & Souveraineté",
+                    title: "Chapitre 1 — Résumé Exécutif, Souveraineté Monétaire et Mandat de la Monnaie Native ₳",
+                    vision: "Le présent Livre Blanc définit de manière exhaustive, formelle et opposable l'architecture économique, mathématique et cryptographique de la monnaie native ₳, émise exclusivement au sein de la blockchain propriétaire Nexus Core Layer-1 (Chain ID 9012), conçue, opérée et maintenue par Atlas & Duc Corporation (anciennement Atlas Groupe International, récépissé officiel N° PHUE-3539/2025 du 11 juillet 2025, siège social à Bobo-Dioulasso, adresse postale BP 131 Koupéla, Burkina Faso, sous la direction de son Président Fondateur et Directeur Général, Yougma Thierry Joël). Contrairement aux actifs numériques spéculatifs dépourvus d'ancrage réel ou aux jetons secondaires dépendants de réseaux étrangers congestionnés, ₳ est conçue dès son origine comme une monnaie numérique native d'infrastructure souveraine capable de soutenir la vélocité des échanges quotidiens, le règlement instantané de valeur et la comptabilité numérique de précision à l'échelle de l'Afrique de l'Ouest et de l'espace UEMOA.",
+                    crypto: "Sur le plan protocolaire, ₳ ne dépend d'aucun contrat intelligent tiers (ni ERC-20, ni BEP-20, ni TRC-20, ni jeton de couche secondaire). Elle est codée nativement dans le moteur d'état NexusLedgerState du nœud Nexus Core Layer-1. Chaque unité de ₳ obéit à une arithmétique entière exacte (BigInt) en microA (1 ₳ = 1 000 000 microA), sous protection cryptographique de la courbe elliptique secp256k1 et encodage public canonique Base58 sur 44 caractères avec préfixe « ADC ». Toute opération de transfert est soumise à une validation ECDSA sur condensat SHA-256 avant son admission dans la file d'attente (mempool) et son scellement définitif dans un bloc Proof of Authority.",
+                    econ: "La politique monétaire de ₳ repose sur trois piliers intangibles : (1) une offre totale plafonnée de façon immuable dès le bloc Genesis à exactement 100 000 000 000 ₳ (cent milliards d'unités), sans inflation future ni minage créateur de monnaie additionnelle ; (2) une politique stricte de zéro destruction monétaire (zero coin burning) dans laquelle tous les frais de réseau et prélèvements protocolaires recirculent automatiquement vers le nœud de trésorerie centrale afin de préserver intégralement la masse monétaire en boucle fermée ; et (3) une parité interne fixe de référence établie à 1 ₳ = 1 XOF (FCFA) éliminant le risque de volatilité spéculative pour les utilisateurs et commerçants.",
+                    gov: "L'ensemble de cette architecture monétaire est documenté et mis en cohérence stricte avec les Conditions Générales d'Utilisation de l'application mobile non dépositaire Nexus Wallet (wallet_cgu.html), la Politique de Confidentialité (privacy.html) et l'explorateur public NexusScan (NexusScan.html). Ce document ne constitue ni un prospectus d'investissement spéculatif ni une promesse de cotation sur des bourses externes non régulées : ₳ opère en circuit fermé souverain sous la gouvernance technique et juridique d'Atlas & Duc Corporation.",
+                    tech: "Actif : ₳ (Native Coin) | Réseau : Nexus Core L1 (ID 9012) | Supply : 100 000 000 000 ₳ | Parité : 1 ₳ = 1 XOF"
+                },
+                en: {
+                    short: "1. Executive Summary",
+                    title: "Chapter 1 — Executive Summary, Monetary Sovereignty, and Mandate of the Native Coin ₳",
+                    vision: "This Whitepaper formally and exhaustively specifies the economic, mathematical, and cryptographic architecture of the native coin ₳, issued exclusively on the proprietary Nexus Core Layer-1 blockchain (Chain ID 9012), engineered and operated by Atlas & Duc Corporation (formerly Atlas Groupe International, official receipt N° PHUE-3539/2025 of July 11, 2025, headquartered in Bobo-Dioulasso with postal address BP 131 Koupéla, Burkina Faso, led by President Founder and CEO Yougma Thierry Joël). Unlike speculative tokens resting on congested foreign networks, ₳ is engineered from inception as a sovereign native infrastructure coin built for high-velocity everyday settlements and precision accounting across West Africa and the WAEMU region.",
+                    crypto: "At the protocol layer, ₳ depends on no third-party smart contract standard (no ERC-20, BEP-20, or TRC-20). It is natively embedded inside the NexusLedgerState engine of the Nexus Core Layer-1 node. Every ₳ unit relies on exact integer BigInt arithmetic denominated in microA (1 ₳ = 1,000,000 microA), secured by the secp256k1 elliptic curve and canonical 44-character 'ADC'-prefixed Base58 public addresses. Every transfer requires ECDSA signature verification over a SHA-256 digest before mempool admission and Proof of Authority block sealing.",
+                    econ: "The monetary policy of ₳ rests on three immutable pillars: (1) a permanently capped Genesis supply of exactly 100,000,000,000 ₳ (one hundred billion units), with zero future inflation or block-reward minting; (2) a strict zero coin-burning policy under which all network fees automatically recirculate back to the central treasury node to preserve total closed-loop supply; and (3) a fixed internal reference parity of 1 ₳ = 1 XOF (FCFA) eliminating speculative volatility for merchants and end users.",
+                    gov: "This entire monetary architecture aligns seamlessly with the Terms of Use of the non-custodial Nexus Wallet mobile app (wallet_cgu.html), the Privacy Policy (privacy.html), and the public NexusScan explorer (NexusScan.html). This paper is neither a speculative investment prospectus nor a commitment to list on external exchanges: ₳ operates strictly in a sovereign closed loop under Atlas & Duc Corporation's technical and legal stewardship.",
+                    tech: "Asset: ₳ (Native Coin) | Network: Nexus Core L1 (ID 9012) | Supply: 100,000,000,000 ₳ | Parity: 1 ₳ = 1 XOF"
+                }
+            },
+            {
+                id: "ch-2", num: "02",
+                fr: {
+                    short: "2. Classification Coin vs Token",
+                    title: "Chapitre 2 — Ontologie Technique : Distinction Fondamentale entre Monnaie Native (Coin) ₳ et Jeton (Token)",
+                    vision: "Une confusion sémantique fréquente dans l'industrie numérique consiste à désigner indifféremment tout actif cryptographique par le terme « jeton » (token). Dans l'architecture d'Atlas & Duc Corporation, cette distinction est fondamentale et strictement appliquée : ₳ n'est en aucun cas un jeton. ₳ est exclusivement une monnaie native (native coin) de couche 1, au même titre ontologique que BTC sur Bitcoin ou ETH sur Ethereum. Un jeton existe uniquement sous la forme d'une table de correspondance logicielle (mapping) stockée à l'intérieur d'un contrat intelligent déployé sur une blockchain hôte ; si le contrat intelligent est compromis ou si la blockchain hôte subit une congestion critique, le jeton devient inutilisable.",
+                    crypto: "À l'inverse, la monnaie native ₳ est la variable comptable primaire inscrite directement dans la structure fondamentale balances du registre persistant ledger_mainnet.json de Nexus Core Layer-1. Aucun smart contract ne peut créer, détruire ou modifier arbitrairement le solde natif ₳ d'une adresse sans passer par les primitives transactionnelles validées par le consensus du nœud principal et signées cryptographiquement par le détenteur légitime de la clé privée secp256k1 associée.",
+                    econ: "En tant que monnaie native, ₳ joue simultanément quatre rôles économiques structurels qu'aucun jeton secondaire ne peut cumuler avec la même souveraineté : (1) unité de compte interne canonique pour l'ensemble du réseau ; (2) moyen de règlement final pair-à-pair sans intermédiaire bancaire ; (3) carburant transactionnel exclusif acquittant les frais d'exécution réseau et les appels aux contrats intelligents « ADCC » ; et (4) réserve de valeur interne adossée à une offre fixe immuable de 100 milliards d'unités en boucle fermée.",
+                    gov: "Dans toute communication institutionnelle, interface utilisateur (Nexus Wallet, NexusScan, API RPC), documentation juridique ou pièce réglementaire, le symbole canonique « ₳ » identifie exclusivement cette monnaie native de couche 1. Cette rigueur terminologique protège les utilisateurs contre toute ambiguïté sur la nature réelle, la liquidité et la sécurité de l'actif détenu.",
+                    tech: "Statut : Native Coin Layer-1 | Non-ERC20 / Non-BEP20 | Symbole unique : ₳ | Stockage : ledger_mainnet.json"
+                },
+                en: {
+                    short: "2. Coin vs Token Taxonomy",
+                    title: "Chapter 2 — Technical Ontology: Fundamental Distinction Between Native Coin ₳ and Tokens",
+                    vision: "A common semantic error in the digital asset industry labels every cryptographic unit a 'token'. Inside Atlas & Duc Corporation's architecture, this distinction is strictly enforced: ₳ is never a token. ₳ is exclusively a Layer-1 native coin, holding the same ontological rank as BTC on Bitcoin or ETH on Ethereum. A token exists merely as a software mapping inside a smart contract deployed atop a host chain; if that host chain clogs or the contract fails, the token inherits every failure.",
+                    crypto: "By contrast, the native coin ₳ is the primary accounting variable recorded directly inside the root balances map of Nexus Core Layer-1's persistent ledger_mainnet.json. No smart contract can arbitrarily mint, burn, or alter an address's native ₳ balance outside consensus-validated primitives signed by the legitimate secp256k1 private key holder.",
+                    econ: "As a native coin, ₳ simultaneously fulfills four structural monetary roles: (1) canonical network unit of account; (2) final peer-to-peer settlement instrument; (3) exclusive transactional fuel paying network execution fees and 'ADCC' smart-contract invocations; and (4) internal closed-loop reserve anchored to a fixed 100-billion-unit Genesis cap.",
+                    gov: "Across all institutional disclosures, client interfaces (Nexus Wallet, NexusScan, RPC API), legal agreements, and regulatory filings, the single canonical symbol '₳' designates this sovereign Layer-1 native coin exclusively.",
+                    tech: "Status: Layer-1 Native Coin | Non-ERC20 / Non-BEP20 | Canonical symbol: ₳ | Storage: ledger_mainnet.json"
+                }
+            },
+            {
+                id: "ch-3", num: "03",
+                fr: {
+                    short: "3. Bloc Genesis & 100 Milliards",
+                    title: "Chapitre 3 — Genèse de la Masse Monétaire : Bloc Genesis et Plafond Absolu de 100 000 000 000 ₳",
+                    vision: "L'intégralité de l'offre monétaire maximale de ₳ a été forgée en une seule et unique opération déterministe lors de l'initialisation du bloc Genesis (index 0, identifiant immuable « NEXUS_GENESIS ») de la blockchain Nexus Core Layer-1. Ce plafond absolu est rigoureusement arrêté à 100 000 000 000 ₳ (cent milliards d'unités), soit exactement 100 000 000 000 000 000 microA (cent quadrillions d'unités atomiques entières).",
+                    crypto: "Le protocole ne comporte aucune fonction de frappe monétaire dynamique (aucune instruction mint() exposée en JSON-RPC ni accessible via un contrat intelligent ADCC). Le validateur vérifie mathématiquement à chaque bloc que la somme des soldes individuels de toutes les adresses du réseau ajoutée à la réserve de trésorerie centrale demeure strictement égale au montant émis dans le bloc Genesis : la conservation de la masse monétaire est un invariant dur du code source.",
+                    econ: "L'allocation initiale intégrale au nœud de trésorerie centrale (central treasury node) élimine toute distribution anarchique ou pré-minage opaque. Cette réserve souveraine de 100 milliards d'₳ assure une capacité de liquidité suffisante pour accompagner l'adoption économique de millions d'utilisateurs quotidiens, de commerçants, d'entreprises locales et de services numériques de la zone UEMOA sans jamais souffrir de pénurie de numéraire numérique.",
+                    gov: "Tout auditeur indépendant peut vérifier à tout instant l'immuabilité du bloc 0 (« NEXUS_GENESIS ») et la constance mathématique de la masse monétaire totale via l'explorateur public NexusScan ou en interrogeant les points de terminaison JSON-RPC de Nexus Core Layer-1.",
+                    tech: "Bloc 0 : NEXUS_GENESIS | Supply totale : 100 000 000 000 ₳ | microA totaux : 10¹⁷ | Inflation future : 0 %"
+                },
+                en: {
+                    short: "3. Genesis Block & 100B Cap",
+                    title: "Chapter 3 — Monetary Supply Genesis: Genesis Block and Absolute Cap of 100,000,000,000 ₳",
+                    vision: "The entire maximum supply of ₳ was forged in one deterministic operation during initialization of the Genesis block (index 0, immutable ID 'NEXUS_GENESIS') on Nexus Core Layer-1. This absolute ceiling stands permanently at 100,000,000,000 ₳ (one hundred billion units), equal to exactly 100,000,000,000,000,000 atomic microA.",
+                    crypto: "The protocol contains zero dynamic minting functions (no mint() method exposed via JSON-RPC or callable by any ADCC smart contract). Validators enforce conservation at every block: the sum of all user balances plus the central treasury reserve must strictly equal the Genesis issuance.",
+                    econ: "Assigning the initial Genesis allocation to the central treasury node prevents chaotic dumps and opaque pre-mining. This 100-billion-₳ sovereign reserve provides deep settlement liquidity capable of supporting millions of daily users, merchants, and enterprises across the WAEMU region without ever facing digital currency shortages.",
+                    gov: "Any independent auditor may inspect block 0 ('NEXUS_GENESIS') and confirm total supply constancy at any time via NexusScan or Nexus Core Layer-1 JSON-RPC endpoints.",
+                    tech: "Block 0: NEXUS_GENESIS | Total supply: 100,000,000,000 ₳ | Total microA: 10¹⁷ | Future inflation: 0%"
+                }
+            },
+            {
+                id: "ch-4", num: "04",
+                fr: {
+                    short: "4. Unité Atomique microA (BigInt)",
+                    title: "Chapitre 4 — Précision Comptable Absolue : Unité Atomique microA et Arithmétique Entière BigInt",
+                    vision: "Les systèmes financiers classiques et de nombreuses applications Web3 souffrent de bugs critiques liés à l'utilisation de nombres à virgule flottante binaire (standard IEEE 754), où des opérations simples comme 0.1 + 0.2 produisent des erreurs résiduelles d'arrondi. Pour une monnaie native souveraine conçue pour des millions de micro-transactions quotidiennes, toute dérive d'arrondi est mathématiquement inacceptable.",
+                    crypto: "La monnaie native ₳ adopte une granularité fixe et invariable de six décimales (DECIMALS = 6, ONE_A_IN_MICRO = 1_000_000n). En interne, le nœud Nexus Core Layer-1 ainsi que le moteur comptable NexusLedgerState ne manipulent jamais de nombres décimaux : chaque solde, montant transféré et frais de réseau est représenté, additionné, soustrait et persisté exclusivement sous la forme d'un entier exact BigInt (ou BigInteger en Kotlin dans Nexus Wallet) exprimé en microA.",
+                    econ: "La plus petite fraction indivisible de la monnaie native est donc 1 microA = 0,000001 ₳ (un millionième de franc CFA à la parité fixe 1 ₳ = 1 XOF). Cette précision permet d'exécuter sans frottement des micropaiements de haute fréquence, des facturations exactes à la seconde ou des répartitions de frais microscopiques tout en garantissant une intégrité comptable de niveau bancaire.",
+                    gov: "Lors de chaque appel JSON-RPC nexus_getBalance([address]), le serveur renvoie conjointement la valeur atomique exacte (microA), la chaîne formatée à six décimales (formatted) et l'équivalent indicatif en XOF (parityXOF), assurant une transparence totale entre le calcul machine et l'affichage humain.",
+                    tech: "DECIMALS : 6 | ONE_A_IN_MICRO : 1_000_000n | Type serveur : BigInt exact | Type client Android : BigInteger / Long"
+                },
+                en: {
+                    short: "4. Atomic microA & BigInt",
+                    title: "Chapter 4 — Absolute Accounting Precision: Atomic microA Unit and Exact BigInt Arithmetic",
+                    vision: "Conventional financial apps often suffer subtle bugs from binary floating-point math (IEEE 754), where trivial sums like 0.1 + 0.2 yield rounding drift. For a sovereign native coin built for millions of daily micro-payments, rounding drift is mathematically unacceptable.",
+                    crypto: "The native coin ₳ uses a fixed, immutable precision of six decimal places (DECIMALS = 6, ONE_A_IN_MICRO = 1,000,000n). Internally, Nexus Core Layer-1 and NexusLedgerState never compute with floats: every balance, transfer amount, and fee is processed and persisted purely as an exact integer BigInt (or BigInteger in Kotlin inside Nexus Wallet) denominated in microA.",
+                    econ: "The smallest indivisible unit is 1 microA = 0.000001 ₳ (one-millionth of an XOF at 1 ₳ = 1 XOF parity). This enables frictionless high-frequency micropayments, exact usage billing, and ultra-low fee calculations with bank-grade conservation.",
+                    gov: "Every JSON-RPC nexus_getBalance([address]) call returns both the exact integer microA balance, the 6-decimal formatted display string, and the XOF reference value (parityXOF), eliminating mismatch between ledger state and UI.",
+                    tech: "DECIMALS: 6 | ONE_A_IN_MICRO: 1,000,000n | Server type: exact BigInt | Android client: BigInteger / Long"
+                }
+            },
+            {
+                id: "ch-5", num: "05",
+                fr: {
+                    short: "5. Zéro Burn & Recirculation",
+                    title: "Chapitre 5 — Politique de Zéro Destruction (Zero Burn) et Recirculation Automatique vers la Trésorerie Centrale",
+                    vision: "Contrairement à de nombreux protocoles spéculatifs qui pratiquent la destruction définitive de pièces (coin burning) afin de provoquer artificiellement une rareté spéculative à court terme, la monnaie native ₳ applique une doctrine monétaire strictement conservatrice et durable : zéro burn, zéro destruction monétaire définitive. Aucun microA émis dans le bloc Genesis ne quitte jamais définitivement la masse monétaire du réseau.",
+                    crypto: "Au moment précis où une transaction est scellée dans un bloc par la routine forgeBlock() du nœud validateur, le montant atomique des frais d'exécution (feeMicro) débité sur le compte de l'expéditeur n'est ni supprimé ni envoyé vers une adresse morte inaccessible. Il est automatiquement crédité, dans la même transition atomique de NexusLedgerState, sur le compte du nœud de trésorerie centrale (central treasury node).",
+                    econ: "Ce mécanisme de recirculation automatique en boucle fermée assure l'équilibre macroéconomique perpétuel de l'écosystème : la masse monétaire totale reste figée à exactement 100 000 000 000 ₳ siècle après siècle. Les frais ainsi recirculés financent la maintenance des serveurs validateurs, la sécurité cryptographique, la continuité énergétique solaire et la stabilité opérationnelle du réseau sans jamais nécessiter de création monétaire inflationniste.",
+                    gov: "La vérifiabilité de cette politique est totale : la somme mathématique de tous les soldes circulants et du solde de la trésorerie centrale ne diminue jamais et n'augmente jamais. Toute tentative de modification logicielle introduisant un burn serait immédiatement détectable lors de l'audit public de l'état de la chaîne.",
+                    tech: "Coin Burning : INTERDIT (0 Burn) | Destination des frais : Nœud de Trésorerie Centrale | Conservation : 100 % exacte"
+                },
+                en: {
+                    short: "5. Zero Burn & Recirculation",
+                    title: "Chapter 5 — Zero Coin-Burning Policy and Automatic Recirculation to the Central Treasury",
+                    vision: "Unlike speculative networks that permanently destroy coins (coin burning) to manufacture artificial scarcity, the native coin ₳ enforces a sustainable, conservative monetary doctrine: zero coin burning. Not a single microA forged in the Genesis block ever permanently vanishes from total supply.",
+                    crypto: "When forgeBlock() seals a transaction on a validator node, the atomic execution fee (feeMicro) deducted from the sender is neither deleted nor sent to an unspendable dead address. It is atomically credited inside the exact same NexusLedgerState transition to the central treasury node.",
+                    econ: "This closed-loop recirculation preserves perpetual macroeconomic balance: total supply stays fixed at exactly 100,000,000,000 ₳ indefinitely. Recirculated fees sustain validator infrastructure, cryptographic security, solar power uptime, and ecosystem maintenance without inflationary printing.",
+                    gov: "This invariant is fully auditable: the sum of all circulating balances plus the central treasury balance neither shrinks nor inflates over time.",
+                    tech: "Coin Burning: PROHIBITED (0 Burn) | Fee destination: Central Treasury Node | Conservation: 100% exact"
+                }
+            },
+            {
+                id: "ch-6", num: "06",
+                fr: {
+                    short: "6. Parité Fixe 1 ₳ = 1 XOF",
+                    title: "Chapitre 6 — Ancrage Monétaire de Référence : Parité Stricte 1 ₳ = 1 XOF (FCFA) et Circuit Fermé",
+                    vision: "L'un des principaux freins à l'adoption des monnaies numériques en Afrique de l'Ouest réside dans la volatilité extrême des cours, qui empêche un commerçant ou un ménage de prévoir la valeur réelle de sa trésorerie d'une heure à l'autre. Pour lever définitivement cet obstacle cognitif et économique, ₳ est indexée en interne selon une parité fixe de référence rigoureusement calibrée sur le Franc CFA de l'UEMOA : 1 ₳ = 1 XOF.",
+                    crypto: "Sur le plan technique, les en-têtes JSON-RPC 2.0 échangés entre Nexus Wallet et les nœuds validateurs de Nexus Core Layer-1 intègrent explicitement cette référence de parité. L'absence de cotation sur des plateformes d'échange centralisées ou décentralisées externes (no external exchange listings) isole structurellement la monnaie native ₳ des attaques spéculatives de type « pump and dump » et des arbitrages destructeurs de valeur.",
+                    econ: "Pour l'utilisateur final, la lisibilité est immédiate : un bien facturé 5 000 FCFA correspond exactement à 5 000 ₳ dans le portefeuille Nexus Wallet, avec un affichage simultané de la contre-valeur en XOF. Cette stabilité d'unité de compte favorise le commerce réel, la facturation des services, la comptabilité transparente et l'épargne numérique sans exposition au risque de change dollar/FCFA.",
+                    gov: "Conformément aux Conditions Générales d'Utilisation (wallet_cgu.html), cette parité interne de référence constitue un repère comptable et fonctionnel propre à l'écosystème fermé d'Atlas & Duc Corporation, distinct d'un instrument financier spéculatif.",
+                    tech: "Parité interne : 1 ₳ = 1 XOF (FCFA) | Cotation externe : Aucune (circuit fermé souverain) | Volatilité : Neutralisée"
+                },
+                en: {
+                    short: "6. Fixed Parity 1 ₳ = 1 XOF",
+                    title: "Chapter 6 — Reference Monetary Anchor: Fixed 1 ₳ = 1 XOF (FCFA) Parity and Closed Loop",
+                    vision: "Extreme price volatility remains the greatest barrier preventing West African merchants and households from adopting digital currencies for daily accounting. To eliminate this friction permanently, ₳ enforces a fixed internal reference parity aligned with the WAEMU CFA Franc: 1 ₳ = 1 XOF.",
+                    crypto: "JSON-RPC 2.0 headers exchanged between Nexus Wallet and Nexus Core Layer-1 validator nodes explicitly carry this parity reference. Having no external exchange listings structurally shields ₳ from speculative pump-and-dump attacks and external arbitrage volatility.",
+                    econ: "For end users, comprehension is instantaneous: a 5,000 FCFA invoice equals exactly 5,000 ₳ inside Nexus Wallet. This unit-of-account stability supports real commerce, service billing, transparent bookkeeping, and digital savings without USD/XOF FX risk.",
+                    gov: "Consistent with the Wallet Terms of Use (wallet_cgu.html), this fixed parity acts as an internal accounting and functional benchmark inside Atlas & Duc Corporation's sovereign closed loop.",
+                    tech: "Internal parity: 1 ₳ = 1 XOF (FCFA) | External listings: None (sovereign closed loop) | Volatility: Neutralized"
+                }
+            },
+            {
+                id: "ch-7", num: "07",
+                fr: {
+                    short: "7. Modélisation Mathématique",
+                    title: "Chapitre 7 — Modélisation Mathématique de l'Invariant de Masse Monétaire et de Vélocité",
+                    vision: "La stabilité et la prévisibilité de la monnaie native ₳ reposent sur des équations de conservation vérifiables en permanence à chaque index de bloc $k$. Plutôt que de dépendre d'oracles externes fragiles ou d'ajustements discrétionnaires opaques, l'architecture monétaire de Nexus Core Layer-1 s'appuie sur des invariants algébriques stricts directement contrôlés par la machine à états.",
+                    crypto: "Pour tout bloc $k \\ge 0$ scellé sur la chaîne, si $B_i(k)$ représente le solde entier en microA du compte utilisateur $i$, $T(k)$ le solde atomique du nœud de trésorerie centrale et $S_{\\text{genesis}} = 10^{17}$ microA la masse monétaire initiale, la loi fondamentale de conservation et de recirculation sans burn s'exprime ainsi :",
+                    econ: "Lorsque l'écosystème mesure l'activité économique réelle (volume transactionnel journalier $V_{tx}$, liquidité interne active et vélocité de circulation), les frais recirculés alimentent continuellement la trésorerie centrale sans jamais altérer la constance de $S_{\\text{genesis}}$ ni compromettre la parité opérationnelle de référence.",
+                    gov: "Ces équations constituent le cahier des charges mathématique imposable à toute future mise à jour du nœud Nexus Core Layer-1, garantissant qu'aucune régression logicielle ne puisse rompre l'équilibre comptable de la monnaie native ₳.",
+                    math: "$$ \\sum_{i=1}^{N} B_i(k) + T(k) = S_{\\text{genesis}} = 100\\,000\\,000\\,000 \\times 10^6\\text{ microA} \\quad \\forall k \\ge 0 $$",
+                    tech: "Invariant : Somme(Soldes) + Trésorerie = 10¹⁷ microA | Burn : F_burn = 0 | Recirculation : ΔT(k) = Σ feeMicro(k)"
+                },
+                en: {
+                    short: "7. Mathematical Modeling",
+                    title: "Chapter 7 — Mathematical Modeling of Monetary Supply Conservation and Velocity",
+                    vision: "Stability and predictability of the native coin ₳ rest on algebraic conservation invariants verified at every block index $k$. Rather than trusting fragile external oracles, Nexus Core Layer-1 enforces strict mathematical laws directly inside its state machine.",
+                    crypto: "For every sealed block $k \\ge 0$, where $B_i(k)$ is user account $i$'s integer microA balance, $T(k)$ is the central treasury node balance, and $S_{\\text{genesis}} = 10^{17}$ microA is initial supply, the zero-burn conservation law holds:",
+                    econ: "As real economic activity expands (daily transfer volume $V_{tx}$ and internal velocity), recirculated fees continuously fund central treasury reserves without ever altering $S_{\\text{genesis}}$ or disturbing internal reference parity.",
+                    gov: "These equations serve as the binding mathematical specification for every future upgrade of Nexus Core Layer-1, preventing any software regression from breaking supply integrity.",
+                    math: "$$ \\sum_{i=1}^{N} B_i(k) + T(k) = S_{\\text{genesis}} = 100\\,000\\,000\\,000 \\times 10^6\\text{ microA} \\quad \\forall k \\ge 0 $$",
+                    tech: "Invariant: Sum(Balances) + Treasury = 10¹⁷ microA | Burn: F_burn = 0 | Recirculation: ΔT(k) = Σ feeMicro(k)"
+                }
+            },
+            {
+                id: "ch-8", num: "08",
+                fr: {
+                    short: "8. Cryptographie secp256k1",
+                    title: "Chapitre 8 — Cryptographie Asymétrique sur Courbe Elliptique secp256k1 et Intégrité ECDSA",
+                    vision: "La souveraineté réelle d'une monnaie numérique se mesure à la solidité des preuves mathématiques qui protègent chaque unité contre l'usurpation ou la falsification. La monnaie native ₳ adopte la courbe elliptique standard secp256k1, reconnue mondialement pour son excellence cryptographique, sa rapidité de calcul sur terminaux mobiles Android et sa résistance éprouvée aux attaques classiques.",
+                    crypto: "Chaque paire de clés est générée localement à partir d'une entropie cryptographique sécurisée sur l'appareil de l'utilisateur. La clé privée demeure strictement confidentielle et n'est jamais transmise sur le réseau. Pour autoriser un transfert en ₳, le client Nexus Wallet calcule le condensat SHA-256 de la transaction sérialisée, puis produit une signature numérique ECDSA vérifiable publiquement grâce à la clé publique compressée jointe au payload.",
+                    econ: "En associant la sécurité de secp256k1 au chiffrement local AES-256-GCM des données sensibles, Nexus Core Layer-1 protège l'intégralité de la valeur en ₳ contre les altérations en transit, les usurpations de signature et les attaques de l'homme du milieu (MITM), rendant toute dépense non autorisée mathématiquement irréalisable.",
+                    gov: "Le nœud validateur rejette systématiquement toute transaction dont la signature ECDSA échoue ou dont l'adresse source ne correspond pas exactement à deriveNexusAddress(tx.publicKey), assurant une tolérance zéro face à la fraude cryptographique.",
+                    tech: "Courbe : secp256k1 | Hachage : SHA-256 | Signature : ECDSA | Chiffrement local : AES-256-GCM"
+                },
+                en: {
+                    short: "8. secp256k1 Cryptography",
+                    title: "Chapter 8 — Asymmetric Elliptic-Curve Cryptography (secp256k1) and ECDSA Integrity",
+                    vision: "True digital currency sovereignty depends on the mathematical hardness protecting every unit against forgery or theft. The native coin ₳ standardizes on the secp256k1 elliptic curve, globally battle-tested for cryptographic rigor, low mobile CPU overhead, and resilience.",
+                    crypto: "Each key pair is generated locally from secure entropy on the user's device. Private keys never leave the terminal. To authorize an ₳ transfer, Nexus Wallet hashes the serialized transaction via SHA-256 and produces an ECDSA signature verifiable against the attached compressed public key.",
+                    econ: "Pairing secp256k1 signing with AES-256-GCM local encryption shields ₳ balances against tampering in transit, signature spoofing, and man-in-the-middle attacks.",
+                    gov: "Validators unconditionally reject any transaction with an invalid ECDSA signature or where tx.from does not strictly equal deriveNexusAddress(tx.publicKey).",
+                    tech: "Curve: secp256k1 | Digest: SHA-256 | Signature: ECDSA | Local encryption: AES-256-GCM"
+                }
+            },
+            {
+                id: "ch-9", num: "09",
+                fr: {
+                    short: "9. Encodage Base58 (ADC / ADCC)",
+                    title: "Chapitre 9 — Format Canonique des Identifiants Base58 : Comptes « ADC » et Contrats « ADCC »",
+                    vision: "Afin de réduire drastiquement les erreurs humaines lors de la saisie manuelle ou de la lecture visuelle des adresses de paiement en ₳, la monnaie native proscrit les longues chaînes hexadécimales ambiguës au profit d'un encodage Base58 strictement normalisé, excluant volontairement les caractères visuellement confus (0, O, I et l).",
+                    crypto: "Les comptes utilisateurs standard sont dérivés par double hachage SHA-256 de la clé publique compressée secp256k1 puis encodés en Base58 avec le préfixe obligatoire « ADC » sur une longueur exacte de 44 caractères. Les contrats intelligents déployés sur Nexus Core Layer-1 reçoivent un identifiant distinct préfixé « ADCC », permettant aux portefeuilles d'identifier instantanément la nature du destinataire.",
+                    econ: "Cette distinction typographique immédiate améliore la sécurité des paiements commerciaux et réduit les risques d'envoi accidentel de fonds en ₳ vers des adresses incompatibles ou mal recopiées. De plus, les identifiants uniques de transactions (txHash) respectent également l'encodage Base58 pour une lisibilité homogène sur NexusScan.",
+                    gov: "Comme stipulé dans les CGU de Nexus Wallet (wallet_cgu.html), l'encodage Base58 est strictement sensible à la casse : la vérification visuelle des premiers et derniers caractères de l'adresse destinataire est systématiquement encouragée avant signature.",
+                    tech: "Comptes : 'ADC' + Base58 (44 chars) | Contrats : 'ADCC' | Caractères exclus : 0, O, I, l | Sensible à la casse"
+                },
+                en: {
+                    short: "9. Base58 (ADC / ADCC)",
+                    title: "Chapter 9 — Canonical Base58 Identifier Format: 'ADC' Accounts and 'ADCC' Contracts",
+                    vision: "To dramatically cut human transcription errors during manual entry of ₳ payment addresses, the network replaces ambiguous hex strings with strictly canonical Base58 encoding excluding look-alike characters (0, O, I, and l).",
+                    crypto: "Standard user accounts derive from double SHA-256 hashing of the compressed secp256k1 public key encoded in Base58 with the mandatory 'ADC' prefix spanning exactly 44 characters. Smart contracts receive the distinct 'ADCC' prefix so wallets immediately differentiate destinations.",
+                    econ: "This visual clarity protects commercial payments and minimizes accidental transfers to incompatible destinations. Transaction hashes (txHash) likewise adopt Base58 for uniform readability on NexusScan.",
+                    gov: "As noted in the Wallet Terms of Use (wallet_cgu.html), Base58 is strictly case-sensitive; users should verify leading and trailing characters before signing.",
+                    tech: "Accounts: 'ADC' + Base58 (44 chars) | Contracts: 'ADCC' | Excluded chars: 0, O, I, l | Case-sensitive"
+                }
+            },
+            {
+                id: "ch-10", num: "10",
+                fr: {
+                    short: "10. Consensus PoA (Chain ID 9012)",
+                    title: "Chapitre 10 — Consensus Proof of Authority (PoA) et Finalité Instantanée sur Chain ID 9012",
+                    vision: "Le minage Proof of Work (PoW) consomme des quantités massives d'électricité et impose des délais de confirmation inadaptés au commerce quotidien. À l'opposé, la blockchain Nexus Core Layer-1 (Chain ID 9012) opère sous un consensus souverain Proof of Authority (PoA) dans lequel la validation et le scellement des blocs sont assurés par des validateurs identifiés, audités et autorisés par la gouvernance d'Atlas & Duc Corporation.",
+                    crypto: "Le consensus PoA élimine la compétition énergétique stérile et permet un scellement rapide et déterministe des transactions en ₳ sans risque de réorganisation profonde (chain reorg) ni de fourche (fork) conflictuelle. Chaque bloc scellé référence cryptographiquement le hash du bloc précédent jusqu'au bloc 0 (« NEXUS_GENESIS »).",
+                    econ: "Grâce à ce consensus efficient, les frais d'exécution des transferts en ₳ demeurent ultra-bas et prévisibles, permettant aussi bien les achats du quotidien que les règlements inter-entreprises de forte valeur. La faible empreinte énergétique rend l'infrastructure compatible avec une alimentation hybride hors réseau (panneaux solaires et batteries).",
+                    gov: "L'identifiant unique Chain ID 9012 protège définitivement les signatures des transactions en ₳ contre toute attaque par rejeu (cross-chain replay attack) sur d'autres réseaux publics ou de test.",
+                    tech: "Consensus : Proof of Authority (PoA) | Chain ID : 9012 | Énergie : Faible empreinte (compatible solaire) | Fork risk : Minimal"
+                },
+                en: {
+                    short: "10. PoA Consensus (ID 9012)",
+                    title: "Chapter 10 — Proof of Authority (PoA) Consensus and Instant Finality on Chain ID 9012",
+                    vision: "Proof of Work mining wastes vast electricity and causes slow confirmations ill-suited to daily commerce. Nexus Core Layer-1 (Chain ID 9012) instead runs a sovereign Proof of Authority (PoA) consensus where authorized, audited validators seal blocks deterministically.",
+                    crypto: "PoA removes wasteful hash races and enables fast, deterministic finality for ₳ transfers without deep chain reorganizations or conflicting forks. Every sealed block cryptographically chains back to block 0 ('NEXUS_GENESIS').",
+                    econ: "This efficiency keeps ₳ network fees predictable and tiny, supporting everyday retail as well as high-value B2B settlements. Low power draw allows reliable off-grid hybrid solar operation.",
+                    gov: "The unique Chain ID 9012 permanently insulates ₳ transaction signatures against cross-chain replay attacks across external or testnet networks.",
+                    tech: "Consensus: Proof of Authority (PoA) | Chain ID: 9012 | Power: Low footprint (solar compatible) | Fork risk: Minimal"
+                }
+            },
+            {
+                id: "ch-11", num: "11",
+                fr: {
+                    short: "11. Moteur d'État & Persistance",
+                    title: "Chapitre 11 — Moteur d'État NexusLedgerState, Mempool Bornée et Persistance Atomique",
+                    vision: "Pour garantir une disponibilité continue de la monnaie native ₳, le cœur logiciel de Nexus Core Layer-1 sépare strictement la file d'attente des transactions entrantes (mempool) de l'état consolidé des soldes (NexusLedgerState), garantissant qu'aucune panne matérielle ou coupure de courant ne puisse corrompre les avoirs.",
+                    crypto: "La mempool est plafonnée de façon stricte à MAX_MEMPOOL_SIZE = 50 000 transactions afin d'empêcher tout épuisement mémoire (OOM). Chaque transaction candidate passe par isValidTransaction() qui vérifie la signature ECDSA, la syntaxe Base58, la cohérence du nonce séquentiel (ledger.nonces) et la provision atomique amountMicro + feeMicro.",
+                    econ: "Lors de l'écriture sur disque dans ledger_mainnet.json, la routine ledger.saveState() applique une stratégie de sauvegarde atomique sécurisée protégeant la cohérence des soldes en ₳ même lors d'un arrêt brutal du processus serveur administré via PM2.",
+                    gov: "En cas de redémarrage du nœud principal, la chaîne est rechargée instantanément depuis ledger_mainnet.json et son intégrité structurelle est revérifiée avant la réouverture des ports JSON-RPC.",
+                    tech: "Moteur : NexusLedgerState | Mempool max : 50 000 | Persistance : ledger_mainnet.json (sauvegarde atomique)"
+                },
+                en: {
+                    short: "11. State Engine & Storage",
+                    title: "Chapter 11 — NexusLedgerState Engine, Bounded Mempool, and Atomic Persistence",
+                    vision: "To ensure continuous availability of ₳, Nexus Core Layer-1 strictly isolates pending transactions (mempool) from confirmed balances (NexusLedgerState), preventing crashes or power outages from corrupting ledgers.",
+                    crypto: "The mempool enforces a hard cap of MAX_MEMPOOL_SIZE = 50,000 pending transactions to prevent memory exhaustion. Every candidate passes isValidTransaction(), checking ECDSA signature, Base58 format, sequential nonce (ledger.nonces), and solvency (amountMicro + feeMicro).",
+                    econ: "When persisting to ledger_mainnet.json, ledger.saveState() performs atomic writes protecting ₳ balance integrity even during unexpected server stops managed under PM2.",
+                    gov: "Upon node restart, state reloads cleanly from ledger_mainnet.json and passes integrity checks before RPC endpoints resume.",
+                    tech: "Engine: NexusLedgerState | Mempool cap: 50,000 | Storage: ledger_mainnet.json (atomic write)"
+                }
+            },
+            {
+                id: "ch-12", num: "12",
+                fr: {
+                    short: "12. Nonces & Anti-Rejeu",
+                    title: "Chapitre 12 — Protection Anti-Double Dépense par Nonces Séquentiels Stricts",
+                    vision: "La crédibilité d'une monnaie native repose sur l'impossibilité absolue de dépenser deux fois la même unité ₳ (double-spending) ou de rejouer frauduleusement une transaction déjà exécutée (replay attack). Nexus Core Layer-1 résout ce problème à la racine par un compteur entier strictement incrémental attaché à chaque adresse « ADC ».",
+                    crypto: "La table ledger.nonces enregistre le nombre exact de transactions sortantes confirmées pour chaque compte. Lorsqu'un utilisateur initie un transfert depuis Nexus Wallet, l'application récupère le nonce attendu et l'incorpore au condensat signé SHA-256. Si un acteur malveillant tente de re-soumettre un payload déjà exécuté ou désynchronisé, le nœud valide immédiatement le rejet JSON-RPC -32000 sans modifier aucun solde.",
+                    econ: "Cette discipline séquentielle assure un ordonnancement déterministe des paiements commerciaux, garantissant que le débit et le crédit des fonds en ₳ s'exécutent dans l'ordre exact voulu par l'émetteur.",
+                    gov: "Les mécanismes de reprise sur erreur de NexusRpcClient permettent de resynchroniser automatiquement le nonce affiché côté mobile en cas de perte momentanée de réseau lors de la soumission.",
+                    tech: "Table : ledger.nonces | Ordre : incrémental strict (+1) | Rejet désynchronisation : JSON-RPC -32000"
+                },
+                en: {
+                    short: "12. Nonces & Anti-Replay",
+                    title: "Chapter 12 — Double-Spend Prevention via Strictly Sequential Nonces",
+                    vision: "Credibility of a native coin demands mathematical impossibility of double-spending ₳ or replaying valid historical transfers. Nexus Core Layer-1 enforces strict per-account sequential integers.",
+                    crypto: "ledger.nonces tracks confirmed outgoing transactions per 'ADC' address. Nexus Wallet fetches the next expected nonce into the SHA-256 digest before signing. Replayed or out-of-order payloads immediately trigger JSON-RPC error -32000 with zero state mutation.",
+                    econ: "Sequential ordering guarantees deterministic merchant payment execution matching the sender's exact intent.",
+                    gov: "NexusRpcClient automatically resynchronizes displayed nonces on mobile following transient connectivity drops.",
+                    tech: "Map: ledger.nonces | Order: strict increment (+1) | Desync rejection: JSON-RPC -32000"
+                }
+            },
+            {
+                id: "ch-13", num: "13",
+                fr: {
+                    short: "13. API JSON-RPC 2.0",
+                    title: "Chapitre 13 — Interface Native JSON-RPC 2.0 et Méthodes de Règlement de la Monnaie ₳",
+                    vision: "Pour garantir l'interopérabilité native entre la blockchain Nexus Core Layer-1, l'application mobile Nexus Wallet, l'explorateur NexusScan et les intégrations tierces d'Atlas & Duc Corporation, toute interaction avec la monnaie ₳ s'effectue via un protocole API JSON-RPC 2.0 standardisé et sécurisé.",
+                    crypto: "Les méthodes fondamentales exposées incluent : nexus_getBalance([address]) pour le solde atomique microA et sa parité XOF, nexus_getCoinBalance pour les requêtes par lots optimisées, nexus_sendRawTransaction([signedTx]) pour la diffusion irrévocable d'un transfert signé localement, nexus_getTransactionHistory([address, limit]) pour la traçabilité complète et nexus_migrateWallet([privateKeyHex]) pour la mise à niveau des comptes legacy.",
+                    econ: "Le client mobile Kotlin NexusRpcClient intègre un pool de points de terminaison de secours (endpoint fallback) et une logique de reprise exponentielle permettant à l'économie en ₳ de fonctionner de façon fluide même sur des réseaux cellulaires 3G/4G intermittents.",
+                    gov: "Pour prévenir toute saturation réseau, les requêtes POST JSON-RPC sont strictement plafonnées à 1 Mo et les méthodes HTTP non autorisées reçoivent le code 405.",
+                    tech: "Protocole : JSON-RPC 2.0 | POST max : 1 Mo | Fallback : Multi-endpoint | HTTP invalide : 405"
+                },
+                en: {
+                    short: "13. JSON-RPC 2.0 API",
+                    title: "Chapter 13 — Native JSON-RPC 2.0 Interface and ₳ Settlement Methods",
+                    vision: "To guarantee seamless interoperability across Nexus Core Layer-1, Nexus Wallet, NexusScan, and authorized applications, all ₳ interactions execute over standardized JSON-RPC 2.0.",
+                    crypto: "Core methods include nexus_getBalance([address]), batched nexus_getCoinBalance, nexus_sendRawTransaction([signedTx]), nexus_getTransactionHistory([address, limit]), and legacy nexus_migrateWallet([privateKeyHex]).",
+                    econ: "The Kotlin NexusRpcClient pairs multi-endpoint fallback with exponential retry backoff to sustain smooth ₳ usability across intermittent 3G/4G networks.",
+                    gov: "RPC servers enforce a strict 1 MB POST payload limit and return HTTP 405 for unsupported verbs.",
+                    tech: "Protocol: JSON-RPC 2.0 | POST cap: 1 MB | Fallback: Multi-endpoint | Invalid HTTP: 405"
+                }
+            },
+            {
+                id: "ch-14", num: "14",
+                fr: {
+                    short: "14. Contrats Intelligents ADCC",
+                    title: "Chapitre 14 — Exécution en Sandbox des Contrats Intelligents « ADCC » Financés en ₳",
+                    vision: "Bien que la monnaie native ₳ soit autonome au niveau du protocole de base, elle sert également de carburant d'exécution et de moyen de règlement interne pour les contrats intelligents « ADCC » déployés sur Nexus Core Layer-1 (entiercement commercial, automatisation de paiements, gouvernance interne).",
+                    crypto: "Chaque appel de contrat intelligent (call_contract) est isolé dans une sandbox hermétique côté validateur (isolated-vm plafonné à 128 Mo de RAM avec mécanisme de repli vm) soumise à un délai maximal d'exécution strict de 50 millisecondes. Toute boucle infinie ou exception logicielle annule atomiquement les modifications de contractsState et scelle le statut « failed ».",
+                    econ: "Ce confinement technique empêche qu'un contrat défectueux ne ralentisse la validation des paiements ordinaires en ₳ ou ne compromette le solde natif des utilisateurs.",
+                    gov: "L'état courant de tout contrat ADCC demeure consultable publiquement en lecture seule via nexus_getContractState([contractAddress]), garantissant une auditabilité intégrale.",
+                    tech: "Préfixe : ADCC... | Sandbox : isolated-vm (128 Mo max) | Timeout : 50 ms | Rollback : Automatique"
+                },
+                en: {
+                    short: "14. ADCC Smart Contracts",
+                    title: "Chapter 14 — Sandboxed Execution of 'ADCC' Smart Contracts Powered by ₳",
+                    vision: "While native coin ₳ operates independently at the base protocol layer, it also serves as the execution fuel and settlement unit for 'ADCC' smart contracts deployed on Nexus Core Layer-1.",
+                    crypto: "Every call_contract execution runs inside an isolated validator sandbox (isolated-vm capped at 128 MB RAM with vm fallback) bounded by a strict 50 ms timeout. Runaway loops or exceptions roll back contractsState cleanly with status 'failed'.",
+                    econ: "Strict sandboxing prevents faulty contracts from slowing ordinary ₳ transfers or compromising user balances.",
+                    gov: "Contract state remains publicly inspectable in read-only mode via nexus_getContractState([contractAddress]).",
+                    tech: "Prefix: ADCC... | Sandbox: isolated-vm (128 MB cap) | Timeout: 50 ms | Rollback: Automatic"
+                }
+            },
+            {
+                id: "ch-15", num: "15",
+                fr: {
+                    short: "15. Migration des Comptes Legacy",
+                    title: "Chapitre 15 — Continuité Historique : Migration Sécurisée vers secp256k1 via nexus_migrateWallet",
+                    vision: "Lors de l'évolution historique du protocole Nexus Core vers le standard cryptographique compressé secp256k1, la continuité patrimoniale des premiers détenteurs de la monnaie native ₳ a constitué une priorité absolue d'Atlas & Duc Corporation.",
+                    crypto: "La méthode dédiée nexus_migrateWallet([privateKeyHex]) dérive simultanément l'ancienne adresse SHA-256 (oldAddress) et la nouvelle adresse canonique « ADC » (newAddress). Si les deux diffèrent et que oldAddress détient un solde positif (balanceMicro > 0n), le nœud forge une transaction interne typée « migration » transférant l'intégralité des microA sans perte.",
+                    econ: "Aucun coin ₳ n'est détruit ni confisqué lors de cette transition : le capital circulant conserve une traçabilité parfaite et le résultat RPC retourne explicitement « already_migrated », « empty » ou « success » accompagné du reçu txHash Base58.",
+                    gov: "La procédure est intégralement encadrée par l'Article 8 des Conditions Générales d'Utilisation de Nexus Wallet (wallet_cgu.html).",
+                    tech: "Méthode : nexus_migrateWallet | Types retour : already_migrated, empty, success + txHash"
+                },
+                en: {
+                    short: "15. Legacy Account Migration",
+                    title: "Chapter 15 — Historical Continuity: Secure Migration to secp256k1 via nexus_migrateWallet",
+                    vision: "During Nexus Core's upgrade to compressed secp256k1 cryptography, safeguarding legacy ₳ balances remained Atlas & Duc Corporation's top priority.",
+                    crypto: "nexus_migrateWallet([privateKeyHex]) derives both oldAddress and canonical 'ADC' newAddress. If distinct and balanceMicro > 0n, an internal 'migration' transaction sweeps all microA seamlessly.",
+                    econ: "Zero ₳ are burned or lost during upgrade. RPC returns 'already_migrated', 'empty', or 'success' plus the Base58 txHash receipt.",
+                    gov: "Governed directly by Article 8 of the Nexus Wallet Terms of Use (wallet_cgu.html).",
+                    tech: "Method: nexus_migrateWallet | Statuses: already_migrated, empty, success + txHash"
+                }
+            },
+            {
+                id: "ch-16", num: "16",
+                fr: {
+                    short: "16. Nexus Wallet Non Dépositaire",
+                    title: "Chapitre 16 — Garde Souveraine Non Dépositaire et Intégration Native avec Nexus Wallet",
+                    vision: "La valeur pratique de la monnaie native ₳ s'exprime pleinement au travers de son client mobile officiel : Nexus Wallet, conçu exclusivement selon un modèle strictement non dépositaire (100 % self-custody). L'utilisateur détient seul ses clés privées secp256k1.",
+                    crypto: "Les clés ne quittent jamais le stockage local sécurisé d'Android. Toutes les signatures ECDSA sont produites hors ligne sur le terminal mobile avant diffusion RPC. Les notifications push optionnelles Firebase Cloud Messaging (FCM) utilisent exclusivement un jeton anonyme fcm_token sur le canal nexus_node_alerts_v1 sans aucune transmission de secret.",
+                    econ: "Cette architecture élimine le risque de détournement centralisé des fonds des utilisateurs tout en offrant une expérience fluide grâce au cache local thread-safe NexusRepository et à l'affichage immédiat en ₳ et XOF.",
+                    gov: "Toute utilisation de Nexus Wallet est soumise aux 20 articles contractuels publiés dans wallet_cgu.html.",
+                    tech: "Garde : Self-Custody 100 % | Push : FCM (canal nexus_node_alerts_v1) | Secrets : 100 % locaux"
+                },
+                en: {
+                    short: "16. Non-Custodial Nexus Wallet",
+                    title: "Chapter 16 — Sovereign Non-Custodial Custody and Native Nexus Wallet Integration",
+                    vision: "Practical usability of the native coin ₳ centers on its official mobile client: Nexus Wallet, engineered around 100% self-custody where users exclusively control their secp256k1 private keys.",
+                    crypto: "Keys never leave isolated Android storage. ECDSA signing happens locally prior to RPC broadcast. Optional FCM push alerts rely strictly on anonymous fcm_token records over channel nexus_node_alerts_v1.",
+                    econ: "This design eliminates centralized custodial theft risk while keeping mobile UX fast through NexusRepository caching and dual ₳ / XOF displays.",
+                    gov: "All usage is governed by the 20 contractual articles in wallet_cgu.html.",
+                    tech: "Custody: 100% Self-Custody | Push: FCM (nexus_node_alerts_v1) | Secrets: 100% local"
+                }
+            },
+            {
+                id: "ch-17", num: "17",
+                fr: {
+                    short: "17. Conformité KYC Progressif",
+                    title: "Chapitre 17 — Conformité LBC/FT et Politique de KYC Progressif pour les Gros Montants en ₳",
+                    vision: "Afin de garantir la légitimité institutionnelle de la monnaie native ₳ dans l'espace OHADA et UEMOA, Atlas & Duc Corporation met en œuvre une politique équilibrée de lutte contre le blanchiment de capitaux et le financement du terrorisme (LBC/FT) fondée sur un KYC progressif.",
+                    crypto: "Les transferts quotidiens et de faible montant s'exécutent librement afin de soutenir l'inclusion financière. En revanche, dès qu'une opération unique ou cumulée dépasse les seuils de vigilance définis pour les gros montants, une procédure KYC est requise. Elle atteste la conformité réglementaire du compte sans jamais exposer les clés privées secp256k1.",
+                    econ: "Cette approche pragmatique protège simultanément l'accessibilité populaire de la monnaie native ₳ et l'intégrité du circuit financier fermé face aux abus illicites.",
+                    gov: "Le traitement des justificatifs d'identité est strictement encadré par la Politique de Confidentialité (privacy.html) et l'Article 5 des CGU Wallet (wallet_cgu.html).",
+                    tech: "Régime : KYC Progressif | Petits montants : fluide | Gros montants : KYC obligatoire | Clés : jamais exposées"
+                },
+                en: {
+                    short: "17. Tiered KYC Compliance",
+                    title: "Chapter 17 — AML/CFT Compliance and Tiered KYC Policy for High-Value ₳ Transfers",
+                    vision: "To uphold institutional legitimacy across the OHADA and WAEMU space, Atlas & Duc Corporation applies proportional AML/CFT safeguards built around tiered KYC.",
+                    crypto: "Everyday small transfers run smoothly to support inclusion. Once single or cumulative transfers cross high-value vigilance thresholds, KYC verification applies—strictly without exposing secp256k1 private keys.",
+                    econ: "This balance safeguards grassroots accessibility alongside closed-loop financial integrity.",
+                    gov: "Document handling follows the Privacy Policy (privacy.html) and Article 5 of the Wallet Terms (wallet_cgu.html).",
+                    tech: "Regime: Tiered KYC | Small transfers: frictionless | High value: KYC required | Keys: never exposed"
+                }
+            },
+            {
+                id: "ch-18", num: "18",
+                fr: {
+                    short: "18. Auditabilité & NexusScan",
+                    title: "Chapitre 18 — Transparence Publique, Preuve d'Inclusion et Auditabilité via NexusScan",
+                    vision: "La confiance dans une monnaie native souveraine ne doit jamais être aveugle : elle doit être vérifiable mathématiquement à tout instant. L'explorateur public NexusScan (https://agi-nexus-core.click/NexusScan) offre une fenêtre transparente sur l'ensemble des blocs scellés et des mouvements de ₳.",
+                    crypto: "Chaque transaction validée expose publiquement son identifiant unique Base58 (txHash), son numéro de bloc, son horodatage, les adresses « ADC » expéditrice et destinataire, le montant exact en microA et le statut final de règlement, sans jamais révéler l'identité civile privée ni la clé secrète des utilisateurs.",
+                    econ: "Les commerçants, partenaires institutionnels et auditeurs peuvent ainsi vérifier de façon indépendante l'absence totale d'inflation, la réalité de la recirculation des frais vers la trésorerie centrale et la preuve irrévocable de paiement.",
+                    gov: "Cette transparence opérationnelle renforce la conformité de l'écosystème vis-à-vis des utilisateurs finaux et des audits techniques Google Play Console.",
+                    tech: "Explorateur : NexusScan.html | Traçabilité : txHash Base58 | Preuve : inclusion de bloc PoA"
+                },
+                en: {
+                    short: "18. Auditability & NexusScan",
+                    title: "Chapter 18 — Public Transparency, Inclusion Proofs, and Auditability via NexusScan",
+                    vision: "Trust in a sovereign native coin must always be mathematically verifiable. The public NexusScan explorer (https://agi-nexus-core.click/NexusScan) provides transparent inspection across every sealed block and ₳ transfer.",
+                    crypto: "Each confirmed transaction displays its Base58 txHash, block index, timestamp, 'ADC' sender/recipient, exact microA amount, and settlement status without revealing civil identities or private keys.",
+                    econ: "Merchants, partners, and auditors can independently verify zero inflation, central-treasury fee recirculation, and irrevocable payment proof.",
+                    gov: "Public verifiability reinforces compliance for end users and Google Play Console reviews.",
+                    tech: "Explorer: NexusScan.html | Traceability: Base58 txHash | Proof: PoA block inclusion"
+                }
+            },
+            {
+                id: "ch-19", num: "19",
+                fr: {
+                    short: "19. Gouvernance & Cadre OHADA",
+                    title: "Chapitre 19 — Gouvernance Institutionnelle d'Atlas & Duc Corporation et Cadre Légal OHADA",
+                    vision: "La monnaie native ₳ est adossée à une gouvernance juridique clairement identifiée et imputable. Elle est développée et administrée par Atlas & Duc Corporation (anciennement Atlas Groupe International), légalement déclarée au Burkina Faso sous le récépissé officiel N° PHUE-3539/2025 du 11 juillet 2025.",
+                    crypto: "Sous la direction de Yougma Thierry Joël (Président Fondateur et Directeur Général), avec siège social à Bobo-Dioulasso (Secteur 20) et adresse postale BP 131 Koupéla (Province du Kouritenga), la société assure la continuité de l'infrastructure technique, l'administration des 18 processus serveur PM2 et l'évolution sécurisée du protocole.",
+                    econ: "Le présent Livre Blanc et les actes contractuels afférents relèvent du droit positif en vigueur au Burkina Faso et des Actes uniformes de l'Organisation pour l'Harmonisation en Afrique du Droit des Affaires (OHADA). En cas de divergence entre les versions française et anglaise, le texte français prévaut.",
+                    gov: "Tout litige relatif à l'interprétation ou l'exécution des règles de l'écosystème fait l'objet d'une recherche de résolution amiable préalable de quarante-cinq (45) jours ouvrables via administration@agi-nexus-core.click.",
+                    tech: "Éditeur : Atlas & Duc Corporation | Récépissé : PHUE-3539/2025 | Droit : Burkina Faso & OHADA"
+                },
+                en: {
+                    short: "19. Governance & OHADA Law",
+                    title: "Chapter 19 — Institutional Governance of Atlas & Duc Corporation and OHADA Legal Framework",
+                    vision: "The native coin ₳ is backed by accountable corporate governance under Atlas & Duc Corporation (formerly Atlas Groupe International), officially registered in Burkina Faso under receipt N° PHUE-3539/2025 of July 11, 2025.",
+                    crypto: "Led by President Founder and CEO Yougma Thierry Joël, headquartered in Bobo-Dioulasso (Sector 20) with postal address BP 131 Koupéla, the company sustains infrastructure continuity, PM2 server operations, and protocol security.",
+                    econ: "This Whitepaper and related agreements are governed by Burkina Faso law and applicable OHADA Uniform Acts. In any divergence between French and English editions, French prevails.",
+                    gov: "Disputes require a 45-business-day good-faith amicable notice period sent to administration@agi-nexus-core.click before court proceedings.",
+                    tech: "Publisher: Atlas & Duc Corporation | Receipt: PHUE-3539/2025 | Law: Burkina Faso & OHADA"
+                }
+            },
+            {
+                id: "ch-20", num: "20",
+                fr: {
+                    short: "20. Conclusion & Contact Officiel",
+                    title: "Chapitre 20 — Conclusion Institutionnelle, Avertissement et Canal de Contact Officiel",
+                    vision: "Par la combinaison rigoureuse d'une architecture Layer-1 indépendante (Chain ID 9012, consensus PoA), d'une cryptographie asymétrique éprouvée (secp256k1, Base58 « ADC »), d'une comptabilité atomique entière exacte (microA BigInt), d'une offre Genesis fixe de 100 milliards d'unités sans burn avec recirculation intégrale vers la trésorerie centrale et d'une parité interne fixe 1 ₳ = 1 XOF, la monnaie native ₳ établit un standard de stabilité et de souveraineté numérique inédit.",
+                    crypto: "Atlas & Duc Corporation réaffirme son engagement à maintenir la cohérence mathématique, la transparence d'audit sur NexusScan et l'alignement documentaire permanent entre le présent Livre Blanc (whitepaper.html), les CGU Wallet (wallet_cgu.html), la Documentation technique (documentation.html) et l'API RPC (api.html).",
+                    econ: "Avertissement : le présent Livre Blanc a une vocation strictement technique, architecturale et informative. Il ne constitue ni un conseil en investissement financier, ni un prospectus d'appel public à l'épargne, ni un engagement de cotation sur des plateformes d'échange tierces.",
+                    gov: "Pour toute demande institutionnelle, vérification technique, audit de conformité ou question juridique relative à la monnaie native ₳, la direction officielle d'Atlas & Duc Corporation est joignable directement à : administration@agi-nexus-core.click.",
+                    tech: "Document : whitepaper.html | Édition : 2026 Institutionnelle | Contact : administration@agi-nexus-core.click"
+                },
+                en: {
+                    short: "20. Conclusion & Contact",
+                    title: "Chapter 20 — Institutional Conclusion, Disclaimer, and Official Contact Channel",
+                    vision: "Combining an independent Layer-1 chain (Chain ID 9012, PoA), proven secp256k1 Base58 ('ADC') cryptography, exact integer microA BigInt accounting, a fixed zero-burn 100-billion Genesis supply with full central-treasury fee recirculation, and fixed 1 ₳ = 1 XOF reference parity, the native coin ₳ sets a durable standard for digital monetary sovereignty.",
+                    crypto: "Atlas & Duc Corporation commits to preserving mathematical consistency, transparent NexusScan auditing, and alignment across this Whitepaper (whitepaper.html), Wallet Terms (wallet_cgu.html), Documentation (documentation.html), and RPC API (api.html).",
+                    econ: "Disclaimer: this Whitepaper is strictly technical and informational. It constitutes neither financial investment advice, nor a public securities offering, nor any pledge of third-party exchange listing.",
+                    gov: "For institutional inquiries, technical verification, compliance audits, or legal questions concerning native coin ₳, contact Atlas & Duc Corporation at: administration@agi-nexus-core.click.",
+                    tech: "Document: whitepaper.html | Edition: 2026 Institutional | Contact: administration@agi-nexus-core.click"
+                }
+            }
+        ];
+
+        let currentLang = 'fr';
+
+        function renderWhitepaper() {
+            const container = document.getElementById('chaptersContainer');
+            const sidebarList = document.getElementById('sidebarChaptersList');
+            const searchInput = document.getElementById('chapterSearchInput');
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            const t = uiStrings[currentLang];
+
+            container.innerHTML = '';
+            sidebarList.innerHTML = '';
+
+            chaptersData.forEach(ch => {
+                const d = ch[currentLang];
+                const fullText = `${d.title} ${d.vision} ${d.crypto} ${d.econ} ${d.gov} ${d.tech}`.toLowerCase();
+                const matches = !query || fullText.includes(query);
+
+                const li = document.createElement('li');
+                li.style.display = matches ? 'block' : 'none';
+                li.innerHTML = `
+                    <a href="#${ch.id}" class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-hydraOrangeSoft hover:text-hydraOrange transition-colors">
+                        <span class="font-mono text-[9px] font-bold text-hydraOrange shrink-0">${ch.num}</span>
+                        <span class="truncate">${d.short.replace(/^\d+\.\s*/, '')}</span>
+                    </a>
+                `;
+                sidebarList.appendChild(li);
+
+                if (matches) {
+                    const sectionEl = document.createElement('section');
+                    sectionEl.id = ch.id;
+                    sectionEl.className = 'scroll-mt-20 bg-hydraCard border border-hydraBorder rounded-xl p-4 sm:p-6 shadow-sm wp-section';
+
+                    const mathBlock = d.math
+                        ? `<div class="math-box rounded-lg px-4 py-3 mb-4 text-center text-xs sm:text-sm">${d.math}</div>`
+                        : '';
+
+                    sectionEl.innerHTML = `
+                        <div class="flex items-center gap-3 mb-4 pb-3 border-b border-slate-100">
+                            <span class="font-mono text-[10px] font-bold text-white bg-hydraOrange px-2 py-1 rounded shrink-0">${ch.num}</span>
+                            <h2 class="text-sm sm:text-base font-extrabold text-hydraDark tracking-tight leading-snug">${d.title}</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-4">
+                            <div class="clause-box p-3.5 rounded-r-lg">
+                                <h3 class="text-[9.5px] font-bold uppercase tracking-wider text-hydraOrange mb-1.5">${t.h_vision}</h3>
+                                <p class="text-[11px] text-slate-700 leading-relaxed">${d.vision}</p>
+                            </div>
+                            <div class="tech-box p-3.5 rounded-r-lg">
+                                <h3 class="text-[9.5px] font-bold uppercase tracking-wider text-hydraDark mb-1.5">${t.h_crypto}</h3>
+                                <p class="text-[11px] text-slate-700 leading-relaxed">${d.crypto}</p>
+                            </div>
+                            <div class="tech-box p-3.5 rounded-r-lg">
+                                <h3 class="text-[9.5px] font-bold uppercase tracking-wider text-hydraDark mb-1.5">${t.h_econ}</h3>
+                                <p class="text-[11px] text-slate-700 leading-relaxed">${d.econ}</p>
+                            </div>
+                            <div class="clause-box p-3.5 rounded-r-lg">
+                                <h3 class="text-[9.5px] font-bold uppercase tracking-wider text-hydraOrange mb-1.5">${t.h_gov}</h3>
+                                <p class="text-[11px] text-slate-700 leading-relaxed">${d.gov}</p>
+                            </div>
+                        </div>
+
+                        ${mathBlock}
+
+                        <div class="bg-hydraDark text-slate-200 rounded-lg px-3.5 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[9.5px] font-mono">
+                            <span class="text-hydraOrangeLight font-bold shrink-0">${t.ref_label}</span>
+                            <span class="text-slate-300 break-words">${d.tech}</span>
+                        </div>
+                    `;
+                    container.appendChild(sectionEl);
                 }
             });
 
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').substring(1) === current) {
-                    link.classList.add('active');
-                }
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (t[key]) el.innerHTML = t[key];
             });
-        });
 
-        /**
-         * Fonction maîtresse d'exportation PDF avec ponts natifs
-         */
+            if (searchInput) searchInput.placeholder = t.search_placeholder;
+            const headerBadge = document.getElementById('headerLangBadge');
+            if (headerBadge) headerBadge.textContent = currentLang === 'fr' ? 'FR / EN' : 'EN / FR';
+            document.documentElement.lang = currentLang;
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([container]).catch(() => {});
+            }
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            renderWhitepaper();
+        }
+
         function exportToMainActivityPDF() {
             const btn = document.getElementById('pdfBtn');
-            const originalText = btn.innerHTML;
-            
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> TRAITEMENT...';
-            btn.disabled = true;
+            const originalHTML = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-hydraOrangeLight"></i> PDF...';
+                btn.disabled = true;
+            }
 
             const element = document.getElementById('whitepaper-content');
-            const filename = 'LIVRE_BLANC_AG_COIN_ATLAS_DUC_CORP.pdf';
-            
+            const filename = 'LIVRE_BLANC_MONNAIE_NATIVE_A_ATLAS_DUC_CORP.pdf';
             const opt = {
-                margin: [0.3, 0.3, 0.3, 0.3], 
+                margin: [0.25, 0.25, 0.25, 0.25],
                 filename: filename,
-                image: { type: 'jpeg', quality: 0.98 }, 
-                pagebreak: { 
-                    mode: ['css', 'legacy'], 
-                    avoid: ['.article-section', '.highlight-box', '.content-card', '.definition-box']
-                },
-                html2canvas: { 
-                    scale: 2, 
-                    useCORS: true, 
-                    letterRendering: true,
-                    backgroundColor: '#f0f9ff',
-                    scrollY: 0, 
-                    logging: false
-                },
-                jsPDF: { 
-                    unit: 'in', 
-                    format: 'a4', 
-                    orientation: 'portrait',
-                    compress: true 
-                }
+                image: { type: 'jpeg', quality: 0.96 },
+                pagebreak: { mode: ['css', 'legacy'], avoid: ['.wp-section'] },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#F8FAFC', scrollY: 0, logging: false },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait', compress: true }
             };
 
-            html2pdf().set(opt).from(element).outputPdf('datauristring').then(function(pdfDataUri) {
-                
-                btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> TÉLÉCHARGEMENT...';
-
+            html2pdf().set(opt).from(element).outputPdf('datauristring').then(pdfDataUri => {
                 const base64Data = pdfDataUri.split(',')[1];
-
                 try {
-                    // 1. Android Natif
-                    if (typeof Android !== "undefined") {
+                    if (typeof Android !== 'undefined') {
                         if (Android.receivePdfChunks) {
-                            sendPdfInChunksSafely(base64Data, filename, btn, originalText);
+                            sendPdfInChunksSafely(base64Data, filename, btn, originalHTML);
                             return;
                         } else if (Android.exportPDF) {
                             Android.exportPDF(base64Data, filename);
-                            resetButton(btn, originalText);
+                            resetPdfBtn(btn, originalHTML);
                             return;
                         } else if (Android.saveBase64Pdf) {
                             Android.saveBase64Pdf(base64Data, filename);
-                            resetButton(btn, originalText);
+                            resetPdfBtn(btn, originalHTML);
                             return;
                         }
-                    } 
-                    // 2. AndroidInterface Alternative
-                    else if (typeof AndroidInterface !== "undefined") {
+                    } else if (typeof AndroidInterface !== 'undefined') {
                         if (AndroidInterface.exportPDF) {
                             AndroidInterface.exportPDF(base64Data, filename);
-                            resetButton(btn, originalText);
+                            resetPdfBtn(btn, originalHTML);
                             return;
                         } else if (AndroidInterface.savePdf) {
                             AndroidInterface.savePdf(base64Data, filename);
-                            resetButton(btn, originalText);
+                            resetPdfBtn(btn, originalHTML);
                             return;
                         }
-                    }
-                    // 3. iOS / Webkit
-                    else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.exportPDF) {
-                        window.webkit.messageHandlers.exportPDF.postMessage({
-                            base64: base64Data,
-                            fileName: filename
-                        });
-                        resetButton(btn, originalText);
+                    } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.exportPDF) {
+                        window.webkit.messageHandlers.exportPDF.postMessage({ base64: base64Data, fileName: filename });
+                        resetPdfBtn(btn, originalHTML);
                         return;
-                    }
-                    // 4. Navigateur standard (Fallback)
-                    else {
+                    } else {
                         const link = document.createElement('a');
                         link.href = pdfDataUri;
                         link.download = filename;
                         document.body.appendChild(link);
                         link.click();
                         document.body.removeChild(link);
-                        resetButton(btn, originalText);
+                        resetPdfBtn(btn, originalHTML);
                     }
-
-                } catch (err) {
-                    console.error("Erreur de communication avec l'interface :", err);
-                    showError(btn, originalText);
+                } catch (e) {
+                    console.error(e);
+                    resetPdfBtn(btn, originalHTML);
                 }
-
-            }).catch(function(error) {
-                console.error("Erreur critique HTML2CANVAS :", error);
-                showError(btn, originalText);
+            }).catch(err => {
+                console.error(err);
+                resetPdfBtn(btn, originalHTML);
             });
         }
 
-        // Fonction pour éviter le plantage mémoire sur les vieux appareils Android
-        function sendPdfInChunksSafely(base64String, filename, btn, originalText) {
-            const chunkSize = 256 * 1024; 
+        function sendPdfInChunksSafely(base64String, filename, btn, originalHTML) {
+            const chunkSize = 256 * 1024;
             const totalChunks = Math.ceil(base64String.length / chunkSize);
             let currentChunk = 0;
 
-            function sendNextChunk() {
+            function next() {
                 if (currentChunk < totalChunks) {
                     const chunk = base64String.substring(currentChunk * chunkSize, (currentChunk + 1) * chunkSize);
-                    const isLastChunk = (currentChunk === totalChunks - 1);
-                    
-                    const progress = Math.round((currentChunk / totalChunks) * 100);
-                    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> FINALISATION : ${progress}%`;
-
+                    const isLast = currentChunk === totalChunks - 1;
+                    const pct = Math.round((currentChunk / totalChunks) * 100);
+                    if (btn) btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-hydraOrangeLight"></i> ${pct}%`;
                     try {
-                        Android.receivePdfChunks(chunk, currentChunk, totalChunks, filename, isLastChunk);
+                        Android.receivePdfChunks(chunk, currentChunk, totalChunks, filename, isLast);
                         currentChunk++;
-                        setTimeout(sendNextChunk, 40);
+                        setTimeout(next, 40);
                     } catch (e) {
-                        console.error("Erreur d'envoi de fragment " + currentChunk, e);
-                        showError(btn, originalText);
+                        resetPdfBtn(btn, originalHTML);
                     }
                 } else {
-                    btn.innerHTML = '<i class="fa-solid fa-check"></i> RÉUSSI';
-                    setTimeout(() => resetButton(btn, originalText), 2500);
+                    if (btn) btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> OK';
+                    setTimeout(() => resetPdfBtn(btn, originalHTML), 2000);
                 }
             }
-
-            sendNextChunk();
+            next();
         }
 
-        function resetButton(btn, originalText) {
-            btn.innerHTML = originalText;
+        function resetPdfBtn(btn, originalHTML) {
+            if (!btn) return;
+            btn.innerHTML = originalHTML;
             btn.disabled = false;
         }
 
-        function showError(btn, originalText) {
-            btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ÉCHEC';
-            setTimeout(() => { resetButton(btn, originalText); }, 3500);
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWhitepaper();
+            const searchInput = document.getElementById('chapterSearchInput');
+            if (searchInput) searchInput.addEventListener('input', renderWhitepaper);
+        });
     </script>
 </body>
 </html>
