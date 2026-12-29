@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portail API Partenaires & Référence Technique Complète | Nexus Core L1 — Atlas & Duc Corporation</title>
+    <title>Portail API Partenaires &amp; Référence Technique Complète | Nexus Core L1 — Atlas &amp; Duc Corporation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@
         ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #0EA5E9; }
         .dev-code-block { background-color: #0D1117; border: 1px solid #21262D; border-radius: 0 0 8px 8px; overflow: hidden; }
-        .dev-code-header { background-color: #161B22; border: 1px solid #21262D; border-bottom: none; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; gap: 8px; }
+        .dev-code-header { background-color: #161B22; border: 1px solid #21262D; border-bottom: none; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; gap: 8px; overflow-x: auto; }
         .code-tab { padding: 4px 10px; font-size: 9.5px; font-weight: 800; color: #8B949E; cursor: pointer; border-bottom: 2px solid transparent; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; transition: all 0.15s; }
         .code-tab.active { color: #38BDF8; border-bottom-color: #0EA5E9; }
         .code-tab:hover:not(.active) { color: #E2E8F0; }
@@ -57,24 +57,7 @@
         .badge-get { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; font-weight: 800; }
         .badge-p2p { background: #F3E8FF; color: #7E22CE; border: 1px solid #D8B4FE; font-weight: 800; }
         .badge-gold { background: #FEF3C7; color: #B45309; border: 1px solid #FCD34D; font-weight: 800; }
-        .ps-nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 11px;
-            border-radius: 6px;
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid #334155;
-            color: #CBD5E1;
-            font-size: 9.5px;
-            font-weight: 700;
-            transition: all 0.15s;
-        }
-        .ps-nav-btn:hover {
-            background: #1E293B;
-            border-color: #0EA5E9;
-            color: #FFFFFF;
-        }
+        .badge-danger { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; font-weight: 800; }
         @media print {
             header, aside, footer, .no-print { display: none !important; }
             body { background: #FFFFFF !important; color: #000000 !important; }
@@ -88,37 +71,37 @@
     <header class="bg-indCard/95 backdrop-blur-md border-b border-indBorder sticky top-0 z-50 shadow-sm">
         <div class="max-w-[98rem] mx-auto px-3 sm:px-5 lg:px-6">
             <div class="flex justify-between items-center h-12">
-                <a href="NexusScan.html" class="flex items-center gap-2.5 group">
-                    <img src="https://i.imgur.com/W632hIe.jpeg" alt="Logo Nexus Core" class="h-8 w-8 rounded-lg border border-indBorder object-cover shadow-sm group-hover:border-indAccent transition-colors">
-                    <div class="flex flex-col">
+                <a href="NexusScan.html" class="flex items-center gap-2.5 group min-w-0">
+                    <img src="https://i.imgur.com/W632hIe.jpeg" alt="Logo Nexus Core" class="h-8 w-8 rounded-lg border border-indBorder object-cover shadow-sm group-hover:border-indAccent transition-colors shrink-0">
+                    <div class="flex flex-col min-w-0">
                         <div class="flex items-center gap-1.5">
                             <span class="font-black text-sm tracking-tight text-premiumDark leading-none">NEXUS<span class="text-indAccent">SCAN</span></span>
-                            <span class="bg-premiumDark text-indGold border border-indGold/40 text-[7.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">PARTNERS API</span>
+                            <span class="bg-premiumDark text-indGold border border-indGold/40 text-[7.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">API RPC L1</span>
                         </div>
-                        <span class="text-[7.5px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">Atlas &amp; Duc Corporation • Chain ID 9012</span>
+                        <span class="text-[7.5px] font-bold text-slate-500 uppercase tracking-widest mt-0.5 truncate">Atlas &amp; Duc Corporation • Chain ID 9012</span>
                     </div>
                 </a>
 
                 <nav class="hidden lg:flex space-x-5 items-center h-full">
                     <a href="NexusScan.html" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors flex items-center h-full"><i class="fa-solid fa-house mr-1"></i> Explorateur</a>
-                    <a href="documentation.html" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors flex items-center h-full"><i class="fa-solid fa-book-open mr-1"></i> Livre Blanc</a>
-                    <a href="#top-overview" class="text-indAccent font-extrabold text-[11px] border-b-2 border-indAccent flex items-center h-full"><i class="fa-solid fa-server mr-1"></i> API Partenaires</a>
-                    <a href="#partner-quickstart" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors flex items-center h-full"><i class="fa-solid fa-plug mr-1"></i> Connexion</a>
+                    <a href="documentation.html" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors flex items-center h-full"><i class="fa-solid fa-book-open mr-1"></i> Doc Wallet</a>
+                    <a href="#top-overview" class="text-indAccent font-extrabold text-[11px] border-b-2 border-indAccent flex items-center h-full"><i class="fa-solid fa-server mr-1"></i> API RPC</a>
+                    <a href="#sec-tx-signing" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors flex items-center h-full"><i class="fa-solid fa-signature mr-1"></i> Signature</a>
                     <a href="#rpc-sandbox-lab" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors flex items-center h-full"><i class="fa-solid fa-terminal mr-1"></i> Console Live</a>
                     <a href="support.html" class="text-indTextMuted hover:text-premiumDark font-semibold text-[11px] transition-colors flex items-center h-full"><i class="fa-solid fa-headset mr-1"></i> Support B2B</a>
                 </nav>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                     <button onclick="toggleLang()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-premiumDark px-2.5 py-1 rounded-md text-[9.5px] font-extrabold transition-colors">
                         <i class="fa-solid fa-language text-indAccent"></i>
                         <span id="langBadge">FR / EN</span>
                     </button>
                     <button onclick="window.print()" class="no-print hidden sm:flex items-center gap-1 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-md text-[9.5px] font-bold transition-colors">
                         <i class="fa-solid fa-print text-slate-500"></i>
-                        <span>PDF / Print</span>
+                        <span>PDF</span>
                     </button>
                     <div class="hidden sm:flex items-center gap-1.5 bg-premiumDark border border-slate-700 px-2.5 py-1 rounded-full text-white shadow-sm">
-                        <div id="headerNodeDot" class="w-1.5 h-1.5 rounded-full bg-indSuccess live-pulse"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-indSuccess live-pulse"></div>
                         <span class="text-[8.5px] font-bold tracking-widest uppercase">L1 <span class="text-indAccent font-mono">#9012</span></span>
                         <span class="text-slate-600">|</span>
                         <span class="text-[8.5px] font-mono text-indGold font-bold">1 ₳ = 1 XOF</span>
@@ -132,14 +115,14 @@
 
         <div id="mobileMenu" class="hidden lg:hidden bg-indCard border-b border-indBorder px-4 py-2 shadow-xl absolute w-full z-50">
             <a href="NexusScan.html" class="block py-2 text-indTextMuted font-semibold text-[11px] border-b border-indBorder"><i class="fa-solid fa-house w-5"></i> Explorateur</a>
-            <a href="documentation.html" class="block py-2 text-indTextMuted font-semibold text-[11px] border-b border-indBorder"><i class="fa-solid fa-book-open w-5"></i> Livre Blanc</a>
-            <a href="#partner-quickstart" class="block py-2 text-indAccent font-bold text-[11px] border-b border-indBorder"><i class="fa-solid fa-plug w-5"></i> Guide Connexion Partenaire</a>
-            <a href="#rpc-sandbox-lab" class="block py-2 text-indTextMuted font-semibold text-[11px] border-b border-indBorder"><i class="fa-solid fa-terminal w-5"></i> Console Live RPC</a>
+            <a href="documentation.html" class="block py-2 text-indTextMuted font-semibold text-[11px] border-b border-indBorder"><i class="fa-solid fa-book-open w-5"></i> Documentation Wallet</a>
+            <a href="#partner-quickstart" class="block py-2 text-indAccent font-bold text-[11px] border-b border-indBorder"><i class="fa-solid fa-plug w-5"></i> Démarrage RPC</a>
+            <a href="#rpc-sandbox-lab" class="block py-2 text-indTextMuted font-semibold text-[11px] border-b border-indBorder"><i class="fa-solid fa-terminal w-5"></i> Console Live</a>
             <a href="support.html" class="block py-2 text-indTextMuted font-semibold text-[11px]"><i class="fa-solid fa-headset w-5"></i> Support B2B</a>
         </div>
     </header>
 
-    <!-- HERO TECHNIQUE PARTENAIRES -->
+    <!-- HERO TECHNIQUE -->
     <section id="top-overview" class="bg-premiumDark text-white pt-8 pb-9 px-4 relative overflow-hidden border-b border-slate-800">
         <div class="absolute inset-0 bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#020617] z-0"></div>
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 24px 24px;"></div>
@@ -148,67 +131,66 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
                 <div>
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/90 border border-indGold/40 text-indGold text-[8.5px] font-black tracking-widest uppercase mb-2.5">
-                        <i class="fa-solid fa-handshake"></i>
-                        <span data-key="hero_badge">Intégration Partenaires • JSON-RPC 2.0 • RESTful • P2P &amp; FCM</span>
+                        <i class="fa-solid fa-server"></i>
+                        <span data-key="hero_badge">Référence Développeurs • JSON-RPC 2.0 • REST &amp; DEX • P2P &amp; FCM</span>
                     </div>
                     <h1 data-key="hero_title" class="text-xl sm:text-3xl font-black tracking-tight leading-tight">
-                        PORTAIL API PARTENAIRES <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS CORE L1</span>
+                        PORTAIL API RPC <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS CORE L1</span>
                     </h1>
                     <p data-key="hero_desc" class="text-slate-300 text-[11px] max-w-3xl mt-1.5 leading-relaxed">
-                        Référence technique exhaustive pour connecter vos plateformes (ERP, passerelles Mobile Money/XOF, caisses POS, wallets, indexeurs, smart contracts et systèmes de cloud mining) à la blockchain propriétaire <strong>Nexus Core</strong> et à la monnaie native <strong>₳</strong> (1 ₳ = 1 XOF, 6 décimales en <code>microA</code>).
+                        Spécification technique exhaustive pour intégrer vos applications (ERP, passerelles de paiement, wallets, explorateurs, DEX, smart contracts et cloud mining) à la blockchain propriétaire <strong>Nexus Core Layer-1</strong> (<code>CHAIN_ID = 9012</code>, <code>HTTP_PORT = 9545</code>) et à la monnaie native <strong>₳ (AG-COIN)</strong>.
                     </p>
                 </div>
 
                 <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 font-mono text-[9.5px] shrink-0 space-y-1.5">
                     <div class="flex items-center justify-between gap-4">
-                        <span class="text-slate-400">RPC HTTP :</span>
+                        <span class="text-slate-400">RPC PUBLIC :</span>
                         <span class="text-sky-300 font-bold">https://rpc.agi-nexus-core.click</span>
                     </div>
                     <div class="flex items-center justify-between gap-4">
-                        <span class="text-slate-400">PORT DÉFAUT :</span>
-                        <span class="text-white font-bold">HTTP_PORT = 9545 • Chain 9012</span>
+                        <span class="text-slate-400">LOCAL / PORT :</span>
+                        <span class="text-white font-bold">0.0.0.0:9545 • Chain 9012 (0x2334)</span>
                     </div>
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-slate-400">BLOC PoA :</span>
-                        <span class="text-indGold font-bold">2 000 ms • Mempool 50 000</span>
+                        <span class="text-indGold font-bold">2 000 ms • Mempool 50 000 tx</span>
                     </div>
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-slate-400">UNITÉ :</span>
-                        <span class="text-emerald-400 font-bold">1 ₳ = 1,000,000 microA</span>
+                        <span class="text-emerald-400 font-bold">1 ₳ = 1,000,000 microA = 1 XOF</span>
                     </div>
                 </div>
             </div>
 
-            <!-- CARTES CLÉS DE CONNEXION -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                 <div class="bg-slate-900/85 border border-slate-800 rounded-lg p-3">
-                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Monnaie Native</div>
-                    <div class="text-xs font-black text-indGold font-mono mt-0.5">₳ (1:1 XOF • 100B Max)</div>
-                    <div class="text-[9px] text-slate-400 mt-0.5">Montants en entier <code>microA</code> (6 déc.)</div>
+                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Monnaie &amp; Offre</div>
+                    <div class="text-xs font-black text-indGold font-mono mt-0.5">₳ • 100 000 000 000 Max</div>
+                    <div class="text-[9px] text-slate-400 mt-0.5">Entiers <code>BigInt</code> en <code>microA</code> (6 déc.)</div>
                 </div>
                 <div class="bg-slate-900/85 border border-slate-800 rounded-lg p-3">
-                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Adresses &amp; Hash</div>
-                    <div class="text-xs font-black text-white font-mono mt-0.5">Base58 • ADC / ADCC</div>
-                    <div class="text-[9px] text-slate-400 mt-0.5">Clé <code>secp256k1</code> + Double SHA-256</div>
+                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Cryptographie</div>
+                    <div class="text-xs font-black text-white font-mono mt-0.5">secp256k1 + Base58</div>
+                    <div class="text-[9px] text-slate-400 mt-0.5">Comptes <code>ADC...</code> (44) • Contrats <code>ADCC...</code></div>
                 </div>
                 <div class="bg-slate-900/85 border border-slate-800 rounded-lg p-3">
-                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Consensus &amp; Bloc</div>
+                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Consensus &amp; Cadence</div>
                     <div class="text-xs font-black text-indSuccess font-mono mt-0.5">PoA • 2 000 ms / bloc</div>
-                    <div class="text-[9px] text-slate-400 mt-0.5">Mempool max : 50 000 tx • Merkle Base58</div>
+                    <div class="text-[9px] text-slate-400 mt-0.5">Racine Merkle SHA-256 Base58</div>
                 </div>
                 <div class="bg-slate-900/85 border border-slate-800 rounded-lg p-3">
-                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Smart Contracts</div>
+                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Exécution Contrats</div>
                     <div class="text-xs font-black text-indAccent font-mono mt-0.5">JS Sandbox • 50 ms</div>
-                    <div class="text-[9px] text-slate-400 mt-0.5"><code>isolated-vm</code> (128 Mo) / <code>vm</code></div>
+                    <div class="text-[9px] text-slate-400 mt-0.5"><code>isolated-vm</code> (128 Mo) ou <code>vm</code></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CONTENU PRINCIPAL + MENU LATÉRAL -->
+    <!-- CONTENEUR PRINCIPAL -->
     <div class="max-w-[98rem] mx-auto w-full flex-grow flex flex-col lg:flex-row gap-5 px-3 sm:px-5 lg:px-6 py-6">
 
-        <!-- MENU LATÉRAL COMPLET -->
+        <!-- MENU LATÉRAL -->
         <aside class="w-full lg:w-80 shrink-0">
             <div class="lg:sticky lg:top-16 bg-indCard rounded-xl border border-indBorder p-3.5 shadow-sm lg:max-h-[88vh] flex flex-col">
                 <div class="pb-3 mb-2.5 border-b border-slate-100">
@@ -216,7 +198,7 @@
                         <div class="flex items-center gap-2">
                             <img src="https://i.imgur.com/W632hIe.jpeg" alt="Logo" class="h-6 w-6 rounded-md border border-slate-200 object-cover">
                             <div>
-                                <span class="font-black text-premiumDark text-[10px] uppercase tracking-wider block leading-none">Menu Technique</span>
+                                <span class="font-black text-premiumDark text-[10px] uppercase tracking-wider block leading-none">Référence API</span>
                                 <span class="text-[8px] font-mono text-slate-400">Nexus Core L1 • v2.0</span>
                             </div>
                         </div>
@@ -224,68 +206,29 @@
                     </div>
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-400 text-[10px]"></i>
-                        <input type="text" id="endpointSearchInput" placeholder="Filtrer une section, méthode, route, erreur..." class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-[10px] text-premiumDark focus:outline-none focus:border-indAccent">
+                        <input type="text" id="endpointSearchInput" placeholder="Filtrer méthode, route, erreur..." class="w-full pl-7 pr-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-md text-[10px] text-premiumDark focus:outline-none focus:border-indAccent">
                     </div>
                 </div>
 
-                <div class="text-[8px] font-black uppercase tracking-widest text-slate-400 mb-1.5 px-1">Sections de la Documentation</div>
-                <ul id="sidebarNavList" class="space-y-1 text-[10px] font-bold text-slate-600 overflow-y-auto pr-1 flex-1">
-                    <li>
-                        <a href="#partner-quickstart" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-plug w-4 text-indAccent"></i> 0. Démarrage &amp; Architecture</span>
-                            <span class="text-[8px] font-mono text-slate-400">00</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#sec-rpc-native" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-code w-4 text-sky-600"></i> 1. Méthodes RPC Natives (nexus_*)</span>
-                            <span class="text-[8px] font-mono text-slate-400">01</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#sec-tx-signing" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-signature w-4 text-amber-600"></i> 2. Signature ECDSA &amp; Envoi TX</span>
-                            <span class="text-[8px] font-mono text-slate-400">02</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#sec-smart-contracts" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-microchip w-4 text-purple-600"></i> 3. Smart Contracts &amp; Cloud Mining</span>
-                            <span class="text-[8px] font-mono text-slate-400">03</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#sec-rest-dex" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-chart-line w-4 text-emerald-600"></i> 4. Routes REST Publiques &amp; DEX</span>
-                            <span class="text-[8px] font-mono text-slate-400">04</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#sec-evm-compat" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-layer-group w-4 text-indigo-600"></i> 5. Couche Lecture EVM (eth_*)</span>
-                            <span class="text-[8px] font-mono text-slate-400">05</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#sec-errors" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-triangle-exclamation w-4 text-rose-600"></i> 6. Erreurs, Limites &amp; Checklist</span>
-                            <span class="text-[8px] font-mono text-slate-400">06</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#rpc-sandbox-lab" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors">
-                            <span><i class="fa-solid fa-terminal w-4 text-indGold"></i> 7. Console Live RPC &amp; REST</span>
-                            <span class="text-[8px] font-mono text-slate-400">07</span>
-                        </a>
-                    </li>
+                <div class="text-[8px] font-black uppercase tracking-widest text-slate-400 mb-1.5 px-1">Sections Techniques</div>
+                <ul class="space-y-1 text-[10px] font-bold text-slate-600 overflow-y-auto pr-1 flex-1">
+                    <li><a href="#partner-quickstart" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-plug w-4 text-indAccent"></i> 0. Démarrage &amp; SDK</span><span class="text-[8px] font-mono text-slate-400">00</span></a></li>
+                    <li><a href="#sec-rpc-native" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-code w-4 text-sky-600"></i> 1. Méthodes RPC (nexus_*)</span><span class="text-[8px] font-mono text-slate-400">01</span></a></li>
+                    <li><a href="#sec-tx-signing" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-signature w-4 text-amber-600"></i> 2. Signature ECDSA &amp; Envoi</span><span class="text-[8px] font-mono text-slate-400">02</span></a></li>
+                    <li><a href="#sec-smart-contracts" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-microchip w-4 text-purple-600"></i> 3. Smart Contracts &amp; Mining</span><span class="text-[8px] font-mono text-slate-400">03</span></a></li>
+                    <li><a href="#sec-rest-dex" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-chart-line w-4 text-emerald-600"></i> 4. Routes REST &amp; DEX</span><span class="text-[8px] font-mono text-slate-400">04</span></a></li>
+                    <li><a href="#sec-evm-compat" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-layer-group w-4 text-indigo-600"></i> 5. Lecture EVM (eth_*)</span><span class="text-[8px] font-mono text-slate-400">05</span></a></li>
+                    <li><a href="#sec-p2p-fcm" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-tower-broadcast w-4 text-cyan-600"></i> 6. Protocole P2P &amp; FCM</span><span class="text-[8px] font-mono text-slate-400">06</span></a></li>
+                    <li><a href="#sec-errors" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-triangle-exclamation w-4 text-rose-600"></i> 7. Erreurs, Limites &amp; SLA</span><span class="text-[8px] font-mono text-slate-400">07</span></a></li>
+                    <li><a href="#rpc-sandbox-lab" class="flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-slate-50 hover:text-indAccent transition-colors"><span><i class="fa-solid fa-terminal w-4 text-indGold"></i> 8. Console Live RPC/REST</span><span class="text-[8px] font-mono text-slate-400">08</span></a></li>
                 </ul>
 
                 <div class="pt-3 mt-2.5 border-t border-slate-100 space-y-1.5">
                     <a href="#rpc-sandbox-lab" class="w-full flex items-center justify-center gap-1.5 bg-premiumDark hover:bg-slate-800 text-white font-bold text-[9px] uppercase tracking-wider py-2 rounded-lg transition-colors">
-                        <i class="fa-solid fa-play text-indGold"></i> Tester la Connexion Live
+                        <i class="fa-solid fa-play text-indGold"></i> Tester la Console Live
                     </a>
-                    <a href="#footer-portal-nav" class="w-full flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-premiumDark font-bold text-[8.5px] uppercase tracking-wider py-1.5 rounded-lg transition-colors">
-                        <i class="fa-solid fa-arrow-down text-indAccent"></i> Accès Rapide Footer
+                    <a href="documentation.html" class="w-full flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-premiumDark font-bold text-[8.5px] uppercase tracking-wider py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-book-open text-indAccent"></i> Doc Application Wallet
                     </a>
                 </div>
             </div>
@@ -294,71 +237,56 @@
         <!-- COLONNE PRINCIPALE -->
         <main class="flex-1 min-w-0 space-y-6 pb-12">
 
-            <!-- 0. GUIDE DE CONNEXION PARTENAIRE ENRICHI -->
+            <!-- 0. ONBOARDING & ARCHITECTURE -->
             <section id="partner-quickstart" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-lg bg-premiumDark text-indGold flex items-center justify-center text-xs"><i class="fa-solid fa-plug"></i></div>
                         <div>
                             <span class="badge-gold font-mono text-[8px] px-2 py-0.5 rounded uppercase">Onboarding Partenaire</span>
-                            <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">0. Comment Connecter Votre Application à Nexus Core L1</h2>
+                            <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">0. Architecture Réseau &amp; Démarrage Rapide</h2>
                         </div>
                     </div>
-                    <span class="font-mono text-[9px] text-slate-500">POST / • Content-Type: application/json</span>
+                    <span class="font-mono text-[9px] text-slate-500">POST / • Content-Type: application/json • CORS *</span>
                 </div>
 
                 <p class="text-[10.5px] text-slate-600 leading-relaxed mb-3">
-                    Le serveur RPC de <strong>Nexus Core L1</strong> (<code>CHAIN_ID = 9012</code>, port HTTP par défaut <code>9545</code>, exposé publiquement sur <code>https://rpc.agi-nexus-core.click</code>) expose une API hybride : des méthodes <strong>JSON-RPC 2.0</strong> natives (<code>nexus_*</code>), une compatibilité partielle en lecture <strong>JSON-RPC Ethereum</strong> (<code>eth_*</code>, <code>net_version</code>, <code>web3_clientVersion</code>), des endpoints <strong>HTTP GET RESTful</strong> (<code>/api/total-supply</code>, <code>/api/price</code>, <code>/api/transactions</code>, <code>/api/exchange/*</code>, <code>/api/holders</code>), ainsi qu'une synchronisation pair-à-pair via <code>P2PServer</code> et des notifications push <strong>Firebase Cloud Messaging (FCM)</strong> lorsque la transaction est forgée dans un bloc.
+                    Le nœud <strong>Nexus Core L1</strong> (<code>CHAIN_ID = 9012</code>, port <code>9545</code>, exposé publiquement sur <code>https://rpc.agi-nexus-core.click</code>) expose une API unifiée : requêtes <strong>JSON-RPC 2.0</strong> natives (<code>nexus_*</code>), couche de lecture compatible <strong>Ethereum JSON-RPC</strong> (<code>eth_*</code>, <code>net_version</code>, <code>web3_clientVersion</code>), routes <strong>HTTP GET RESTful</strong> (<code>/api/*</code>), diffusion temps réel via <code>P2PServer</code> et notifications push <strong>Firebase Cloud Messaging (FCM)</strong>.
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
                     <div class="border border-slate-200 rounded-lg p-3 bg-slate-50/60">
-                        <div class="font-black text-[10.5px] text-premiumDark mb-1"><span class="text-indAccent font-mono">ÉTAPE 1 —</span> Lire l'État &amp; le Nonce</div>
-                        <p class="text-[10px] text-slate-600 leading-relaxed">
-                            Appelez <code>nexus_getBalance</code> et <code>nexus_getTransactionCount</code> en <code>POST</code> JSON-RPC 2.0. Les soldes natifs sont stockés en <code>BigInt</code> en <code>microA</code> (<code>1 ₳ = 1 000 000 microA</code>, 6 décimales, parité <code>1 ₳ = 1 XOF</code>).
-                        </p>
+                        <div class="font-black text-[10.5px] text-premiumDark mb-1"><span class="text-indAccent font-mono">01 —</span> Lire Solde &amp; Nonce</div>
+                        <p class="text-[10px] text-slate-600 leading-relaxed">Interrogez <code>nexus_getBalance</code> et <code>nexus_getTransactionCount</code> en <code>POST</code>. Les soldes sont retournés en <code>microA</code> (<code>BigInt</code>, 6 décimales) et en équivalent <code>XOF</code>.</p>
                     </div>
                     <div class="border border-slate-200 rounded-lg p-3 bg-slate-50/60">
-                        <div class="font-black text-[10.5px] text-premiumDark mb-1"><span class="text-indAccent font-mono">ÉTAPE 2 —</span> Hasher &amp; Signer (secp256k1)</div>
-                        <p class="text-[10px] text-slate-600 leading-relaxed">
-                            Construisez <code>txData</code> (<code>type</code>, <code>from</code>, <code>to</code>, <code>amountMicro</code>, <code>feeMicro</code>, <code>nonce</code>, <code>publicKey</code>), calculez <code>hash = Base58(SHA-256(JSON.stringify(txData)))</code>, puis signez <code>SHA-256(hash)</code> en DER hex avec la clé privée <code>secp256k1</code>.
-                        </p>
+                        <div class="font-black text-[10.5px] text-premiumDark mb-1"><span class="text-indAccent font-mono">02 —</span> Hasher &amp; Signer</div>
+                        <p class="text-[10px] text-slate-600 leading-relaxed">Sérialisez <code>txData</code>, calculez <code>hash = Base58(SHA-256(JSON.stringify(txData)))</code>, puis signez <code>SHA-256(hash)</code> en DER hex avec <code>secp256k1</code>.</p>
                     </div>
                     <div class="border border-slate-200 rounded-lg p-3 bg-slate-50/60">
-                        <div class="font-black text-[10.5px] text-premiumDark mb-1"><span class="text-indAccent font-mono">ÉTAPE 3 —</span> Diffuser &amp; Suivre le Bloc</div>
-                        <p class="text-[10px] text-slate-600 leading-relaxed">
-                            Envoyez la transaction signée via <code>nexus_sendRawTransaction</code>. Le nœud met à jour la <code>mempool</code>, ajuste les soldes/nonces en mémoire, diffuse sur le réseau P2P et forge un bloc toutes les <strong>2 000 ms</strong> (<code>BLOCK_TIME_MS</code>).
-                        </p>
+                        <div class="font-black text-[10.5px] text-premiumDark mb-1"><span class="text-indAccent font-mono">03 —</span> Diffuser &amp; Confirmer</div>
+                        <p class="text-[10px] text-slate-600 leading-relaxed">Soumettez via <code>nexus_sendRawTransaction</code>. La transaction intègre la <code>mempool</code>, est propagée en P2P et est scellée dans un bloc toutes les <strong>2 000 ms</strong>.</p>
                     </div>
                 </div>
 
-                <div class="bg-sky-50/70 border border-sky-200 rounded-lg p-3 mb-4 text-[10px] text-slate-700 leading-relaxed">
-                    <strong class="text-premiumDark"><i class="fa-solid fa-circle-info text-indAccent mr-1"></i> Règles critiques d'adressage &amp; d'encodage :</strong>
-                    Les adresses de comptes dérivées d'une clé publique <code>secp256k1</code> commencent par <code>ADC</code> et sont tronquées/complétées sur <strong>44 caractères</strong> en Base58 (<code>123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz</code>). Les adresses de smart contracts générées lors du déploiement commencent par <code>ADCC</code> suivi de <code>generateBase58Id(tx.hash)</code>.
-                </div>
-
-                <!-- Code Snippet : Connexion Partenaire -->
                 <div class="snippet-container">
                     <div class="dev-code-header">
                         <div class="flex items-center">
-                            <button class="code-tab active" data-target="qs-js">Node.js / Browser SDK</button>
+                            <button class="code-tab active" data-target="qs-js">Node.js / SDK</button>
                             <button class="code-tab" data-target="qs-curl">cURL</button>
                             <button class="code-tab" data-target="qs-py">Python</button>
                         </div>
-                        <button onclick="copyActiveSnippet(this)" class="text-[9px] font-mono text-slate-300 hover:text-white bg-slate-800 px-2 py-0.5 rounded"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
+                        <button onclick="copyActiveSnippet(this)" class="text-[9px] font-mono text-slate-300 hover:text-white bg-slate-800 px-2 py-0.5 rounded shrink-0"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
                     </div>
                     <div class="dev-code-block">
                         <pre class="code-content active" data-lang="qs-js"><code>import crypto from 'crypto';
 import EC from 'elliptic';
 
 const RPC_URL = 'https://rpc.agi-nexus-core.click';
-const CHAIN_ID = 9012;
-const DECIMALS = 6;
-const ONE_A_IN_MICRO = 1_000_000n;
 const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const ec = new EC.ec('secp256k1');
 
-function encodeBase58(buffer) {
+export function encodeBase58(buffer) {
   if (!buffer || buffer.length === 0) return '';
   let digits = [0];
   for (let i = 0; i &lt; buffer.length; i++) {
@@ -370,16 +298,13 @@ function encodeBase58(buffer) {
       carry = (digits[j] / 58) | 0;
       digits[j] %= 58;
     }
-    while (carry) {
-      digits.push(carry % 58);
-      carry = (carry / 58) | 0;
-    }
+    while (carry) { digits.push(carry % 58); carry = (carry / 58) | 0; }
   }
   for (let i = 0; i &lt; buffer.length - 1 && buffer[i] === 0; i++) digits.push(0);
   return digits.reverse().map(d =&gt; BASE58_ALPHABET[d]).join('');
 }
 
-function deriveNexusAddress(publicKeyHex) {
+export function deriveNexusAddress(publicKeyHex) {
   const pubBuf = Buffer.from(publicKeyHex, 'hex');
   const h1 = crypto.createHash('sha256').update(pubBuf).digest();
   const h2 = crypto.createHash('sha256').update(h1).digest();
@@ -388,7 +313,7 @@ function deriveNexusAddress(publicKeyHex) {
   return res.substring(0, 44);
 }
 
-async function rpcCall(method, params = [], id = 1) {
+export async function rpcCall(method, params = [], id = 1) {
   const res = await fetch(RPC_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -397,12 +322,7 @@ async function rpcCall(method, params = [], id = 1) {
   const json = await res.json();
   if (json.error) throw new Error(`RPC Error ${json.error.code}: ${json.error.message}`);
   return json.result;
-}
-
-// Exemple : vérifier le solde et le nonce d'un partenaire
-const balanceInfo = await rpcCall('nexus_getBalance', ['ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui']);
-const nextNonceHex = await rpcCall('nexus_getTransactionCount', ['ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui']);
-console.log('Solde:', balanceInfo.formatted, '| XOF:', balanceInfo.parityXOF, '| Nonce:', parseInt(nextNonceHex, 16));</code></pre>
+}</code></pre>
                         <pre class="code-content" data-lang="qs-curl"><code>curl -s -X POST "https://rpc.agi-nexus-core.click" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","method":"nexus_getBalance","params":["ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui"],"id":1}'</code></pre>
@@ -420,7 +340,7 @@ def rpc_call(method: str, params: list, req_id: int = 1):
     resp.raise_for_status()
     data = resp.json()
     if "error" in data:
-        raise RuntimeError(f"RPC Error {data['error']}: {data['error'].get('message')}")
+        raise RuntimeError(f"RPC Error {data['error']['code']}: {data['error']['message']}")
     return data["result"]
 
 print(rpc_call("nexus_getBalance", ["ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui"]))</code></pre>
@@ -428,19 +348,15 @@ print(rpc_call("nexus_getBalance", ["ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui"]))</c
                 </div>
             </section>
 
-            <!-- 1. MÉTHODES JSON-RPC NATIVES (nexus_*) ENRICHIES -->
+            <!-- 1. MÉTHODES JSON-RPC NATIVES -->
             <section id="sec-rpc-native" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <div>
                         <span class="badge-post font-mono text-[8px] px-2 py-0.5 rounded uppercase">JSON-RPC 2.0 • POST /</span>
-                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">1. Méthodes RPC Natives Nexus Core (<code>nexus_*</code>)</h2>
+                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">1. Catalogue Complet des Méthodes Natives (<code>nexus_*</code>)</h2>
                     </div>
-                    <span class="font-mono text-[9px] text-slate-500">Limite body : 1 Mo • Chain ID : 9012</span>
+                    <span class="font-mono text-[9px] text-slate-500">10 méthodes natives</span>
                 </div>
-
-                <p class="text-[10.5px] text-slate-600 leading-relaxed mb-3">
-                    Toutes les méthodes <code>nexus_*</code> sont exposées en <code>POST</code> sur la racine du serveur HTTP (<code>/</code>). Elles retournent une enveloppe JSON-RPC 2.0 standard (<code>{"jsonrpc":"2.0","result":...,"id":...}</code> ou <code>{"jsonrpc":"2.0","error":{"code":...,"message":...},"id":...}</code>).
-                </p>
 
                 <div class="overflow-x-auto rounded-lg border border-slate-200 mb-4">
                     <table class="w-full text-left border-collapse text-[10px]">
@@ -448,457 +364,201 @@ print(rpc_call("nexus_getBalance", ["ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui"]))</c
                             <tr class="bg-slate-900 text-white text-[8.5px] uppercase tracking-wider font-black">
                                 <th class="py-2 px-3">Méthode</th>
                                 <th class="py-2 px-3">Paramètres (<code>params</code>)</th>
-                                <th class="py-2 px-3">Retour (<code>result</code>)</th>
-                                <th class="py-2 px-3">Détails &amp; Usage Partenaire</th>
+                                <th class="py-2 px-3">Format Retour (<code>result</code>)</th>
+                                <th class="py-2 px-3">Rôle &amp; Précisions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 font-mono">
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_chainId</td>
-                                <td class="py-2 px-3 text-slate-500">[]</td>
-                                <td class="py-2 px-3">"0x2334"</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Chaîne hexadécimale de <code>CHAIN_ID = 9012</code>. À vérifier avant toute opération partenaire.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_blockNumber</td>
-                                <td class="py-2 px-3 text-slate-500">[]</td>
-                                <td class="py-2 px-3">"0x..." (hex index)</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Retourne <code>(ledger.blocks.length - 1).toString(16)</code> préfixé par <code>0x</code>.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_getBalance</td>
-                                <td class="py-2 px-3">[address]</td>
-                                <td class="py-2 px-3">{ address, microA, formatted, parityXOF }</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Ex. : <code>microA: "1500000000"</code>, <code>formatted: "1500.000000 ₳"</code>, <code>parityXOF: "1500.000000 FCFA"</code>.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_getTransactionCount</td>
-                                <td class="py-2 px-3">[address]</td>
-                                <td class="py-2 px-3">"0x..." (hex nonce)</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Retourne le nonce courant (<code>0x0</code> si inconnu). Convertir via <code>parseInt(hex, 16)</code>.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_getBlockByNumber</td>
-                                <td class="py-2 px-3">[blockParam, fullTx=true]</td>
-                                <td class="py-2 px-3">Bloc complet ou tx hashes</td>
-                                <td class="py-2 px-3 font-sans text-slate-600"><code>blockParam</code> peut être <code>"latest"</code>, un index décimal ou hexadécimal. Si <code>fullTx === false</code>, remplace <code>transactions</code> par leurs <code>hash</code>.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_getTransactionHistory</td>
-                                <td class="py-2 px-3">[address, limit=50]</td>
-                                <td class="py-2 px-3">Array de tx ({ hash, from, to, value, gasUsed, timestamp, blockNumberDec, status, type })</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Parcourt les blocs du plus récent au plus ancien et filtre les transactions où <code>tx.from === address</code> ou <code>tx.to === address</code>.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_getTotalTransactions</td>
-                                <td class="py-2 px-3 text-slate-500">[]</td>
-                                <td class="py-2 px-3">"0x..." (hex total)</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Somme de <code>block.transactions.length</code> sur l'ensemble des blocs du registre.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_getContractState</td>
-                                <td class="py-2 px-3">[contractAddress]</td>
-                                <td class="py-2 px-3">JSON state ou null</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Lit l'objet d'état courant d'un smart contract déployé (<code>ADCC...</code>).</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-indAccent">nexus_migrateWallet</td>
-                                <td class="py-2 px-3">[privateKeyHex]</td>
-                                <td class="py-2 px-3">{ status, oldAddress, newAddress, amountMicro, txHash }</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Transfère le solde d'une adresse legacy (dérivée de <code>SHA256(privKeyBuffer)</code>) vers la nouvelle adresse (dérivée de <code>pubKey.getPublic(true, 'hex')</code>). Statuts possibles : <code>already_migrated</code>, <code>empty</code>, <code>success</code>.</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-2 px-3 font-bold text-emerald-700">nexus_sendRawTransaction</td>
-                                <td class="py-2 px-3">[rawTxObjectOrJsonString]</td>
-                                <td class="py-2 px-3">tx.hash (string Base58)</td>
-                                <td class="py-2 px-3 font-sans text-slate-600">Valide la signature, le nonce, l'adresse et le solde, met à jour l'état et diffuse <code>NEW_TRANSACTION</code> en P2P.</td>
-                            </tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_chainId</td><td class="py-2 px-3 text-slate-500">[]</td><td class="py-2 px-3">"0x2334"</td><td class="py-2 px-3 font-sans text-slate-600">ID hexadécimal du Mainnet (<code>9012</code>).</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_blockNumber</td><td class="py-2 px-3 text-slate-500">[]</td><td class="py-2 px-3">"0x..."</td><td class="py-2 px-3 font-sans text-slate-600">Index hexadécimal du dernier bloc forgé.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_getBalance</td><td class="py-2 px-3">[address]</td><td class="py-2 px-3">{ address, microA, formatted, parityXOF }</td><td class="py-2 px-3 font-sans text-slate-600">Solde natif exact en <code>microA</code>, en <code>₳</code> et en <code>FCFA</code>.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_getTransactionCount</td><td class="py-2 px-3">[address]</td><td class="py-2 px-3">"0x..."</td><td class="py-2 px-3 font-sans text-slate-600">Nonce séquentiel courant de l'adresse.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_getBlockByNumber</td><td class="py-2 px-3">[blockParam, fullTx=true]</td><td class="py-2 px-3">Objet Bloc</td><td class="py-2 px-3 font-sans text-slate-600"><code>"latest"</code>, décimal ou hex. Si <code>fullTx=false</code>, ne retourne que les <code>hash</code>.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_getTransactionHistory</td><td class="py-2 px-3">[address, limit=50]</td><td class="py-2 px-3">Array&lt;TxSummary&gt;</td><td class="py-2 px-3 font-sans text-slate-600">Historique filtré où <code>from === address</code> ou <code>to === address</code>.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_getTotalTransactions</td><td class="py-2 px-3 text-slate-500">[]</td><td class="py-2 px-3">"0x..."</td><td class="py-2 px-3 font-sans text-slate-600">Compteur cumulé de toutes les transactions confirmées.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_getContractState</td><td class="py-2 px-3">[contractAddress]</td><td class="py-2 px-3">JSON | null</td><td class="py-2 px-3 font-sans text-slate-600">État persistant courant d'un smart contract <code>ADCC...</code>.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-indAccent">nexus_migrateWallet</td><td class="py-2 px-3">[privateKeyHex]</td><td class="py-2 px-3">{ status, oldAddress, newAddress, amountMicro, txHash }</td><td class="py-2 px-3 font-sans text-slate-600">Migration atomique legacy vers adresse compressée <code>secp256k1</code>.</td></tr>
+                            <tr class="hover:bg-slate-50"><td class="py-2 px-3 font-bold text-emerald-700">nexus_sendRawTransaction</td><td class="py-2 px-3">[signedTx]</td><td class="py-2 px-3">tx.hash (Base58)</td><td class="py-2 px-3 font-sans text-slate-600">Validation ECDSA, admission <code>mempool</code> &amp; broadcast P2P.</td></tr>
                         </tbody>
                     </table>
                 </div>
-
-                <div class="snippet-container">
-                    <div class="dev-code-header">
-                        <div class="flex items-center">
-                            <button class="code-tab active" data-target="rpc-hist">Historique &amp; État Contrat</button>
-                            <button class="code-tab" data-target="rpc-mig">Migration &amp; Blocs</button>
-                        </div>
-                        <button onclick="copyActiveSnippet(this)" class="text-[9px] font-mono text-slate-300 hover:text-white bg-slate-800 px-2 py-0.5 rounded"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
-                    </div>
-                    <div class="dev-code-block">
-                        <pre class="code-content active" data-lang="rpc-hist"><code>// 1. Historique d'une adresse partenaire (50 dernières tx)
-// POST https://rpc.agi-nexus-core.click
-{
-  "jsonrpc": "2.0",
-  "method": "nexus_getTransactionHistory",
-  "params": ["ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui", 50],
-  "id": 10
-}
-
-// 2. Lecture de l'état d'un smart contract déployé (préfixe ADCC...)
-{
-  "jsonrpc": "2.0",
-  "method": "nexus_getContractState",
-  "params": ["ADCC...AdresseContrat"],
-  "id": 11
-}</code></pre>
-                        <pre class="code-content" data-lang="rpc-mig"><code>// 1. Inspection du dernier bloc avec transactions complètes
-{
-  "jsonrpc": "2.0",
-  "method": "nexus_getBlockByNumber",
-  "params": ["latest", true],
-  "id": 12
-}
-
-// 2. Migration d'un ancien solde d'adresse legacy vers l'adresse secp256k1 compressée
-{
-  "jsonrpc": "2.0",
-  "method": "nexus_migrateWallet",
-  "params": ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"],
-  "id": 13
-}</code></pre>
-                    </div>
-                </div>
             </section>
 
-            <!-- 2. SIGNATURE ECDSA & ENVOI DE TRANSACTION ENRICHI -->
+            <!-- 2. SIGNATURE ECDSA & ENVOI -->
             <section id="sec-tx-signing" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <div>
                         <span class="badge-post font-mono text-[8px] px-2 py-0.5 rounded uppercase">Cryptographie • secp256k1 + Base58</span>
-                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">2. Construction, Hachage &amp; Signature de Transaction (<code>nexus_sendRawTransaction</code>)</h2>
+                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">2. Construction, Hachage &amp; Signature ECDSA (<code>nexus_sendRawTransaction</code>)</h2>
                     </div>
-                    <span class="font-mono text-[9px] text-slate-500">Obligatoire pour toute mutation</span>
+                    <span class="font-mono text-[9px] text-slate-500">isValidTransaction(tx)</span>
                 </div>
 
-                <p class="text-[10.5px] text-slate-600 leading-relaxed mb-3">
-                    Le nœud vérifie rigoureusement chaque transaction via <code>isValidTransaction(tx)</code> avant de l'accepter dans <code>nexus_sendRawTransaction</code>. Voici les règles exactes à respecter côté partenaire :
-                </p>
                 <ul class="list-disc pl-5 text-[10px] text-slate-600 space-y-1.5 mb-4">
-                    <li><strong>Champs requis :</strong> <code>from</code>, <code>hash</code>, <code>amountMicro</code> (non null/undefined), <code>signature</code> et <code>publicKey</code>.</li>
-                    <li><strong>Anti-usurpation d'adresse :</strong> <code>tx.from</code> doit être strictement égal à <code>deriveNexusAddress(tx.publicKey)</code> (double SHA-256 de la clé publique hexadécimale encodé en Base58 avec préfixe <code>ADC</code> sur 44 caractères).</li>
-                    <li><strong>Provision suffisante :</strong> <code>BigInt(ledger.getBalance(tx.from))</code> doit être supérieure ou égale à <code>BigInt(tx.amountMicro) + BigInt(tx.feeMicro || 0)</code>.</li>
-                    <li><strong>Nonce séquentiel :</strong> <code>tx.nonce</code> doit correspondre exactement à <code>ledger.getNonce(tx.from)</code>.</li>
-                    <li><strong>Hash &amp; Signature ECDSA :</strong> <code>txData = { type: tx.type || 'transfer', from: tx.from, to: tx.to, amountMicro: tx.amountMicro, feeMicro: tx.feeMicro || 0, nonce: tx.nonce, publicKey: tx.publicKey }</code>. Le champ <code>tx.hash</code> doit valoir <code>encodeBase58(SHA256(JSON.stringify(txData)))</code>, et <code>tx.signature</code> doit valider <code>ec.keyFromPublic(tx.publicKey, 'hex').verify(SHA256(tx.hash), tx.signature)</code>.</li>
+                    <li><strong>Champs obligatoires :</strong> <code>from</code>, <code>hash</code>, <code>amountMicro</code>, <code>signature</code>, <code>publicKey</code>.</li>
+                    <li><strong>Contrôle anti-usurpation :</strong> <code>tx.from === deriveNexusAddress(tx.publicKey)</code> (double SHA-256 → Base58 → préfixe <code>ADC</code>, 44 caractères).</li>
+                    <li><strong>Solvabilité BigInt :</strong> <code>balance(from) &gt;= BigInt(amountMicro) + BigInt(feeMicro || 0)</code>.</li>
+                    <li><strong>Nonce strict :</strong> <code>tx.nonce === ledger.getNonce(tx.from)</code>.</li>
+                    <li><strong>Double hachage signature :</strong> <code>hash = encodeBase58(SHA256(JSON.stringify(txData)))</code>, puis signature DER hex de <code>SHA256(hash)</code>.</li>
                 </ul>
-
-                <div class="bg-amber-50/70 border border-amber-200 rounded-lg p-3 mb-4 text-[10px] text-slate-700 leading-relaxed">
-                    <strong class="text-premiumDark"><i class="fa-solid fa-bolt text-amber-600 mr-1"></i> Effet immédiat sur l'état :</strong>
-                    Lorsqu'une transaction <code>transfer</code> est acceptée par <code>nexus_sendRawTransaction</code>, elle est ajoutée à <code>mempool</code> avec <code>status: 'pending'</code>, le solde de <code>tx.from</code> est débité de <code>amount + fee</code>, le solde de <code>tx.to</code> est crédité de <code>amount</code>, le nonce de <code>tx.from</code> est incrémenté de <code>+1</code>, et la transaction est diffusée aux pairs P2P (<code>NEW_TRANSACTION</code>).
-                </div>
 
                 <div class="snippet-container">
                     <div class="dev-code-header">
                         <div class="flex items-center">
-                            <button class="code-tab active" data-target="sign-transfer">Transfert ₳ Signé (Node.js)</button>
-                            <button class="code-tab" data-target="sign-payload">Payload JSON Envoyé</button>
+                            <button class="code-tab active" data-target="sign-transfer">Transfert Signé (Node.js)</button>
+                            <button class="code-tab" data-target="sign-payload">Structure JSON</button>
                         </div>
-                        <button onclick="copyActiveSnippet(this)" class="text-[9px] font-mono text-slate-300 hover:text-white bg-slate-800 px-2 py-0.5 rounded"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
+                        <button onclick="copyActiveSnippet(this)" class="text-[9px] font-mono text-slate-300 hover:text-white bg-slate-800 px-2 py-0.5 rounded shrink-0"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
                     </div>
                     <div class="dev-code-block">
-                        <pre class="code-content active" data-lang="sign-transfer"><code>import crypto from 'crypto';
-import EC from 'elliptic';
-
-const ec = new EC.ec('secp256k1');
-const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-
-function encodeBase58(buf) {
-  let digits = [0];
-  for (let i = 0; i &lt; buf.length; i++) {
-    for (let j = 0; j &lt; digits.length; j++) digits[j] &lt;&lt;= 8;
-    digits[0] += buf[i];
-    let carry = 0;
-    for (let j = 0; j &lt; digits.length; j++) {
-      digits[j] += carry;
-      carry = (digits[j] / 58) | 0;
-      digits[j] %= 58;
-    }
-    while (carry) { digits.push(carry % 58); carry = (carry / 58) | 0; }
-  }
-  for (let i = 0; i &lt; buf.length - 1 && buf[i] === 0; i++) digits.push(0);
-  return digits.reverse().map(d =&gt; BASE58_ALPHABET[d]).join('');
-}
-
-function deriveAddress(pubKeyHex) {
-  const h1 = crypto.createHash('sha256').update(Buffer.from(pubKeyHex, 'hex')).digest();
-  const h2 = crypto.createHash('sha256').update(h1).digest();
-  let res = 'ADC' + encodeBase58(h2);
-  while (res.length &lt; 44) res += BASE58_ALPHABET[(res.length * 31) % 58];
-  return res.substring(0, 44);
-}
-
-export async function sendNexusTransfer({ privateKeyHex, toAddress, amountA, feeMicro = 0, nonce, rpcUrl = 'https://rpc.agi-nexus-core.click' }) {
+                        <pre class="code-content active" data-lang="sign-transfer"><code>export async function sendSignedTransfer({ privateKeyHex, toAddress, amountA, feeMicro = 0, nonce, rpcUrl = 'https://rpc.agi-nexus-core.click' }) {
   const key = ec.keyFromPrivate(privateKeyHex.replace(/^0x/i, ''), 'hex');
   const publicKey = key.getPublic(true, 'hex');
-  const from = deriveAddress(publicKey);
+  const from = deriveNexusAddress(publicKey);
   const amountMicro = (BigInt(Math.round(Number(amountA) * 1_000_000))).toString();
 
-  const txData = {
-    type: 'transfer',
-    from,
-    to: toAddress,
-    amountMicro,
-    feeMicro,
-    nonce: Number(nonce),
-    publicKey
-  };
-
+  const txData = { type: 'transfer', from, to: toAddress, amountMicro, feeMicro, nonce: Number(nonce), publicKey };
   const hash = encodeBase58(crypto.createHash('sha256').update(JSON.stringify(txData)).digest());
   const msgHash = crypto.createHash('sha256').update(hash).digest();
   const signature = key.sign(msgHash).toDER('hex');
 
-  const signedTx = { ...txData, hash, signature };
-
-  const res = await fetch(rpcUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', method: 'nexus_sendRawTransaction', params: [signedTx], id: Date.now() })
-  });
-  return await res.json();
+  return await rpcCall('nexus_sendRawTransaction', [{ ...txData, hash, signature }], Date.now());
 }</code></pre>
                         <pre class="code-content" data-lang="sign-payload"><code>{
   "jsonrpc": "2.0",
   "method": "nexus_sendRawTransaction",
-  "params": [
-    {
-      "type": "transfer",
-      "from": "ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui",
-      "to": "ADCPartenaireDestinataire112233445566778899",
-      "amountMicro": "10000000",
-      "feeMicro": 0,
-      "nonce": 0,
-      "publicKey": "02...cle_publique_secp256k1...",
-      "hash": "Base58HashTransaction",
-      "signature": "3045022100...signature_der_hex..."
-    }
-  ],
+  "params": [{
+    "type": "transfer",
+    "from": "ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui",
+    "to": "ADCPartenaireDestinataire112233445566778899",
+    "amountMicro": "10000000",
+    "feeMicro": 0,
+    "nonce": 0,
+    "publicKey": "02...",
+    "hash": "Base58HashTransaction",
+    "signature": "3045022100..."
+  }],
   "id": 1
 }</code></pre>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. SMART CONTRACTS & CLOUD MINING ENRICHIS -->
+            <!-- 3. SMART CONTRACTS & CLOUD MINING -->
             <section id="sec-smart-contracts" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <div>
-                        <span class="badge-p2p font-mono text-[8px] px-2 py-0.5 rounded uppercase">VM Isolée • 128 Mo / 50 ms</span>
-                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">3. Smart Contracts (<code>deploy_contract</code> &amp; <code>call_contract</code>) et Cloud Mining</h2>
+                        <span class="badge-p2p font-mono text-[8px] px-2 py-0.5 rounded uppercase">Sandbox VM • 128 Mo / 50 ms</span>
+                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">3. Smart Contracts (<code>ADCC...</code>) &amp; CloudMiningManager</h2>
                     </div>
-                    <span class="font-mono text-[9px] text-slate-500">Adresse contrat : ADCC + Base58(hash)</span>
+                    <span class="font-mono text-[9px] text-slate-500">isolated-vm / vm</span>
                 </div>
-
                 <p class="text-[10.5px] text-slate-600 leading-relaxed mb-3">
-                    Lors de la forge d'un bloc (<code>forgeBlock()</code>), le validateur exécute les transactions contractuelles en JavaScript via la fonction <code>execute(state, action, caller)</code> à l'intérieur d'un isolat <code>isolated-vm</code> (limite mémoire <code>128 MB</code>, timeout <code>50 ms</code>) avec repli automatique sur <code>vm</code> si <code>isolated-vm</code> n'est pas installé :
+                    Les contrats sont écrits en JavaScript pur exposant <code>execute(state, action, caller)</code> et exécutés dans un isolat sécurisé plafonné à <strong>50 ms</strong> et <strong>128 Mo</strong> de RAM :
                 </p>
-                <ul class="list-disc pl-5 text-[10px] text-slate-600 space-y-1.5 mb-4">
-                    <li><strong>Déploiement (<code>type: "deploy_contract"</code>) :</strong> calcule <code>contractAddress = "ADCC" + generateBase58Id(tx.hash)</code>, exécute <code>execute({}, tx.action || { type: 'init' }, tx.from)</code>, puis enregistre le code et l'état initial. Si l'état retourné est nul/invalide, la transaction passe en <code>status: 'failed'</code>.</li>
-                    <li><strong>Appel (<code>type: "call_contract"</code>) :</strong> récupère le code et l'état associés à <code>tx.to</code>, exécute <code>execute(state, tx.action, tx.from)</code> et sauvegarde le nouvel état en cas de succès.</li>
-                    <li><strong>Notifications FCM :</strong> pour chaque transaction marquée <code>status: 'success'</code> lors de la forge du bloc, <code>dispatchL1Notification(tx)</code> vérifie <code>users/{address}/fcm_token</code> dans Firebase Realtime Database et envoie une notification push (dépôt, retrait, migration ou <code>cloud_mining_reward</code>).</li>
-                    <li><strong>Cloud Mining :</strong> toutes les 60 secondes, <code>CloudMiningManager.processPayouts()</code> inspecte <code>cloud_mining_contracts</code> dans Firebase RTDB ; lorsqu'un cycle (<code>cycle_hours</code>, défaut 24h) est écoulé, il injecte un paiement <code>cloud_mining_reward</code> depuis le compte de trésorerie vers <code>user_address</code> et met à jour <code>last_payout</code> et <code>total_earned</code>.</li>
-                </ul>
-
-                <div class="snippet-container">
-                    <div class="dev-code-header">
-                        <div class="flex items-center">
-                            <button class="code-tab active" data-target="sc-deploy">Déployer un Contrat</button>
-                            <button class="code-tab" data-target="sc-call">Appeler un Contrat</button>
-                        </div>
-                        <button onclick="copyActiveSnippet(this)" class="text-[9px] font-mono text-slate-300 hover:text-white bg-slate-800 px-2 py-0.5 rounded"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px]">
+                    <div class="border border-slate-200 rounded-lg p-3 bg-slate-50/60">
+                        <div class="font-bold text-premiumDark mb-1"><code>deploy_contract</code></div>
+                        <p class="text-slate-600">Attribue l'adresse <code>"ADCC" + Base58(tx.hash)</code>, exécute l'action d'initialisation et stocke code + état dans <code>contractsCode</code> et <code>contractsState</code>.</p>
                     </div>
-                    <div class="dev-code-block">
-                        <pre class="code-content active" data-lang="sc-deploy"><code>// Contrat JS devant exposer execute(state, action, caller)
-const contractCode = `
-function execute(state, action, caller) {
-  if (!state.counter) state.counter = 0;
-  if (action && action.type === 'increment') {
-    state.counter += Number(action.step || 1);
-    state.lastCaller = caller;
-  }
-  return state;
-}
-`;
-
-// Transaction signée avec type: "deploy_contract" (et code + action)
-// L'adresse créée sera : "ADCC" + generateBase58Id(tx.hash)</code></pre>
-                        <pre class="code-content" data-lang="sc-call"><code>// Transaction signée avec type: "call_contract", to: "ADCC...", action: { type: "increment", step: 5 }
-{
-  "jsonrpc": "2.0",
-  "method": "nexus_sendRawTransaction",
-  "params": [
-    {
-      "type": "call_contract",
-      "from": "ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui",
-      "to": "ADCC...AdresseDuContrat",
-      "amountMicro": "0",
-      "feeMicro": 0,
-      "nonce": 1,
-      "publicKey": "02...cle_publique...",
-      "action": { "type": "increment", "step: 5 },
-      "hash": "Base58HashAppel",
-      "signature": "3045...signature_der_hex..."
-    }
-  ],
-  "id": 20
-}</code></pre>
+                    <div class="border border-slate-200 rounded-lg p-3 bg-slate-50/60">
+                        <div class="font-bold text-premiumDark mb-1"><code>call_contract</code> &amp; <code>cloud_mining_reward</code></div>
+                        <p class="text-slate-600">Les appels mettent à jour l'état de <code>tx.to</code>. <code>CloudMiningManager</code> tourne toutes les 60 s pour verser les cycles <code>cloud_mining_reward</code> depuis la trésorerie.</p>
                     </div>
                 </div>
             </section>
 
-            <!-- 4. ROUTES REST PUBLIQUES & DEX ENRICHIES -->
+            <!-- 4. ROUTES REST & DEX -->
             <section id="sec-rest-dex" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <div>
                         <span class="badge-get font-mono text-[8px] px-2 py-0.5 rounded uppercase">HTTP GET • REST &amp; DEX</span>
-                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">4. Routes REST Publiques, Cotations &amp; Données DEX</h2>
+                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">4. Endpoints REST Publiques &amp; Flux de Marché DEX</h2>
                     </div>
-                    <span class="font-mono text-[9px] text-slate-500">CORS activé (Access-Control-Allow-Origin: *)</span>
+                    <span class="font-mono text-[9px] text-slate-500">8 routes publiques</span>
                 </div>
-
-                <p class="text-[10.5px] text-slate-600 leading-relaxed mb-3">
-                    Les routes <code>GET</code> suivantes sont exposées directement sur l'API HTTP du nœud pour les partenaires, agrégateurs de marché, explorateurs et tableaux de bord financiers :
-                </p>
-
-                <div class="overflow-x-auto rounded-lg border border-slate-200 mb-4">
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
                     <table class="w-full text-left border-collapse text-[10px]">
                         <thead>
                             <tr class="bg-slate-900 text-white text-[8.5px] uppercase tracking-wider font-black">
                                 <th class="py-2 px-3">Route GET</th>
-                                <th class="py-2 px-3">Format</th>
-                                <th class="py-2 px-3">Données Retournées &amp; Comportement</th>
+                                <th class="py-2 px-3">Content-Type</th>
+                                <th class="py-2 px-3">Description</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/</td>
-                                <td class="py-2 px-3 font-mono">application/json</td>
-                                <td class="py-2 px-3 text-slate-600">Statut du nœud (<code>network</code>, <code>nodeAddress</code>, <code>chainId: 9012</code>, <code>nativeCoin: "₳"</code>, <code>blocks</code>, <code>mempoolTxs</code>, <code>status: "ONLINE"</code>).</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/total-supply</td>
-                                <td class="py-2 px-3 font-mono">text/plain</td>
-                                <td class="py-2 px-3 text-slate-600">Offre totale déclarée : <code>100000000000</code>.</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/price</td>
-                                <td class="py-2 px-3 font-mono">application/json</td>
-                                <td class="py-2 px-3 text-slate-600"><code>{ symbol: "₳", name: "AG-COIN", price_xof: 1.00, price_usd: 0.0016, last_updated }</code>.</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/transactions</td>
-                                <td class="py-2 px-3 font-mono">application/json</td>
-                                <td class="py-2 px-3 text-slate-600">Jusqu'à 100 transactions récentes avec <code>blockNumberDec</code> et <code>timestamp</code>.</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/exchange/ticker</td>
-                                <td class="py-2 px-3 font-mono">application/json</td>
-                                <td class="py-2 px-3 text-slate-600">Paire <code>AGCOIN_XOF</code> sur 24h (<code>last_price: "1.00"</code>, <code>base_volume</code>, <code>quote_volume</code> calculés sur les transactions liées à la trésorerie sur 24h, plancher <code>"1050.00"</code> si nul).</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/exchange/orderbook</td>
-                                <td class="py-2 px-3 font-mono">application/json</td>
-                                <td class="py-2 px-3 text-slate-600">Carnet d'ordres de référence (<code>bids: [["1.00", "50000000.00"]]</code>, <code>asks: [["1.00", "50000000.00"]]</code>, <code>timestamp</code>).</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/exchange/assets</td>
-                                <td class="py-2 px-3 font-mono">application/json</td>
-                                <td class="py-2 px-3 text-slate-600">Paramètres de l'actif <code>AGCOIN</code> (<code>can_withdraw: true</code>, <code>can_deposit: true</code>, <code>min_withdraw: "1000.00"</code>, <code>max_withdraw: "50000000.00"</code>, <code>maker_fee: "0.00"</code>, <code>taker_fee: "0.00"</code>).</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/holders</td>
-                                <td class="py-2 px-3 font-mono">application/json</td>
-                                <td class="py-2 px-3 text-slate-600">Liste triée des détenteurs à solde &gt; 0 (<code>address</code>, <code>balanceMicro</code>, <code>balanceFormatted</code>).</td>
-                            </tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/</td><td class="py-2 px-3 font-mono">application/json</td><td class="py-2 px-3 text-slate-600">Santé du nœud, <code>chainId: 9012</code>, <code>blocks</code>, <code>mempoolTxs</code>, <code>status: "ONLINE"</code>.</td></tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/total-supply</td><td class="py-2 px-3 font-mono">text/plain</td><td class="py-2 px-3 text-slate-600">Offre totale fixe Genesis : <code>100000000000</code>.</td></tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/price</td><td class="py-2 px-3 font-mono">application/json</td><td class="py-2 px-3 text-slate-600">Parité de référence <code>price_xof: 1.00</code>, <code>price_usd: 0.0016</code>.</td></tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/transactions</td><td class="py-2 px-3 font-mono">application/json</td><td class="py-2 px-3 text-slate-600">Jusqu'à 100 transactions récentes horodatées.</td></tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/exchange/ticker</td><td class="py-2 px-3 font-mono">application/json</td><td class="py-2 px-3 text-slate-600">Paire <code>AGCOIN_XOF</code>, volume 24h et dernier prix <code>"1.00"</code>.</td></tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/exchange/orderbook</td><td class="py-2 px-3 font-mono">application/json</td><td class="py-2 px-3 text-slate-600">Carnet de référence <code>bids</code> / <code>asks</code> à <code>"1.00"</code>.</td></tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/exchange/assets</td><td class="py-2 px-3 font-mono">application/json</td><td class="py-2 px-3 text-slate-600">Règles de dépôt/retrait <code>AGCOIN</code> et frais (<code>"0.00"</code>).</td></tr>
+                            <tr><td class="py-2 px-3 font-mono font-bold text-emerald-700">/api/holders</td><td class="py-2 px-3 font-mono">application/json</td><td class="py-2 px-3 text-slate-600">Adresses à solde &gt; 0 triées par <code>balanceMicro</code>.</td></tr>
                         </tbody>
                     </table>
                 </div>
-
-                <div class="snippet-container">
-                    <div class="dev-code-header">
-                        <span class="text-[9.5px] font-mono font-bold text-sky-400">Exemple GET — Prix, Ticker DEX, Orderbook &amp; Holders</span>
-                        <button onclick="copyActiveSnippet(this)" class="text-[9px] font-mono text-slate-300 hover:text-white bg-slate-800 px-2 py-0.5 rounded"><i class="fa-regular fa-copy mr-1"></i>Copier</button>
-                    </div>
-                    <div class="dev-code-block">
-                        <pre class="code-content active" data-lang="rest-ex"><code>const [price, ticker, orderbook, holders] = await Promise.all([
-  fetch('https://rpc.agi-nexus-core.click/api/price').then(r =&gt; r.json()),
-  fetch('https://rpc.agi-nexus-core.click/api/exchange/ticker').then(r =&gt; r.json()),
-  fetch('https://rpc.agi-nexus-core.click/api/exchange/orderbook').then(r =&gt; r.json()),
-  fetch('https://rpc.agi-nexus-core.click/api/holders').then(r =&gt; r.json())
-]);
-console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.base_volume, '| Holders:', holders.totalHolders);</code></pre>
-                    </div>
-                </div>
             </section>
 
-            <!-- 5. COUCHE LECTURE EVM (eth_*) ENRICHIE -->
+            <!-- 5. LECTURE EVM -->
             <section id="sec-evm-compat" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <div>
                         <span class="badge-post font-mono text-[8px] px-2 py-0.5 rounded uppercase">Compatibilité Lecture</span>
-                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">5. Méthodes RPC Compatibles <code>eth_*</code> &amp; <code>web3_clientVersion</code></h2>
+                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">5. Couche Lecture EVM (<code>eth_*</code>, <code>net_version</code>, <code>web3_clientVersion</code>)</h2>
                     </div>
-                    <span class="font-mono text-[9px] text-slate-500">eth_sendRawTransaction désactivé</span>
+                    <span class="badge-danger font-mono text-[8px] px-2 py-0.5 rounded uppercase">eth_sendRawTransaction Bloqué</span>
                 </div>
-                <p class="text-[10.5px] text-slate-600 leading-relaxed mb-3">
-                    Le serveur RPC répond également aux méthodes standards de consultation de type EVM afin de simplifier l'intégration d'outils de supervision ou d'audit :
+                <p class="text-[10.5px] text-slate-600 leading-relaxed">
+                    Supporte en lecture <code>eth_chainId</code> (<code>"0x2334"</code>), <code>net_version</code> (<code>"9012"</code>), <code>eth_blockNumber</code>, <code>eth_getBalance</code> (multiplié par <code>1_000_000_000_000n</code> pour une échelle 18 décimales hex), <code>eth_getTransactionCount</code>, <code>eth_getBlockByNumber</code>, <code>eth_gasPrice</code>, <code>eth_estimateGas</code> et <code>web3_clientVersion</code> (<code>"NexusCore-AtlasDuc/v1.0.0"</code>). Les écritures via <code>eth_sendRawTransaction</code> retournent <code>-32000</code>.
                 </p>
-                <ul class="list-disc pl-5 text-[10px] text-slate-600 space-y-1 mb-3">
-                    <li><code>eth_chainId</code> (<code>"0x2334"</code>), <code>net_version</code> (<code>"9012"</code>), <code>eth_blockNumber</code> (index du dernier bloc en hexadécimal).</li>
-                    <li><code>eth_getBalance</code> : multiplie le solde interne en <code>microA</code> par <code>1_000_000_000_000n</code> (10<sup>12</sup>) afin d'exposer une valeur compatible 18 décimales en hexadécimal (<code>0x...</code>).</li>
-                    <li><code>eth_getTransactionCount</code>, <code>eth_gasPrice</code> (<code>"0x3b9aca00"</code>), <code>eth_estimateGas</code> (<code>"0x5208"</code>), <code>eth_maxPriorityFeePerGas</code>, <code>eth_feeHistory</code>, <code>eth_getBlockByNumber</code>, <code>eth_getCode</code> (<code>"0x"</code>), <code>eth_call</code> (<code>"0x"</code>) et <code>web3_clientVersion</code> (<code>"NexusCore-AtlasDuc/v1.0.0"</code>).</li>
-                    <li><strong>Restriction d'écriture :</strong> <code>eth_sendRawTransaction</code> est volontairement désactivée et retourne l'erreur <code>-32000</code> ; toutes les transactions signées doivent utiliser <code>nexus_sendRawTransaction</code>.</li>
-                </ul>
             </section>
 
-            <!-- 6. CODES D'ERREUR, BONNES PRATIQUES & CHECKLIST PARTENAIRE -->
+            <!-- 6. P2P & FCM -->
+            <section id="sec-p2p-fcm" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+                    <div>
+                        <span class="badge-p2p font-mono text-[8px] px-2 py-0.5 rounded uppercase">Temps Réel • P2P &amp; FCM</span>
+                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">6. Réseau Pair-à-Pair (<code>P2PServer</code>) &amp; Notifications Push FCM</h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px]">
+                    <div class="border border-slate-200 rounded-lg p-3">
+                        <div class="font-bold text-premiumDark mb-1">Événements <code>P2PServer</code></div>
+                        <p class="text-slate-600">Propagation immédiate de <code>NEW_TRANSACTION</code> dès l'admission en <code>mempool</code> et de <code>NEW_BLOCK</code> après chaque cycle <code>forgeBlock()</code> de 2 000 ms.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg p-3">
+                        <div class="font-bold text-premiumDark mb-1">Canal Mobile FCM</div>
+                        <p class="text-slate-600"><code>dispatchL1Notification(tx)</code> lit <code>users/{address}/fcm_token</code> et pousse les alertes (dépôt, retrait, migration, mining) sur <code>nexus_node_alerts_v1</code>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. ERREURS & LIMITES -->
             <section id="sec-errors" class="scroll-mt-16 bg-white border border-indBorder rounded-xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <div>
-                        <span class="badge-gold font-mono text-[8px] px-2 py-0.5 rounded uppercase">Fiabilité &amp; Sécurité</span>
-                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">6. Codes d'Erreur JSON-RPC, Limites &amp; Bonnes Pratiques Partenaires</h2>
+                        <span class="badge-gold font-mono text-[8px] px-2 py-0.5 rounded uppercase">Fiabilité &amp; SLA</span>
+                        <h2 class="text-sm sm:text-base font-black text-premiumDark mt-0.5">7. Codes d'Erreur JSON-RPC, Limites HTTP &amp; Checklist</h2>
                     </div>
-                    <span class="font-mono text-[9px] text-slate-500">JSON-RPC 2.0</span>
+                    <span class="font-mono text-[9px] text-slate-500">Body POST max : 1 Mo</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[10px] mb-4">
-                    <div class="border border-slate-200 rounded-lg p-3">
-                        <div class="font-mono font-bold text-premiumDark">-32601 • Méthode introuvable</div>
-                        <p class="text-slate-600 mt-0.5">Vérifiez l'orthographe exacte de la méthode (ex. <code>nexus_getBalance</code>, <code>nexus_sendRawTransaction</code>).</p>
-                    </div>
-                    <div class="border border-slate-200 rounded-lg p-3">
-                        <div class="font-mono font-bold text-premiumDark">-32602 • Paramètre manquant</div>
-                        <p class="text-slate-600 mt-0.5">Vérifiez que <code>params</code> contient bien les arguments attendus (ex. <code>["ADC..."]</code> ou <code>[rawTx]</code>).</p>
-                    </div>
-                    <div class="border border-slate-200 rounded-lg p-3">
-                        <div class="font-mono font-bold text-indDanger">-32000 • Nonce invalide / Signature / Fonds</div>
-                        <p class="text-slate-600 mt-0.5">Re-synchronisez le <code>nonce</code> via <code>nexus_getTransactionCount</code>, vérifiez <code>deriveNexusAddress(publicKey) === from</code>, la signature ECDSA et le solde (<code>amountMicro + feeMicro</code>).</p>
-                    </div>
-                    <div class="border border-slate-200 rounded-lg p-3">
-                        <div class="font-mono font-bold text-indWarning">-32005 • Mempool saturé</div>
-                        <p class="text-slate-600 mt-0.5">La mempool a atteint <code>MAX_MEMPOOL_SIZE</code> (50 000 tx) : patientez avant de réémettre la transaction.</p>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-[10px] text-slate-700">
-                    <div class="font-black text-premiumDark uppercase tracking-wider text-[9px] mb-2"><i class="fa-solid fa-shield-check text-indSuccess mr-1"></i> Checklist de Mise en Production Partenaire</div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                        <div>• Toujours convertir les montants <code>₳</code> en <code>BigInt</code> de <code>microA</code> (<code>amountA * 1_000_000</code>).</div>
-                        <div>• Sérialiser <code>txData</code> avec les clés exactes avant calcul du hash Base58.</div>
-                        <div>• Maintenir une file séquentielle par adresse <code>ADC...</code> pour éviter les conflits de <code>nonce</code>.</div>
-                        <div>• Vérifier l'inclusion dans un bloc (<code>nexus_getBlockByNumber</code> ou <code>/api/transactions</code>) pour la confirmation définitive.</div>
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[10px]">
+                    <div class="border border-slate-200 rounded-lg p-3"><div class="font-mono font-bold text-premiumDark">-32601 • Méthode introuvable</div><p class="text-slate-600 mt-0.5">Méthode absente de <code>rpcMethods</code>.</p></div>
+                    <div class="border border-slate-200 rounded-lg p-3"><div class="font-mono font-bold text-premiumDark">-32602 • Paramètre invalide</div><p class="text-slate-600 mt-0.5">Argument manquant dans <code>params</code>.</p></div>
+                    <div class="border border-slate-200 rounded-lg p-3"><div class="font-mono font-bold text-indDanger">-32000 • TX rejetée / Nonce / Solde</div><p class="text-slate-600 mt-0.5">Signature ECDSA invalide, nonce désynchronisé ou provision insuffisante.</p></div>
+                    <div class="border border-slate-200 rounded-lg p-3"><div class="font-mono font-bold text-indWarning">-32005 • Mempool saturée</div><p class="text-slate-600 mt-0.5">Plafond de 50 000 transactions atteint : réessayer après 2 secondes.</p></div>
                 </div>
             </section>
 
-            <!-- 7. CONSOLE LIVE RPC PARTENAIRE -->
+            <!-- 8. CONSOLE LIVE RPC & REST -->
             <section id="rpc-sandbox-lab" class="scroll-mt-16">
                 <div class="bg-premiumDark border border-indAccent/50 rounded-xl p-4 sm:p-6 text-white shadow-xl">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800">
                         <div>
-                            <div class="inline-flex items-center gap-1.5 text-indGold text-[8.5px] font-black uppercase tracking-widest mb-1">
-                                <i class="fa-solid fa-terminal"></i> Console Test Partenaire • Appel Réel ou Simulation
-                            </div>
-                            <h2 class="text-base sm:text-lg font-black text-white">7. Console Interactive RPC &amp; REST Nexus Core</h2>
-                            <p class="text-[10.5px] text-slate-400 mt-0.5">Interrogez votre endpoint RPC en direct (si accessible depuis ce navigateur) ou testez les formats de réponse attendus.</p>
+                            <div class="inline-flex items-center gap-1.5 text-indGold text-[8.5px] font-black uppercase tracking-widest mb-1"><i class="fa-solid fa-terminal"></i> Testeur Interactif</div>
+                            <h2 class="text-base sm:text-lg font-black text-white">8. Console Live RPC &amp; REST Nexus Core</h2>
+                            <p class="text-[10.5px] text-slate-400 mt-0.5">Appelez le nœud en direct ou visualisez une réponse simulée en cas de restriction CORS.</p>
                         </div>
                         <div class="flex items-center gap-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg text-[9.5px] font-mono">
                             <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-indSuccess"></span>
@@ -912,7 +572,6 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
                                 <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">Endpoint Cible</label>
                                 <input type="text" id="customRpcUrl" value="https://rpc.agi-nexus-core.click" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-[10px] font-mono text-sky-300 focus:outline-none focus:border-indAccent">
                             </div>
-
                             <div>
                                 <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">Méthode RPC / Route REST</label>
                                 <select id="sandboxMethod" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[10px] font-mono font-bold text-white focus:outline-none focus:border-indAccent">
@@ -931,19 +590,16 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
                                     <option value="rest_holders">GET  • /api/holders</option>
                                 </select>
                             </div>
-
                             <div>
-                                <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">Paramètre Principal</label>
+                                <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">Paramètre</label>
                                 <input type="text" id="sandboxParam" value="ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[10px] font-mono text-emerald-300 focus:outline-none focus:border-indAccent">
                             </div>
-
                             <div class="flex items-center justify-between bg-slate-900/80 border border-slate-800 rounded-lg px-3 py-2">
-                                <label for="simulateFallbackToggle" class="text-[9.5px] text-slate-300 cursor-pointer">Repli simulation si CORS / hors-ligne</label>
+                                <label for="simulateFallbackToggle" class="text-[9.5px] text-slate-300 cursor-pointer">Simulation si CORS / hors-ligne</label>
                                 <input type="checkbox" id="simulateFallbackToggle" checked class="accent-sky-500">
                             </div>
-
-                            <button id="runSandboxBtn" class="w-full bg-indAccent hover:bg-sky-500 text-white font-black text-[10px] uppercase tracking-widest py-2.5 px-4 rounded-lg shadow-lg shadow-indAccent/25 transition-all flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-paper-plane"></i> Envoyer la Requête
+                            <button id="runSandboxBtn" class="w-full bg-indAccent hover:bg-sky-500 text-white font-black text-[10px] uppercase tracking-widest py-2.5 px-4 rounded-lg shadow-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Exécuter la Requête
                             </button>
                         </div>
 
@@ -971,33 +627,27 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
         </main>
     </div>
 
-    <!-- PIED DE PAGE COMPLET AVEC BOUTONS DE NAVIGATION -->
-    <footer id="footer-portal-nav" class="bg-premiumDark border-t border-slate-800 mt-auto pt-8 pb-7 text-slate-400 text-[9.5px]">
+    <!-- PIED DE PAGE -->
+    <footer class="bg-premiumDark border-t border-slate-800 mt-auto pt-8 pb-7 text-slate-400 text-[9.5px]">
         <div class="max-w-[98rem] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center space-y-5">
-
-            <!-- Identité -->
             <div class="flex flex-col items-center justify-center gap-2">
-                <img src="https://i.imgur.com/Tc7Jzx3.jpeg" alt="Logo Atlas & Duc" class="h-12 w-12 rounded-full border-2 border-indGold/60 shadow-lg object-cover">
+                <img src="https://i.imgur.com/Tc7Jzx3.jpeg" alt="Logo Atlas &amp; Duc" class="h-12 w-12 rounded-full border-2 border-indGold/60 shadow-lg object-cover">
                 <div>
                     <div class="font-black text-white text-xs sm:text-sm tracking-widest uppercase">Atlas &amp; Duc Corporation — Nexus Core Layer-1</div>
-                    <div class="text-indGold text-[8.5px] font-bold tracking-[0.18em] uppercase mt-0.5">Infrastructure Blockchain Souveraine • Monnaie Native ₳ • Chain ID 9012</div>
+                    <div class="text-indGold text-[8.5px] font-bold tracking-[0.18em] uppercase mt-0.5">API RPC Propriétaire • Monnaie Native ₳ • Chain ID 9012</div>
                 </div>
             </div>
-
-            <!-- Navigation principale du portail -->
             <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-[10px] font-bold text-slate-300">
                 <a href="NexusScan.html" class="hover:text-indAccent transition-colors"><i class="fa-solid fa-house mr-1"></i> Explorateur</a>
-                <a href="documentation.html" class="hover:text-indAccent transition-colors"><i class="fa-solid fa-book-open mr-1"></i> Livre Blanc</a>
+                <a href="documentation.html" class="hover:text-indAccent transition-colors"><i class="fa-solid fa-book-open mr-1"></i> Doc Wallet</a>
                 <a href="#top-overview" class="text-indAccent transition-colors"><i class="fa-solid fa-server mr-1"></i> API RPC</a>
                 <a href="support.html" class="hover:text-indAccent transition-colors"><i class="fa-solid fa-headset mr-1"></i> Support B2B</a>
                 <a href="privacy.html" class="hover:text-indAccent transition-colors"><i class="fa-solid fa-shield-halved mr-1"></i> Confidentialité</a>
                 <a href="wallet_cgu.html" class="hover:text-indAccent transition-colors"><i class="fa-solid fa-gavel mr-1"></i> Wallet CGU</a>
             </div>
-
-            <!-- Mentions légales -->
             <div class="border-t border-slate-800/80 pt-3.5 max-w-2xl w-full space-y-1">
                 <p class="text-[8.5px] text-slate-300 font-bold uppercase tracking-widest">Consensus PoA • Mainnet #9012 • Arithmétique microA (1 ₳ = 1 XOF)</p>
-                <p class="text-[8.5px] text-slate-500 font-bold tracking-wider">&copy; 2026 Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025). Koupéla &amp; Bobo-Dioulasso, Burkina Faso.</p>
+                <p class="text-[8.5px] text-slate-500 font-bold tracking-wider">&copy; 2026 Atlas &amp; Duc Corporation (Récépissé N° PHUE-3539/2025). Bobo-Dioulasso &amp; Koupéla, Burkina Faso.</p>
             </div>
         </div>
     </footer>
@@ -1005,14 +655,12 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
     <script>
         'use strict';
 
-        // Menu mobile
         const mobileBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         if (mobileBtn && mobileMenu) {
             mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         }
 
-        // Onglets de code
         document.querySelectorAll('.snippet-container').forEach(container => {
             const tabs = container.querySelectorAll('.code-tab');
             const contents = container.querySelectorAll('.code-content');
@@ -1039,30 +687,27 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
             });
         }
 
-        // Filtre rapide dans la sidebar
         const searchInput = document.getElementById('endpointSearchInput');
         if (searchInput) {
             searchInput.addEventListener('input', () => {
                 const q = searchInput.value.toLowerCase().trim();
                 document.querySelectorAll('main > section').forEach(sec => {
-                    const text = sec.textContent.toLowerCase();
-                    sec.style.display = (!q || text.includes(q)) ? '' : 'none';
+                    sec.style.display = (!q || sec.textContent.toLowerCase().includes(q)) ? '' : 'none';
                 });
             });
         }
 
-        // Bascule FR / EN légère sur les textes clés
         let currentLang = 'fr';
         const i18n = {
             en: {
-                hero_badge: 'Partner Integration • JSON-RPC 2.0 • RESTful • P2P & FCM',
-                hero_title: 'PARTNER API PORTAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS CORE L1</span>',
-                hero_desc: 'Comprehensive technical reference to connect your platforms (ERP, Mobile Money/XOF gateways, POS terminals, wallets, indexers, smart contracts, and cloud mining systems) to the proprietary <strong>Nexus Core</strong> blockchain and native <strong>₳</strong> coin (1 ₳ = 1 XOF, 6 decimals in <code>microA</code>).'
+                hero_badge: 'Developer Reference • JSON-RPC 2.0 • REST & DEX • P2P & FCM',
+                hero_title: 'API RPC PORTAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS CORE L1</span>',
+                hero_desc: 'Exhaustive technical specification to integrate your apps (ERP, payment gateways, wallets, explorers, DEX, smart contracts, and cloud mining) with the proprietary <strong>Nexus Core Layer-1</strong> blockchain (<code>CHAIN_ID = 9012</code>, <code>HTTP_PORT = 9545</code>) and native coin <strong>₳ (AG-COIN)</strong>.'
             },
             fr: {
-                hero_badge: 'Intégration Partenaires • JSON-RPC 2.0 • RESTful • P2P & FCM',
-                hero_title: 'PORTAIL API PARTENAIRES <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS CORE L1</span>',
-                hero_desc: 'Référence technique exhaustive pour connecter vos plateformes (ERP, passerelles Mobile Money/XOF, caisses POS, wallets, indexeurs, smart contracts et systèmes de cloud mining) à la blockchain propriétaire <strong>Nexus Core</strong> et à la monnaie native <strong>₳</strong> (1 ₳ = 1 XOF, 6 décimales en <code>microA</code>).'
+                hero_badge: 'Référence Développeurs • JSON-RPC 2.0 • REST & DEX • P2P & FCM',
+                hero_title: 'PORTAIL API RPC <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indAccent to-indGold">NEXUS CORE L1</span>',
+                hero_desc: 'Spécification technique exhaustive pour intégrer vos applications (ERP, passerelles de paiement, wallets, explorateurs, DEX, smart contracts et cloud mining) à la blockchain propriétaire <strong>Nexus Core Layer-1</strong> (<code>CHAIN_ID = 9012</code>, <code>HTTP_PORT = 9545</code>) et à la monnaie native <strong>₳ (AG-COIN)</strong>.'
             }
         };
 
@@ -1075,7 +720,6 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
             });
         }
 
-        // Console Live RPC / REST
         const methodSelect = document.getElementById('sandboxMethod');
         const paramInput = document.getElementById('sandboxParam');
         const runBtn = document.getElementById('runSandboxBtn');
@@ -1088,7 +732,7 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
 
         methodSelect.addEventListener('change', () => {
             const v = methodSelect.value;
-            if (v === 'nexus_getBalance' || v === 'nexus_getTransactionCount' || v === 'nexus_getTransactionHistory') {
+            if (['nexus_getBalance', 'nexus_getTransactionCount', 'nexus_getTransactionHistory'].includes(v)) {
                 paramInput.value = 'ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui';
                 paramInput.disabled = false;
             } else if (v === 'nexus_getBlockByNumber') {
@@ -1104,93 +748,19 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
         });
 
         function buildMockPayload(method, param) {
-            if (method === 'nexus_getBalance') {
-                return {
-                    jsonrpc: '2.0',
-                    result: {
-                        address: param || 'ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui',
-                        microA: '1500000000',
-                        formatted: '1500.000000 ₳',
-                        parityXOF: '1500.000000 FCFA'
-                    },
-                    id: 1
-                };
-            }
+            if (method === 'nexus_getBalance') return { jsonrpc: '2.0', result: { address: param, microA: '1500000000', formatted: '1500.000000 ₳', parityXOF: '1500.000000 FCFA' }, id: 1 };
             if (method === 'nexus_chainId') return { jsonrpc: '2.0', result: '0x2334', id: 1 };
             if (method === 'nexus_blockNumber') return { jsonrpc: '2.0', result: '0x12c', id: 1 };
             if (method === 'nexus_getTransactionCount') return { jsonrpc: '2.0', result: '0x3', id: 1 };
             if (method === 'nexus_getTotalTransactions') return { jsonrpc: '2.0', result: '0x2a', id: 1 };
-            if (method === 'nexus_getBlockByNumber') {
-                return {
-                    jsonrpc: '2.0',
-                    result: {
-                        index: 300,
-                        hash: 'Base58BlockHashExample',
-                        previousHash: 'Base58PrevBlockHash',
-                        timestamp: Math.floor(Date.now() / 1000),
-                        validator: 'VALIDATOR_PO_A_01',
-                        transactions: [],
-                        merkleRoot: 'Base58MerkleRoot'
-                    },
-                    id: 1
-                };
-            }
-            if (method === 'nexus_getTransactionHistory') {
-                return {
-                    jsonrpc: '2.0',
-                    result: [
-                        {
-                            hash: 'Base58TxHashExample',
-                            from: param,
-                            to: 'ADCDestinataireExample',
-                            value: '0x989680',
-                            gasUsed: '0x0',
-                            timestamp: Math.floor(Date.now() / 1000),
-                            blockNumberDec: 298,
-                            status: 'success',
-                            type: 'transfer'
-                        }
-                    ],
-                    id: 1
-                };
-            }
-            if (method === 'nexus_getContractState') {
-                return { jsonrpc: '2.0', result: { counter: 15, lastCaller: 'ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui' }, id: 1 };
-            }
-            if (method === 'rest_root') {
-                return {
-                    network: 'Nexus Core L1 - Atlas & Duc Corporation',
-                    nodeAddress: 'VALIDATOR_PO_A_01',
-                    chainId: 9012,
-                    nativeCoin: '₳',
-                    blocks: 301,
-                    mempoolTxs: 0,
-                    status: 'ONLINE'
-                };
-            }
-            if (method === 'rest_price') {
-                return { symbol: '₳', name: 'AG-COIN', price_xof: 1.0, price_usd: 0.0016, last_updated: Math.floor(Date.now() / 1000) };
-            }
+            if (method === 'nexus_getBlockByNumber') return { jsonrpc: '2.0', result: { index: 300, hash: 'Base58BlockHash', previousHash: 'Base58PrevHash', timestamp: Math.floor(Date.now() / 1000), validator: 'VALIDATOR_PO_A_01', transactions: [], merkleRoot: 'Base58MerkleRoot' }, id: 1 };
+            if (method === 'nexus_getTransactionHistory') return { jsonrpc: '2.0', result: [{ hash: 'Base58TxHash', from: param, to: 'ADCDestinataire', value: '0x989680', gasUsed: '0x0', timestamp: Math.floor(Date.now() / 1000), blockNumberDec: 298, status: 'success', type: 'transfer' }], id: 1 };
+            if (method === 'nexus_getContractState') return { jsonrpc: '2.0', result: { counter: 15, lastCaller: 'ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui' }, id: 1 };
+            if (method === 'rest_root') return { network: 'Nexus Core L1 - Atlas & Duc Corporation', nodeAddress: 'VALIDATOR_PO_A_01', chainId: 9012, nativeCoin: '₳', blocks: 301, mempoolTxs: 0, status: 'ONLINE' };
+            if (method === 'rest_price') return { symbol: '₳', name: 'AG-COIN', price_xof: 1.0, price_usd: 0.0016, last_updated: Math.floor(Date.now() / 1000) };
             if (method === 'rest_supply') return '100000000000';
-            if (method === 'rest_ticker') {
-                return {
-                    AGCOIN_XOF: {
-                        base_id: 'AGCOIN',
-                        quote_id: 'XOF',
-                        last_price: '1.00',
-                        base_volume: '1050.00',
-                        quote_volume: '1050.00',
-                        isFrozen: '0'
-                    }
-                };
-            }
-            if (method === 'rest_holders') {
-                return {
-                    network: 'Nexus Core L1',
-                    totalHolders: 1,
-                    holders: [{ address: 'ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui', balanceMicro: '1500000000', balanceFormatted: '1500.000000 ₳' }]
-                };
-            }
+            if (method === 'rest_ticker') return { AGCOIN_XOF: { base_id: 'AGCOIN', quote_id: 'XOF', last_price: '1.00', base_volume: '1050.00', quote_volume: '1050.00', isFrozen: '0' } };
+            if (method === 'rest_holders') return { network: 'Nexus Core L1', totalHolders: 1, holders: [{ address: 'ADC6MH4qsxED6cLtH3NLng5QL6Kvb9HRa8ui', balanceMicro: '1500000000', balanceFormatted: '1500.000000 ₳' }] };
             return { ok: true };
         }
 
@@ -1199,17 +769,10 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
             const method = methodSelect.value;
             const param = paramInput.value.trim();
             const t0 = performance.now();
+            const restMap = { rest_root: '/', rest_price: '/api/price', rest_supply: '/api/total-supply', rest_ticker: '/api/exchange/ticker', rest_holders: '/api/holders' };
 
             statusText.textContent = 'Appel en cours...';
             statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-
-            const restMap = {
-                rest_root: '/',
-                rest_price: '/api/price',
-                rest_supply: '/api/total-supply',
-                rest_ticker: '/api/exchange/ticker',
-                rest_holders: '/api/holders'
-            };
 
             try {
                 let data;
@@ -1219,14 +782,9 @@ console.log('Prix XOF:', price.price_xof, '| Volume 24h:', ticker.AGCOIN_XOF.bas
                     try { data = JSON.parse(txt); } catch { data = txt; }
                 } else {
                     const params = paramInput.disabled ? [] : (method === 'nexus_getBlockByNumber' ? [param || 'latest', true] : [param]);
-                    const resp = await fetch(baseUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ jsonrpc: '2.0', method, params, id: Date.now() })
-                    });
+                    const resp = await fetch(baseUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', method, params, id: Date.now() }) });
                     data = await resp.json();
                 }
-
                 const ms = (performance.now() - t0).toFixed(1);
                 metaEl.textContent = `LIVE • ${ms} ms`;
                 statusText.textContent = 'Connecté (Live)';
